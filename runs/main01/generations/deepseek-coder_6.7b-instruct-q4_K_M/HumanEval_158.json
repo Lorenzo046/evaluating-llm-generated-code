@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/158",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef find_max(words):\n    \"\"\"Write a function that accepts a list of strings.\n    The list contains different words. Return the word with maximum number\n    of unique characters. If multiple strings have maximum number of unique\n    characters, return the one which comes first in lexicographical order.\n\n    find_max([\"name\", \"of\", \"string\"]) == \"string\"\n    find_max([\"name\", \"enam\", \"game\"]) == \"enam\"\n    find_max([\"aaaaaaa\", \"bb\" ,\"cc\"]) == \"\"aaaaaaa\"\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T03:57:25+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef find_max(words):\n    max_unique_chars = 0\n    max_word = ''\n    for word in words:\n        unique_chars = len(set(word))\n        if unique_chars > max_unique_chars:\n            max_unique_chars = unique_chars\n            max_word = word\n        elif unique_chars == max_unique_chars:\n            max_word = min(max_word, word)\n    return max_word\n\nprint(find_max([\"name\", \"of\", \"string\"]))  # Output: \"string\"\nprint(find_max([\"name\", \"enam\", \"game\"]))  # Output: \"enam\"\nprint(find_max([\"aaaaaaa\", \"bb\", \"cc\"]))  # Output: \"aaaaaaa\"\n```\n\nThis script defines a function `find_max` that takes a list of words as input. It iterates over each word in the list, calculates the number of unique characters in the word, and keeps track of the word with the maximum number of unique characters. If multiple words have the same maximum number of unique characters, it chooses the one that comes first in lexicographical order. The function then returns the word with the maximum number of unique characters.\n",
+  "wall_seconds": 61.311,
+  "done_reason": "stop",
+  "prompt_eval_count": 243,
+  "eval_count": 309,
+  "eval_duration_ns": 52563491000,
+  "load_duration_ns": 37039000
+}

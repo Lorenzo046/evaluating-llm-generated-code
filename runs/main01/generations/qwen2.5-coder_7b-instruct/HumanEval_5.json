@@ -1,0 +1,22 @@
+{
+  "model": "qwen2.5-coder:7b-instruct",
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "task_id": "HumanEval/5",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\nfrom typing import List\n\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every two consecutive elements of input list `numbers'\n    >>> intersperse([], 4)\n    []\n    >>> intersperse([1, 2, 3], 4)\n    [1, 4, 2, 4, 3]\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-26T19:56:53+00:00",
+  "status": "ok",
+  "text": "```\npython\nfrom typing import *\nfrom collections import *\nfrom typing import List\n\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every two consecutive elements of input list `numbers'\n    >>> intersperse([], 4)\n    []\n    >>> intersperse([1, 2, 3], 4)\n    [1, 4, 2, 4, 3]\n    \"\"\"\n    if not numbers:\n        return []\n    result = [numbers[0]]\n    for number in numbers[1:]:\n        result.extend([delimeter, number])\n    return result\n```",
+  "wall_seconds": 28.308,
+  "done_reason": "stop",
+  "prompt_eval_count": 137,
+  "eval_count": 137,
+  "eval_duration_ns": 23014202000,
+  "load_duration_ns": 11747600
+}

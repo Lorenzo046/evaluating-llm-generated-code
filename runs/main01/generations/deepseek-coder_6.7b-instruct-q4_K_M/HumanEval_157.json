@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/157",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef right_angle_triangle(a, b, c):\n    '''\n    Given the lengths of the three sides of a triangle. Return True if the three\n    sides form a right-angled triangle, False otherwise.\n    A right-angled triangle is a triangle in which one angle is right angle or \n    90 degree.\n    Example:\n    right_angle_triangle(3, 4, 5) == True\n    right_angle_triangle(1, 2, 3) == False\n    '''\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T03:56:18+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef right_angle_triangle(a, b, c):\n    '''\n    Given the lengths of the three sides of a triangle. Return True if the three\n    sides form a right-angled triangle, False otherwise.\n    A right-angled triangle is a triangle in which one angle is right angle or \n    “90” degree.\n    Example:\n    right_angle_triangle(3, 4, 5) == True\n    right_angle_triangle(1, 2, 3) == False\n    '''\n    # Sort the sides in ascending order\n    sides = sorted([a, b, c])\n\n    # Check if the square of the largest side is equal to the sum of the squares of the other two sides\n    return sides[0]**2 + sides[1]**2 == sides[2]**2\n\n# Test cases\nprint(right_angle_triangle(3, 4, 5))  # True\nprint(right_angle_triangle(1, 2, 3))  # False\n```\n\nThis script works by first sorting the lengths of the sides of the triangle in ascending order. This allows us to easily check if the triangle is right-angled by comparing the square of the largest side (which is now `sides[2]`) to the sum of the squares of the other two sides (which are `sides[0]` and `sides[1]`). If these two values are equal, then the triangle is right-angled.\n",
+  "wall_seconds": 67.682,
+  "done_reason": "stop",
+  "prompt_eval_count": 217,
+  "eval_count": 353,
+  "eval_duration_ns": 59971727000,
+  "load_duration_ns": 11801500
+}

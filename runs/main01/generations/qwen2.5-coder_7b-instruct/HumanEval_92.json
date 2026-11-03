@@ -1,0 +1,22 @@
+{
+  "model": "qwen2.5-coder:7b-instruct",
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "task_id": "HumanEval/92",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef any_int(x, y, z):\n    '''\n    Create a function that takes 3 numbers.\n    Returns true if one of the numbers is equal to the sum of the other two, and all numbers are integers.\n    Returns false in any other cases.\n    \n    Examples\n    any_int(5, 2, 7) ➞ True\n    \n    any_int(3, 2, 2) ➞ False\n\n    any_int(3, -2, 1) ➞ True\n    \n    any_int(3.6, -2.2, 2) ➞ False\n  \n\n    \n    '''\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-26T20:46:35+00:00",
+  "status": "ok",
+  "text": "```\npython\ndef any_int(x, y, z):\n    # Check if all numbers are integers\n    if not all(isinstance(i, int) for i in [x, y, z]):\n        return False\n    # Check if any number is equal to the sum of the other two\n    return x + y == z or x + z == y or y + z == x\n\n# Test cases\nprint(any_int(5, 2, 7))  # ➞ True\nprint(any_int(3, 2, 2))  # ➞ False\nprint(any_int(3, -2, 1)) # ➞ True\nprint(any_int(3.6, -2.2, 2)) # ➞ False\n```",
+  "wall_seconds": 35.369,
+  "done_reason": "stop",
+  "prompt_eval_count": 180,
+  "eval_count": 161,
+  "eval_duration_ns": 27894711000,
+  "load_duration_ns": 10882500
+}

@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/20",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\nfrom typing import List, Tuple\n\n\ndef find_closest_elements(numbers: List[float]) -> Tuple[float, float]:\n    \"\"\" From a supplied list of numbers (of length at least two) select and return two that are the closest to each\n    other and return them in order (smaller number, larger number).\n    >>> find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.2])\n    (2.0, 2.2)\n    >>> find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.0])\n    (2.0, 2.0)\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T01:35:39+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\nfrom typing import List, Tuple\n\ndef find_closest_elements(numbers: List[float]) -> Tuple[float, float]:\n    \"\"\" From a supplied list of numbers (of length at least two) select and return two that are the closest to each\n    other and return them in order (smaller number, larger number).\n    \"\"\"\n    numbers.sort()\n    min_diff = float('inf')\n    result = (None, None)\n    for i in range(len(numbers) - 1):\n        diff = numbers[i+1] - numbers[i]\n        if diff < min_diff:\n            min_diff = diff\n            result = (numbers[i], numbers[i+1])\n    return result\n\n# Test cases\nprint(find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.2]))  # Output: (2.0, 2.2)\nprint(find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.0]))  # Output: (2.0, 2.0)\n```\n\nThis script first sorts the input list of numbers. Then it iterates over the sorted list, comparing each pair of numbers to find the pair with the smallest difference. The pair with the smallest difference is then returned.\n",
+  "wall_seconds": 70.921,
+  "done_reason": "stop",
+  "prompt_eval_count": 281,
+  "eval_count": 346,
+  "eval_duration_ns": 59855053000,
+  "load_duration_ns": 12079800
+}

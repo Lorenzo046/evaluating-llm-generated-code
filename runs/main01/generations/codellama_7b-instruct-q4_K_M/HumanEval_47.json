@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct-q4_K_M",
+  "model_digest": "dfd9bbf35961b4480dc476bb9a32730c3ede03b18a52f1b0901e74d43d338667",
+  "task_id": "HumanEval/47",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef median(l: list):\n    \"\"\"Return median of elements in the list l.\n    >>> median([3, 1, 2, 4, 5])\n    3\n    >>> median([-10, 4, 6, 1000, 10, 20])\n    15.0\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-26T22:36:19+00:00",
+  "status": "ok",
+  "text": "\nHere is a self-contained Python script that solves the problem:\n```\ndef median(l: list):\n    \"\"\"Return median of elements in the list l.\n    >>> median([3, 1, 2, 4, 5])\n    3\n    >>> median([-10, 4, 6, 1000, 10, 20])\n    15.0\n    \"\"\"\n    l.sort()\n    if len(l) % 2 == 0:\n        return (l[len(l) // 2 - 1] + l[len(l) // 2]) / 2\n    else:\n        return l[len(l) // 2]\n```\nThis script defines a function `median` that takes a list as input and returns its median. The function first sorts the list using the `sort` method, and then calculates the median based on the length of the list. If the length of the list is even, the median is calculated by averaging the two middle elements. If the length of the list is odd, the median is simply the middle element.\n\nThe script also includes some test cases to demonstrate the correctness of the function. The first test case checks that the median of the list `[3, 1, 2, 4, 5]` is indeed `3`. The second test case checks that the median of the list `[-10, 4, 6, 1000, 10, 20]` is indeed `15.0`.\n\nNote that this script assumes that the input list is a list of numbers. If the input list contains strings or other non-numeric data types, the script may not work correctly.",
+  "wall_seconds": 69.564,
+  "done_reason": "stop",
+  "prompt_eval_count": 126,
+  "eval_count": 385,
+  "eval_duration_ns": 64379959000,
+  "load_duration_ns": 17954600
+}

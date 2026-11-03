@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/67",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef fruit_distribution(s,n):\n    \"\"\"\n    In this task, you will be given a string that represents a number of apples and oranges \n    that are distributed in a basket of fruit this basket contains \n    apples, oranges, and mango fruits. Given the string that represents the total number of \n    the oranges and apples and an integer that represent the total number of the fruits \n    in the basket return the number of the mango fruits in the basket.\n    for examble:\n    fruit_distribution(\"5 apples and 6 oranges\", 19) ->19 - 5 - 6 = 8\n    fruit_distribution(\"0 apples and 1 oranges\",3) -> 3 - 0 - 1 = 2\n    fruit_distribution(\"2 apples and 3 oranges\", 100) -> 100 - 2 - 3 = 95\n    fruit_distribution(\"100 apples and 1 oranges\",120) -> 120 - 100 - 1 = 19\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T02:18:15+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef fruit_distribution(s,n):\n    # Split the string to get the number of apples and oranges\n    apples, oranges = map(int, s.split()[::2])\n    # Calculate the number of mangoes\n    mangoes = n - apples - oranges\n    return mangoes\n\n# Test the function\nprint(fruit_distribution(\"5 apples and 6 oranges\", 19))  # Output: 8\nprint(fruit_distribution(\"0 apples and 1 oranges\",3))  # Output: 2\nprint(fruit_distribution(\"2 apples and 3 oranges\", 100))  # Output: 95\nprint(fruit_distribution(\"100 apples and 1 oranges\",120))  # Output: 19\n```\n\nThis script first splits the input string to get the number of apples and oranges. Then it subtracts the number of apples and oranges from the total number of fruits to get the number of mangoes.\n",
+  "wall_seconds": 58.972,
+  "done_reason": "stop",
+  "prompt_eval_count": 361,
+  "eval_count": 253,
+  "eval_duration_ns": 43814367000,
+  "load_duration_ns": 13265700
+}

@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct-q4_K_M",
+  "model_digest": "dfd9bbf35961b4480dc476bb9a32730c3ede03b18a52f1b0901e74d43d338667",
+  "task_id": "HumanEval/18",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef how_many_times(string: str, substring: str) -> int:\n    \"\"\" Find how many times a given substring can be found in the original string. Count overlaping cases.\n    >>> how_many_times('', 'a')\n    0\n    >>> how_many_times('aaa', 'a')\n    3\n    >>> how_many_times('aaaa', 'aa')\n    3\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-26T22:06:39+00:00",
+  "status": "ok",
+  "text": "\nHere is a self-contained Python script that solves the problem:\n```\ndef how_many_times(string: str, substring: str) -> int:\n    \"\"\" Find how many times a given substring can be found in the original string. Count overlaping cases.\n    >>> how_many_times('', 'a')\n    0\n    >>> how_many_times('aaa', 'a')\n    3\n    >>> how_many_times('aaaa', 'aa')\n    3\n    \"\"\"\n    count = 0\n    for i in range(len(string)):\n        if string[i:i+len(substring)] == substring:\n            count += 1\n    return count\n```\nThis script defines a function `how_many_times` that takes two string arguments: `string` and `substring`. The function returns an integer that represents the number of times the `substring` can be found in the `string`. The function uses a loop to iterate over the characters in the `string`, and checks if the substring is found at each position. If the substring is found, the function increments the `count` variable. The function returns the `count` variable at the end.\n\nThe script also includes some test cases to demonstrate the functionality of the function. The test cases are written using the `doctest` module, which allows you to write test cases in a natural language format.\n\nTo use this script, you can simply copy and paste it into a Python file, and then run it using the `python` command. For example:\n```\npython my_script.py\n```\nThis will run the script and print the output of the `how_many_times` function for each of the test cases.",
+  "wall_seconds": 71.993,
+  "done_reason": "stop",
+  "prompt_eval_count": 142,
+  "eval_count": 377,
+  "eval_duration_ns": 65114586000,
+  "load_duration_ns": 41348100
+}

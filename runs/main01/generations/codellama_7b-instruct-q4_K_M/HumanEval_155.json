@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct-q4_K_M",
+  "model_digest": "dfd9bbf35961b4480dc476bb9a32730c3ede03b18a52f1b0901e74d43d338667",
+  "task_id": "HumanEval/155",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef even_odd_count(num):\n    \"\"\"Given an integer. return a tuple that has the number of even and odd digits respectively.\n\n     Example:\n        even_odd_count(-12) ==> (1, 1)\n        even_odd_count(123) ==> (1, 2)\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T01:03:44+00:00",
+  "status": "ok",
+  "text": "\nHere is a self-contained Python script that solves the problem:\n```\ndef even_odd_count(num):\n    \"\"\"Given an integer. return a tuple that has the number of even and odd digits respectively.\n\n     Example:\n        even_odd_count(-12) ==> (1, 1)\n        even_odd_count(123) ==> (1, 2)\n    \"\"\"\n    even_count = 0\n    odd_count = 0\n    for digit in str(abs(num)):\n        if int(digit) % 2 == 0:\n            even_count += 1\n        else:\n            odd_count += 1\n    return (even_count, odd_count)\n```\nThis script uses a for loop to iterate over the digits of the absolute value of the input integer. For each digit, it checks if it is even or odd and increments the corresponding count variable. Finally, it returns a tuple with the number of even and odd digits.\n\nNote that the script uses the `abs()` function to get the absolute value of the input integer, and the `str()` function to convert the integer to a string.",
+  "wall_seconds": 48.613,
+  "done_reason": "stop",
+  "prompt_eval_count": 123,
+  "eval_count": 262,
+  "eval_duration_ns": 43401220000,
+  "load_duration_ns": 19312600
+}

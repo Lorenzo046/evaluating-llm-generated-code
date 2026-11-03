@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct-q4_K_M",
+  "model_digest": "dfd9bbf35961b4480dc476bb9a32730c3ede03b18a52f1b0901e74d43d338667",
+  "task_id": "HumanEval/149",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef sorted_list_sum(lst):\n    \"\"\"Write a function that accepts a list of strings as a parameter,\n    deletes the strings that have odd lengths from it,\n    and returns the resulted list with a sorted order,\n    The list is always a list of strings and never an array of numbers,\n    and it may contain duplicates.\n    The order of the list should be ascending by length of each word, and you\n    should return the list sorted by that rule.\n    If two words have the same length, sort the list alphabetically.\n    The function should return a list of strings in sorted order.\n    You may assume that all words will have the same length.\n    For example:\n    assert list_sort([\"aa\", \"a\", \"aaa\"]) => [\"aa\"]\n    assert list_sort([\"ab\", \"a\", \"aaa\", \"cd\"]) => [\"ab\", \"cd\"]\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T00:55:20+00:00",
+  "status": "ok",
+  "text": "\nHere is a self-contained Python script that solves the problem:\n```\ndef sorted_list_sum(lst):\n    \"\"\"\n    Accepts a list of strings as a parameter,\n    deletes the strings that have odd lengths from it,\n    and returns the resulted list with a sorted order,\n    The list is always a list of strings and never an array of numbers,\n    and it may contain duplicates.\n    The order of the list should be ascending by length of each word, and you\n    should return the list sorted by that rule.\n    If two words have the same length, sort the list alphabetically.\n    The function should return a list of strings in sorted order.\n    You may assume that all words will have the same length.\n    For example:\n    assert list_sort([\"aa\", \"a\", \"aaa\"]) => [\"aa\"]\n    assert list_sort([\"ab\", \"a\", \"aaa\", \"cd\"]) => [\"ab\", \"cd\"]\n    \"\"\"\n    # Create a new list to store the sorted and filtered words\n    sorted_list = []\n    # Iterate over the input list and filter out the words with odd lengths\n    for word in lst:\n        if len(word) % 2 == 0:\n            sorted_list.append(word)\n    # Sort the filtered list by length and then alphabetically\n    sorted_list.sort(key=lambda x: (len(x), x))\n    return sorted_list\n```\nHere is an explanation of the script:\n\n1. The function `sorted_list_sum` takes a list of strings as a parameter.\n2. It creates a new list `sorted_list` to store the sorted and filtered words.\n3. It iterates over the input list `lst` and filters out the words with odd lengths using the `if` statement.\n4. It appends the filtered words to the `sorted_list`.\n5. It sorts the `sorted_list` by length and then alphabetically using the `sort` method and the `key` parameter.\n6. It returns the sorted list of strings.\n\nNote that the `key` parameter in the `sort` method is a function that takes a word as an argument and returns a tuple of the length of the word and the word itself. This is used to sort the list by length and then alphabetically.",
+  "wall_seconds": 104.329,
+  "done_reason": "stop",
+  "prompt_eval_count": 252,
+  "eval_count": 524,
+  "eval_duration_ns": 91965454000,
+  "load_duration_ns": 12866500
+}

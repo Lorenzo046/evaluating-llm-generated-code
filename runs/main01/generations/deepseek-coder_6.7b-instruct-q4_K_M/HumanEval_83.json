@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/83",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef starts_one_ends(n):\n    \"\"\"\n    Given a positive integer n, return the count of the numbers of n-digit\n    positive integers that start or end with 1.\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T02:35:46+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef starts_one_ends(n):\n    \"\"\"\n    Given a positive integer n, return the count of the numbers of n-digit\n    positive integers that start or end with 1.\n    \"\"\"\n    if n == 1:\n        return 2\n    else:\n        return 2 * (9 ** (n-1))\n\n# Test the function\nprint(starts_one_ends(1))  # Output: 2\nprint(starts_one_ends(2))  # Output: 18\nprint(starts_one_ends(3))  # Output: 162\n```\n\nThis script defines a function `starts_one_ends(n)` that calculates the count of n-digit positive integers that start or end with 1. If `n` is 1, the function returns 2 because there are two 1-digit numbers that start or end with 1 (1 and 0). For `n` greater than 1, the function returns 2 times the count of (n-1)-digit numbers that start or end with 1. This is because for each (n-1)-digit number that starts or ends with 1, there are two possible n-digit numbers that start or end with 1 (by adding a 1 to the start or end of the (n-1)-digit number).\n",
+  "wall_seconds": 57.366,
+  "done_reason": "stop",
+  "prompt_eval_count": 143,
+  "eval_count": 326,
+  "eval_duration_ns": 54034749000,
+  "load_duration_ns": 23419400
+}

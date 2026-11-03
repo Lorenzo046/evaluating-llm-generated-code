@@ -1,0 +1,22 @@
+{
+  "model": "qwen2.5-coder:7b-instruct",
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "task_id": "HumanEval/45",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef triangle_area(a, h):\n    \"\"\"Given length of a side and high return area for a triangle.\n    >>> triangle_area(5, 3)\n    7.5\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-26T20:17:45+00:00",
+  "status": "ok",
+  "text": "```\npython\ndef triangle_area(a, h):\n    \"\"\"Given length of a side and high return area for a triangle.\n    >>> triangle_area(5, 3)\n    7.5\n    \"\"\"\n    return 0.5 * a * h\n\n# Test the function\nprint(triangle_area(5, 3))  # Expected output: 7.5\n```",
+  "wall_seconds": 16.938,
+  "done_reason": "stop",
+  "prompt_eval_count": 91,
+  "eval_count": 82,
+  "eval_duration_ns": 14129226000,
+  "load_duration_ns": 12015000
+}

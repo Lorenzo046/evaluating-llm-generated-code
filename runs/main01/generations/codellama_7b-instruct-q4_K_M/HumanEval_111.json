@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct-q4_K_M",
+  "model_digest": "dfd9bbf35961b4480dc476bb9a32730c3ede03b18a52f1b0901e74d43d338667",
+  "task_id": "HumanEval/111",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef histogram(test):\n    \"\"\"Given a string representing a space separated lowercase letters, return a dictionary\n    of the letter with the most repetition and containing the corresponding count.\n    If several letters have the same occurrence, return all of them.\n    \n    Example:\n    histogram('a b c') == {'a': 1, 'b': 1, 'c': 1}\n    histogram('a b b a') == {'a': 2, 'b': 2}\n    histogram('a b c a b') == {'a': 2, 'b': 2}\n    histogram('b b b b a') == {'b': 4}\n    histogram('') == {}\n\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T00:00:18+00:00",
+  "status": "ok",
+  "text": "\nHere is a self-contained Python script that solves the problem:\n```\ndef histogram(test):\n    \"\"\"Given a string representing a space separated lowercase letters, return a dictionary\n    of the letter with the most repetition and containing the corresponding count.\n    If several letters have the same occurrence, return all of them.\n    \n    Example:\n    histogram('a b c') == {'a': 1, 'b': 1, 'c': 1}\n    histogram('a b b a') == {'a': 2, 'b': 2}\n    histogram('a b c a b') == {'a': 2, 'b': 2}\n    histogram('b b b b a') == {'b': 4}\n    histogram('') == {}\n\n    \"\"\"\n    # Split the input string into a list of individual letters\n    letters = test.split()\n    # Create an empty dictionary to store the letter counts\n    letter_counts = {}\n    # Iterate over the list of letters and increment the count for each letter\n    for letter in letters:\n        if letter in letter_counts:\n            letter_counts[letter] += 1\n        else:\n            letter_counts[letter] = 1\n    # Find the letter with the highest count and return it\n    highest_count = 0\n    highest_letter = None\n    for letter, count in letter_counts.items():\n        if count > highest_count:\n            highest_count = count\n            highest_letter = letter\n    return {highest_letter: highest_count}\n```\nThis script uses the `split()` method to split the input string into a list of individual letters, and then iterates over the list using a `for` loop to increment the count for each letter. The `if` statement checks if the letter is already in the dictionary, and if so, increments its count. If the letter is not in the dictionary, it adds it with a count of 1. Finally, the script finds the letter with the highest count and returns it in a dictionary with the corresponding count.\n\nNote that this script assumes that the input string is a space-separated list of lowercase letters. If the input string contains other characters, such as uppercase letters or punctuation, the script may not work correctly.",
+  "wall_seconds": 99.661,
+  "done_reason": "stop",
+  "prompt_eval_count": 213,
+  "eval_count": 523,
+  "eval_duration_ns": 90014814000,
+  "load_duration_ns": 19574400
+}

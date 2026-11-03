@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/37",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef sort_even(l: list):\n    \"\"\"This function takes a list l and returns a list l' such that\n    l' is identical to l in the odd indicies, while its values at the even indicies are equal\n    to the values of the even indicies of l, but sorted.\n    >>> sort_even([1, 2, 3])\n    [1, 2, 3]\n    >>> sort_even([5, 6, 3, 4])\n    [3, 6, 5, 4]\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T01:49:38+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef sort_even(l: list):\n    even_indices_values = sorted([l[i] for i in range(0, len(l), 2)])\n    l_prime = l[:]\n    for i in range(0, len(l), 2):\n        l_prime[i] = even_indices_values.pop(0)\n    return l_prime\n\n# Test cases\nprint(sort_even([1, 2, 3]))  # [1, 2, 3]\nprint(sort_even([5, 6, 3, 4]))  # [3, 6, 5, 4]\n```\n\nThis script first creates a sorted list of the values at even indices in the input list. It then creates a copy of the input list and replaces the values at even indices with the sorted values. The modified list is then returned.\n",
+  "wall_seconds": 45.25,
+  "done_reason": "stop",
+  "prompt_eval_count": 224,
+  "eval_count": 222,
+  "eval_duration_ns": 37057493000,
+  "load_duration_ns": 12434600
+}

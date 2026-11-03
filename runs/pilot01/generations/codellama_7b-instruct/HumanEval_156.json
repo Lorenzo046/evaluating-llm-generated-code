@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct",
+  "model_digest": "8fdf8f752f6e80de33e82f381aba784c025982752cd1ae9377add66449d2225f",
+  "task_id": "HumanEval/156",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef int_to_mini_roman(number):\n    \"\"\"\n    Given a positive integer, obtain its roman numeral equivalent as a string,\n    and return it in lowercase.\n    Restrictions: 1 <= num <= 1000\n\n    Examples:\n    >>> int_to_mini_roman(19) == 'xix'\n    >>> int_to_mini_roman(152) == 'clii'\n    >>> int_to_mini_roman(426) == 'cdxxvi'\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 768,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-16T18:09:28+00:00",
+  "status": "ok",
+  "text": "\n```\ndef int_to_mini_roman(number):\n    \"\"\"\n    Given a positive integer, obtain its roman numeral equivalent as a string,\n    and return it in lowercase.\n    Restrictions: 1 <= num <= 1000\n\n    Examples:\n    >>> int_to_mini_roman(19) == 'xix'\n    >>> int_to_mini_roman(152) == 'clii'\n    >>> int_to_mini_roman(426) == 'cdxxvi'\n    \"\"\"\n    if not 1 <= number <= 1000:\n        raise ValueError(\"Number must be between 1 and 1000\")\n\n    roman_numerals = [\"m\", \"cm\", \"d\", \"cd\", \"c\", \"xc\", \"l\", \"xl\", \"x\", \"ix\", \"v\", \"iv\", \"i\"]\n    values = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1]\n\n    roman_numeral = \"\"\n    while number > 0:\n        for i in range(len(values)):\n            if number >= values[i]:\n                number -= values[i]\n                roman_numeral += roman_numerals[i]\n                break\n\n    return roman_numeral\n```\nThis script defines a function `int_to_mini_roman` that takes a positive integer `number` as input and returns its roman numeral equivalent as a string in lowercase. The function uses a list of roman numerals and their corresponding values to generate the roman numeral representation of the input number.\n\nThe function first checks if the input number is within the valid range of 1 to 1000. If it is not, it raises a `ValueError` with an appropriate message.\n\nNext, the function initializes two lists: `roman_numerals` and `values`. `roman_numerals` contains the roman numerals in lowercase, and `values` contains the corresponding values for each roman numeral.\n\nThe function then enters a loop where it iterates over the values in `values` and checks if the input number is greater than or equal to each value. If it is, the function subtracts the corresponding value from the input number and appends the corresponding roman numeral to the `roman_numeral` string.\n\nOnce the loop is complete, the function returns the `roman_numeral` string.\n\nFor example, if the input number is 19, the function will return the string `'xix'`. If the input number is 152, the function will return the string `'clii'`. If the input number is 426, the function will return the string `'cdxxvi'`.",
+  "wall_seconds": 116.406,
+  "done_reason": "stop",
+  "prompt_eval_count": 180,
+  "eval_count": 666,
+  "eval_duration_ns": 107634550000,
+  "load_duration_ns": 15405900
+}

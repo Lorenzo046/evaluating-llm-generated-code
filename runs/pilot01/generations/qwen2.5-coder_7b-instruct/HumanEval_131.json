@@ -1,0 +1,22 @@
+{
+  "model": "qwen2.5-coder:7b-instruct",
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "task_id": "HumanEval/131",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef digits(n):\n    \"\"\"Given a positive integer n, return the product of the odd digits.\n    Return 0 if all digits are even.\n    For example:\n    digits(1)  == 1\n    digits(4)  == 0\n    digits(235) == 15\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 768,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-16T17:36:53+00:00",
+  "status": "ok",
+  "text": "```\npython\ndef digits(n):\n    \"\"\"Given a positive integer n, return the product of the odd digits.\n    Return 0 if all digits are even.\n    For example:\n    digits(1)  == 1\n    digits(4)  == 0\n    digits(235) == 15\n    \"\"\"\n    product = 1\n    has_odd = False\n    for digit in str(n):\n        if int(digit) % 2 == 1:\n            product *= int(digit)\n            has_odd = True\n    return product if has_odd else 0\n```",
+  "wall_seconds": 28.992,
+  "done_reason": "stop",
+  "prompt_eval_count": 119,
+  "eval_count": 129,
+  "eval_duration_ns": 24221775000,
+  "load_duration_ns": 14812000
+}

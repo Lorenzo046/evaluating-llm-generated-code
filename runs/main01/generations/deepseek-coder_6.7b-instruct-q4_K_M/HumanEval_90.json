@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/90",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef next_smallest(lst):\n    \"\"\"\n    You are given a list of integers.\n    Write a function next_smallest() that returns the 2nd smallest element of the list.\n    Return None if there is no such element.\n    \n    next_smallest([1, 2, 3, 4, 5]) == 2\n    next_smallest([5, 1, 4, 3, 2]) == 2\n    next_smallest([]) == None\n    next_smallest([1, 1]) == None\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T02:43:01+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef next_smallest(lst):\n    if len(lst) < 2:\n        return None\n    lst = list(set(lst))  # remove duplicates\n    lst.sort()  # sort the list\n    return lst[1] if len(lst) > 1 else None\n\n# Test cases\nprint(next_smallest([1, 2, 3, 4, 5]))  # 2\nprint(next_smallest([5, 1, 4, 3, 2]))  # 2\nprint(next_smallest([]))  # None\nprint(next_smallest([1, 1]))  # None\n```\n\nThis script first checks if the list has less than 2 elements. If so, it returns None. Then it removes duplicates from the list and sorts it. Finally, it returns the second element of the sorted list if it exists, otherwise it returns None.\n",
+  "wall_seconds": 47.395,
+  "done_reason": "stop",
+  "prompt_eval_count": 234,
+  "eval_count": 232,
+  "eval_duration_ns": 38885694000,
+  "load_duration_ns": 15296600
+}

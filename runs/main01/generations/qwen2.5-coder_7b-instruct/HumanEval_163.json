@@ -1,0 +1,22 @@
+{
+  "model": "qwen2.5-coder:7b-instruct",
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "task_id": "HumanEval/163",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef generate_integers(a, b):\n    \"\"\"\n    Given two positive integers a and b, return the even digits between a\n    and b, in ascending order.\n\n    For example:\n    generate_integers(2, 8) => [2, 4, 6, 8]\n    generate_integers(8, 2) => [2, 4, 6, 8]\n    generate_integers(10, 14) => []\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-26T21:44:21+00:00",
+  "status": "ok",
+  "text": "```\npython\ndef generate_integers(a, b):\n    \"\"\"\n    Given two positive integers a and b, return the even digits between a\n    and b, in ascending order.\n\n    For example:\n    generate_integers(2, 8) => [2, 4, 6, 8]\n    generate_integers(8, 2) => [2, 4, 6, 8]\n    generate_integers(10, 14) => []\n    \"\"\"\n    # Ensure a is less than b for the range function\n    if a > b:\n        a, b = b, a\n    \n    # Generate and return the list of even numbers between a and b\n    return [num for num in range(a, b + 1) if num % 2 == 0]\n```",
+  "wall_seconds": 35.8,
+  "done_reason": "stop",
+  "prompt_eval_count": 151,
+  "eval_count": 173,
+  "eval_duration_ns": 29840681000,
+  "load_duration_ns": 13404100
+}

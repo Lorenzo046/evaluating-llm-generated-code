@@ -1,0 +1,22 @@
+{
+  "model": "qwen2.5-coder:7b-instruct",
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "task_id": "HumanEval/69",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef search(lst):\n    '''\n    You are given a non-empty list of positive integers. Return the greatest integer that is greater than \n    zero, and has a frequency greater than or equal to the value of the integer itself. \n    The frequency of an integer is the number of times it appears in the list.\n    If no such a value exist, return -1.\n    Examples:\n        search([4, 1, 2, 2, 3, 1]) == 2\n        search([1, 2, 2, 3, 3, 3, 4, 4, 4]) == 3\n        search([5, 5, 4, 4, 4]) == -1\n    '''\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-26T20:31:05+00:00",
+  "status": "ok",
+  "text": "```\npython\ndef search(lst):\n    from collections import Counter\n    freq = Counter(lst)\n    for num in sorted(freq, reverse=True):\n        if freq[num] >= num:\n            return num\n    return -1\n```",
+  "wall_seconds": 17.59,
+  "done_reason": "stop",
+  "prompt_eval_count": 210,
+  "eval_count": 49,
+  "eval_duration_ns": 8160983000,
+  "load_duration_ns": 12208900
+}

@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct-q4_K_M",
+  "model_digest": "dfd9bbf35961b4480dc476bb9a32730c3ede03b18a52f1b0901e74d43d338667",
+  "task_id": "HumanEval/154",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef cycpattern_check(a , b):\n    \"\"\"You are given 2 words. You need to return True if the second word or any of its rotations is a substring in the first word\n    cycpattern_check(\"abcd\",\"abd\") => False\n    cycpattern_check(\"hello\",\"ell\") => True\n    cycpattern_check(\"whassup\",\"psus\") => False\n    cycpattern_check(\"abab\",\"baa\") => True\n    cycpattern_check(\"efef\",\"eeff\") => False\n    cycpattern_check(\"himenss\",\"simen\") => True\n\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T01:02:07+00:00",
+  "status": "ok",
+  "text": "\nHere is a self-contained Python script that solves the problem:\n```\ndef cycpattern_check(a, b):\n    \"\"\"\n    You are given 2 words. You need to return True if the second word or any of its rotations is a substring in the first word\n    cycpattern_check(\"abcd\",\"abd\") => False\n    cycpattern_check(\"hello\",\"ell\") => True\n    cycpattern_check(\"whassup\",\"psus\") => False\n    cycpattern_check(\"abab\",\"baa\") => True\n    cycpattern_check(\"efef\",\"eeff\") => False\n    cycpattern_check(\"himenss\",\"simen\") => True\n    \"\"\"\n    # Check if the second word is a substring in the first word\n    if b in a:\n        return True\n    \n    # Check if any of the rotations of the second word is a substring in the first word\n    for i in range(len(b)):\n        if b[i:] + b[:i] in a:\n            return True\n    \n    return False\n```\nExplanation:\n\nThe function `cycpattern_check` takes two strings `a` and `b` as input. It first checks if `b` is a substring in `a`. If it is, it returns `True`.\n\nIf `b` is not a substring in `a`, the function checks if any of the rotations of `b` is a substring in `a`. It does this by iterating over the characters of `b` and checking if the substring `b[i:]` + `b[:i]` is a substring in `a`. If it finds a match, it returns `True`.\n\nIf it does not find a match, it returns `False`.\n\nHere are some examples of how the function works:\n\n* `cycpattern_check(\"abcd\",\"abd\") => False`\n* `cycpattern_check(\"hello\",\"ell\") => True`\n* `cycpattern_check(\"whassup\",\"psus\") => False`\n* `cycpattern_check(\"abab\",\"baa\") => True`\n* `cycpattern_check(\"efef\",\"eeff\") => False`\n* `cycpattern_check(\"himenss\",\"simen\") => True`",
+  "wall_seconds": 96.566,
+  "done_reason": "stop",
+  "prompt_eval_count": 190,
+  "eval_count": 513,
+  "eval_duration_ns": 88045658000,
+  "load_duration_ns": 24381400
+}

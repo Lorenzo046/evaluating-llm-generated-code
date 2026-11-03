@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/27",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef flip_case(string: str) -> str:\n    \"\"\" For a given string, flip lowercase characters to uppercase and uppercase to lowercase.\n    >>> flip_case('Hello')\n    'hELLO'\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T01:41:30+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef flip_case(string: str) -> str:\n    \"\"\" For a given string, flip lowercase characters to uppercase and uppercase to lowercase.\n    >>> flip_case('Hello')\n    'hELLO'\n    \"\"\"\n    return ''.join([char.upper() if char.islower() else char.lower() for char in string])\n\n# Test the function\nprint(flip_case('Hello'))  # Output: 'hELLO'\n```\n\nThis script defines a function `flip_case` that takes a string as input and returns a new string where all lowercase characters are converted to uppercase and all uppercase characters are converted to lowercase. The function uses a list comprehension to iterate over each character in the input string, checks if it's lowercase or uppercase using the `islower` method, and converts it to the opposite case using the `upper` and `lower` methods. The resulting characters are then joined together into a single string using the `join` method.\n\nThe last two lines of the script are used to test the function with the example string 'Hello'. The output of the function is printed to the console.\n",
+  "wall_seconds": 50.988,
+  "done_reason": "stop",
+  "prompt_eval_count": 153,
+  "eval_count": 279,
+  "eval_duration_ns": 46345061000,
+  "load_duration_ns": 14585000
+}

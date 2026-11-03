@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/92",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef any_int(x, y, z):\n    '''\n    Create a function that takes 3 numbers.\n    Returns true if one of the numbers is equal to the sum of the other two, and all numbers are integers.\n    Returns false in any other cases.\n    \n    Examples\n    any_int(5, 2, 7) ➞ True\n    \n    any_int(3, 2, 2) ➞ False\n\n    any_int(3, -2, 1) ➞ True\n    \n    any_int(3.6, -2.2, 2) ➞ False\n  \n\n    \n    '''\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T02:44:45+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef any_int(x, y, z):\n    if isinstance(x, int) and isinstance(y, int) and isinstance(z, int):\n        if x == y + z or y == x + z or z == x + y:\n            return True\n    return False\n\n# Test cases\nprint(any_int(5, 2, 7))  # ➞ True\nprint(any_int(3, 2, 2))  # ➞ False\nprint(any_int(3, -2, 1))  # ➞ True\nprint(any_int(3.6, -2.2, 2))  # ➞ False\n```\n\nThis script defines a function `any_int` that takes three arguments `x`, `y`, and `z`. It first checks if all three arguments are integers. If they are, it then checks if one of the numbers is equal to the sum of the other two. If this condition is met, the function returns `True`; otherwise, it returns `False`.\n",
+  "wall_seconds": 55.026,
+  "done_reason": "stop",
+  "prompt_eval_count": 258,
+  "eval_count": 265,
+  "eval_duration_ns": 45491561000,
+  "load_duration_ns": 11848300
+}

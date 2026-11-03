@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/161",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef solve(s):\n    \"\"\"You are given a string s.\n    if s[i] is a letter, reverse its case from lower to upper or vise versa, \n    otherwise keep it as it is.\n    If the string contains no letters, reverse the string.\n    The function should return the resulted string.\n    Examples\n    solve(\"1234\") = \"4321\"\n    solve(\"ab\") = \"AB\"\n    solve(\"#a@C\") = \"#A@c\"\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T04:00:56+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef solve(s):\n    if not any(char.isalpha() for char in s):\n        return s[::-1]\n    else:\n        return ''.join([char.upper() if char.islower() else char.lower() for char in s])\n\n# Test cases\nprint(solve(\"1234\"))  # \"4321\"\nprint(solve(\"ab\"))  # \"AB\"\nprint(solve(\"#a@C\"))  # \"#A@c\"\n```\n\nThis script works by first checking if the string contains any letters. If it doesn't, it simply reverses the string and returns it. If it does, it goes through each character in the string, checks if it's a letter, and if it is, it changes its case. If it's not a letter, it leaves it as it is. The resulting characters are then joined together into a string and returned.\n",
+  "wall_seconds": 45.951,
+  "done_reason": "stop",
+  "prompt_eval_count": 221,
+  "eval_count": 225,
+  "eval_duration_ns": 38251655000,
+  "load_duration_ns": 12913400
+}

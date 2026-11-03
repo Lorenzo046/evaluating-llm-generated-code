@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/47",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef median(l: list):\n    \"\"\"Return median of elements in the list l.\n    >>> median([3, 1, 2, 4, 5])\n    3\n    >>> median([-10, 4, 6, 1000, 10, 20])\n    15.0\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T02:00:15+00:00",
+  "status": "ok",
+  "text": "Sure, here is a Python script that solves the problem:\n\n```python\ndef median(l: list):\n    \"\"\"Return median of elements in the list l.\n    >>> median([3, 1, 2, 4, 5])\n    3\n    >>> median([-10, 4, 6, 1000, 10, 20])\n    15.0\n    \"\"\"\n    l.sort()\n    n = len(l)\n    if n % 2 == 0:\n        return (l[n//2 - 1] + l[n//2]) / 2\n    else:\n        return l[n//2]\n\n# Test cases\nprint(median([3, 1, 2, 4, 5]))  # Output: 3\nprint(median([-10, 4, 6, 1000, 10, 20]))  # Output: 15.0\n```\n\nThis script first sorts the list `l`. If the length of the list is even, it calculates the median as the average of the two middle numbers. If the length of the list is odd, it returns the middle number.\n",
+  "wall_seconds": 54.25,
+  "done_reason": "stop",
+  "prompt_eval_count": 178,
+  "eval_count": 281,
+  "eval_duration_ns": 48027610000,
+  "load_duration_ns": 13292600
+}

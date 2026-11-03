@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct-q4_K_M",
+  "model_digest": "dfd9bbf35961b4480dc476bb9a32730c3ede03b18a52f1b0901e74d43d338667",
+  "task_id": "HumanEval/25",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\nfrom typing import List\n\n\ndef factorize(n: int) -> List[int]:\n    \"\"\" Return list of prime factors of given integer in the order from smallest to largest.\n    Each of the factors should be listed number of times corresponding to how many times it appeares in factorization.\n    Input number should be equal to the product of all factors\n    >>> factorize(8)\n    [2, 2, 2]\n    >>> factorize(25)\n    [5, 5]\n    >>> factorize(70)\n    [2, 5, 7]\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-26T22:13:49+00:00",
+  "status": "ok",
+  "text": "\nHere is a self-contained Python script that solves the problem:\n```\nfrom typing import List\n\ndef factorize(n: int) -> List[int]:\n    \"\"\" Return list of prime factors of given integer in the order from smallest to largest.\n    Each of the factors should be listed number of times corresponding to how many times it appeares in factorization.\n    Input number should be equal to the product of all factors\n    >>> factorize(8)\n    [2, 2, 2]\n    >>> factorize(25)\n    [5, 5]\n    >>> factorize(70)\n    [2, 5, 7]\n    \"\"\"\n    factors = []\n    while n > 1:\n        for i in range(2, int(n ** 0.5) + 1):\n            if n % i == 0:\n                factors.append(i)\n                n //= i\n                break\n        else:\n            factors.append(n)\n            n = 1\n    return factors\n```\nThis script uses a loop to iterate over the prime numbers less than or equal to the square root of the input number, and checks if the input number is divisible by each prime number. If it is divisible, it adds the prime number to the list of factors and divides the input number by that prime number. If it is not divisible, it adds the input number to the list of factors and sets the input number to 1.\n\nThe script uses the `typing` module to specify the type of the input and output parameters. The `List[int]` type indicates that the function returns a list of integers.\n\nThe script also uses the `>>>` syntax to provide examples of how to use the function. The `>>>` syntax is used to indicate that the following lines are examples of how to use the function, and the output should be displayed in the console.",
+  "wall_seconds": 83.355,
+  "done_reason": "stop",
+  "prompt_eval_count": 182,
+  "eval_count": 423,
+  "eval_duration_ns": 74228058000,
+  "load_duration_ns": 15564100
+}

@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/19",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\nfrom typing import List\n\n\ndef sort_numbers(numbers: str) -> str:\n    \"\"\" Input is a space-delimited string of numberals from 'zero' to 'nine'.\n    Valid choices are 'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight' and 'nine'.\n    Return the string with numbers sorted from smallest to largest\n    >>> sort_numbers('three one five')\n    'one three five'\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T01:34:12+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\nfrom typing import List\n\n# Define a dictionary to map the words to their corresponding numbers\nnum_dict = {\n    'zero': 0,\n    'one': 1,\n    'two': 2,\n    'three': 3,\n    'four': 4,\n    'five': 5,\n    'six': 6,\n    'seven': 7,\n    'eight': 8,\n    'nine': 9\n}\n\ndef sort_numbers(numbers: str) -> str:\n    \"\"\" Input is a space-delimited string of numberals from 'zero' to 'nine'.\n    Valid choices are  'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight' and 'nine'.\n    Return the string with numbers sorted from smallest to largest\n    >>> sort_numbers('three one five')\n    'one three five'\n    \"\"\"\n    # Split the input string into a list of words\n    words = numbers.split()\n    \n    # Convert the words to numbers using the num_dict and sort them\n    sorted_nums = sorted([num_dict[word] for word in words])\n    \n    # Convert the sorted numbers back to words using the num_dict\n    sorted_words = [list(num_dict.keys())[list(num_dict.values()).index(num)] for num in sorted_nums]\n    \n    # Join the sorted words into a string and return it\n    return ' '.join(sorted_words)\n\n# Test the function\nprint(sort_numbers('three one five'))  # Output: 'one three five'\n```\n\nThis script first maps the input string of words to a list of numbers using a dictionary. It then sorts the numbers and converts them back to words using the same dictionary. The sorted words are then joined into a string and returned.\n",
+  "wall_seconds": 86.578,
+  "done_reason": "stop",
+  "prompt_eval_count": 228,
+  "eval_count": 456,
+  "eval_duration_ns": 78285572000,
+  "load_duration_ns": 13615300
+}

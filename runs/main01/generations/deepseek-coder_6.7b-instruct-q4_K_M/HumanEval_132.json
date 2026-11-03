@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/132",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef is_nested(string):\n    '''\n    Create a function that takes a string as input which contains only square brackets.\n    The function should return True if and only if there is a valid subsequence of brackets \n    where at least one bracket in the subsequence is nested.\n\n    is_nested('[[]]') ➞ True\n    is_nested('[]]]]]]][[[[[]') ➞ False\n    is_nested('[][]') ➞ False\n    is_nested('[]') ➞ False\n    is_nested('[[][]]') ➞ True\n    is_nested('[[]][[') ➞ True\n    '''\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T03:30:07+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef is_nested(string):\n    stack = []\n    for bracket in string:\n        if bracket == '[':\n            stack.append(bracket)\n        elif bracket == ']':\n            if len(stack) == 0:\n                return False\n            stack.pop()\n    return len(stack) == 0\n\nprint(is_nested('[[]]'))  # ➞ True\nprint(is_nested('[]]]]]]][[[[[]'))  # ➞ False\nprint(is_nested('[][]'))  # ➞ False\nprint(is_nested('[]'))  # ➞ False\nprint(is_nested('[[][]]'))  # ➞ True\nprint(is_nested('[[]][['))  # ➞ True\n```\n\nThis script uses a stack to keep track of the brackets. It iterates over the string, adding open brackets to the stack and popping them off when it encounters a closing bracket. If it encounters a closing bracket but the stack is empty (meaning there is no matching open bracket), it returns False. If it finishes iterating over the string without returning, it checks if the stack is empty. If it is, it returns True, indicating that there is at least one valid subsequence of brackets where at least one bracket is nested. If the stack is not empty, it returns False.\n",
+  "wall_seconds": 70.131,
+  "done_reason": "stop",
+  "prompt_eval_count": 268,
+  "eval_count": 346,
+  "eval_duration_ns": 59800746000,
+  "load_duration_ns": 15315900
+}

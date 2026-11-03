@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct-q4_K_M",
+  "model_digest": "dfd9bbf35961b4480dc476bb9a32730c3ede03b18a52f1b0901e74d43d338667",
+  "task_id": "HumanEval/136",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef largest_smallest_integers(lst):\n    '''\n    Create a function that returns a tuple (a, b), where 'a' is\n    the largest of negative integers, and 'b' is the smallest\n    of positive integers in a list.\n    If there is no negative or positive integers, return them as None.\n\n    Examples:\n    largest_smallest_integers([2, 4, 1, 3, 5, 7]) == (None, 1)\n    largest_smallest_integers([]) == (None, None)\n    largest_smallest_integers([0]) == (None, None)\n    '''\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T00:36:34+00:00",
+  "status": "ok",
+  "text": "\nHere is a self-contained Python script that solves the problem:\n```\ndef largest_smallest_integers(lst):\n    largest_negative = None\n    smallest_positive = None\n    for i in lst:\n        if i < 0 and (largest_negative is None or i > largest_negative):\n            largest_negative = i\n        elif i > 0 and (smallest_positive is None or i < smallest_positive):\n            smallest_positive = i\n    return (largest_negative, smallest_positive)\n```\nThis script uses a simple loop to iterate over the elements of the input list. For each element, it checks if it is a negative integer and if it is larger than the current largest negative integer, and if it is a positive integer and if it is smaller than the current smallest positive integer. If it is, it updates the corresponding variables. Finally, it returns a tuple containing the largest negative integer and the smallest positive integer.\n\nHere is an example usage of the script:\n```\nprint(largest_smallest_integers([2, 4, 1, 3, 5, 7]))\n# Output: (None, 1)\n\nprint(largest_smallest_integers([]))\n# Output: (None, None)\n\nprint(largest_smallest_integers([0]))\n# Output: (None, None)\n```",
+  "wall_seconds": 62.161,
+  "done_reason": "stop",
+  "prompt_eval_count": 198,
+  "eval_count": 318,
+  "eval_duration_ns": 53338095000,
+  "load_duration_ns": 22062300
+}

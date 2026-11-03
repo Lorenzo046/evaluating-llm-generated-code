@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct",
+  "model_digest": "ce298d984115b93bb1b191b47fee6b39e4e9fbd5f18e651c02f9fa74e0edcd13",
+  "task_id": "HumanEval/0",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\nfrom typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 768,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-16T18:14:42+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\nfrom typing import List\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\"\n    Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n    numbers.sort()\n    for i in range(1, len(numbers)):\n        if numbers[i] - numbers[i - 1] < threshold:\n            return True\n    return False\n\nif __name__ == \"__main__\":\n    import doctest\n    doctest.testmod()\n```\n\nThis script first sorts the list of numbers. Then it iterates over the sorted list, comparing each number with the previous one. If the difference between any two numbers is less than the threshold, the function returns `True`. If no such pair is found after checking all numbers, the function returns `False`.\n\nThe `doctest.testmod()` function is used to run the tests embedded in the function's docstring.\n",
+  "wall_seconds": 74.381,
+  "done_reason": "stop",
+  "prompt_eval_count": 232,
+  "eval_count": 324,
+  "eval_duration_ns": 51575472000,
+  "load_duration_ns": 8834712900
+}

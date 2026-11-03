@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/66",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef digitSum(s):\n    \"\"\"Task\n    Write a function that takes a string as input and returns the sum of the upper characters only'\n    ASCII codes.\n\n    Examples:\n        digitSum(\"\") => 0\n        digitSum(\"abAB\") => 131\n        digitSum(\"abcCd\") => 67\n        digitSum(\"helloE\") => 69\n        digitSum(\"woArBld\") => 131\n        digitSum(\"aAaaaXa\") => 153\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T02:17:00+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef digitSum(s):\n    \"\"\"\n    This function takes a string as input and returns the sum of the ASCII codes of the uppercase characters in the string.\n\n    Examples:\n        digitSum(\"\") → 0\n        digitSum(\"abAB\") → 131\n        digitSum(\"abcCd\") → 67\n        digitSum(\"helloE\") → 69\n        digitSum(\"woArBld\") → 131\n        digitSum(\"aAaaaXa\") → 153\n    \"\"\"\n    return sum(ord(c) for c in s if c.isupper())\n\n# Test cases\nprint(digitSum(\"\"))  # → 0\nprint(digitSum(\"abAB\"))  # → 131\nprint(digitSum(\"abcCd\"))  # → 67\nprint(digitSum(\"helloE\"))  # → 69\nprint(digitSum(\"woArBld\"))  # → 131\nprint(digitSum(\"aAaaaXa\"))  # → 153\n```\n\nThis script defines a function `digitSum` that takes a string `s` as input. It uses a generator expression to iterate over each character `c` in `s`. If `c` is an uppercase letter (determined by the `isupper` method), it adds the ASCII value of `c` (determined by the `ord` function) to the sum. The sum is returned as the result.\n\nThe test cases at the end of the script demonstrate the function with various inputs.\n",
+  "wall_seconds": 75.498,
+  "done_reason": "stop",
+  "prompt_eval_count": 227,
+  "eval_count": 393,
+  "eval_duration_ns": 67467202000,
+  "load_duration_ns": 22216600
+}

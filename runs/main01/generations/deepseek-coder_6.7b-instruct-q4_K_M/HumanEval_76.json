@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/76",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef is_simple_power(x, n):\n    \"\"\"Your task is to write a function that returns true if a number x is a simple\n    power of n and false in other cases.\n    x is a simple power of n if n**int=x\n    For example:\n    is_simple_power(1, 4) => true\n    is_simple_power(2, 2) => true\n    is_simple_power(8, 2) => true\n    is_simple_power(3, 2) => false\n    is_simple_power(3, 1) => false\n    is_simple_power(5, 3) => false\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T02:28:28+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef is_simple_power(x, n):\n    if x == 1:\n        return True\n    if n == 1:\n        return False\n    i = 2\n    while i <= x:\n        if i**n == x:\n            return True\n        i += 1\n    return False\n\n# Test cases\nprint(is_simple_power(1, 4))  # True\nprint(is_simple_power(2, 2))  # True\nprint(is_simple_power(8, 2))  # True\nprint(is_simple_power(3, 2))  # False\nprint(is_simple_power(3, 1))  # False\nprint(is_simple_power(5, 3))  # False\n```\n\nThis script defines a function `is_simple_power(x, n)` that checks if `x` is a simple power of `n`. It does this by iterating over the integers from 2 up to `x`, and checking if `n` raised to the power of the current integer equals `x`. If it does, the function returns `True`; otherwise, it returns `False`.\n\nThe test cases at the end of the script demonstrate the function's behavior on a variety of inputs.\n",
+  "wall_seconds": 61.987,
+  "done_reason": "stop",
+  "prompt_eval_count": 258,
+  "eval_count": 307,
+  "eval_duration_ns": 52648593000,
+  "load_duration_ns": 24914300
+}

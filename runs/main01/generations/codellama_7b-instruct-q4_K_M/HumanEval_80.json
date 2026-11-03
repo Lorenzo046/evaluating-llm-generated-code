@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct-q4_K_M",
+  "model_digest": "dfd9bbf35961b4480dc476bb9a32730c3ede03b18a52f1b0901e74d43d338667",
+  "task_id": "HumanEval/80",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef is_happy(s):\n    \"\"\"You are given a string s.\n    Your task is to check if the string is happy or not.\n    A string is happy if its length is at least 3 and every 3 consecutive letters are distinct\n    For example:\n    is_happy(a) => False\n    is_happy(aa) => False\n    is_happy(abcd) => True\n    is_happy(aabb) => False\n    is_happy(adb) => True\n    is_happy(xyy) => False\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-26T23:19:16+00:00",
+  "status": "ok",
+  "text": "\nHere is a self-contained Python script that solves the problem:\n```\ndef is_happy(s):\n    \"\"\"\n    Check if the string is happy or not.\n    A string is happy if its length is at least 3 and every 3 consecutive letters are distinct\n    \"\"\"\n    if len(s) < 3:\n        return False\n    for i in range(len(s) - 2):\n        if s[i] == s[i + 1] and s[i + 1] == s[i + 2]:\n            return False\n    return True\n```\nExplanation:\n\n* The function first checks if the length of the string is at least 3. If it is not, it returns `False`.\n* Then, it iterates over the string, starting from the first letter, and checks if the next 3 letters are distinct. If they are not, it returns `False`.\n* If the string is at least 3 letters long and all 3-letter sequences are distinct, the function returns `True`.\n\nFor example, if we call the function with the string `\"abcd\"`, it will return `True`, because the string is at least 3 letters long and every 3-letter sequence is distinct. If we call the function with the string `\"aabb\"`, it will return `False`, because the string is only 2 letters long and the 3-letter sequence `\"abb\"` is not distinct.",
+  "wall_seconds": 64.622,
+  "done_reason": "stop",
+  "prompt_eval_count": 180,
+  "eval_count": 323,
+  "eval_duration_ns": 56438856000,
+  "load_duration_ns": 14830300
+}

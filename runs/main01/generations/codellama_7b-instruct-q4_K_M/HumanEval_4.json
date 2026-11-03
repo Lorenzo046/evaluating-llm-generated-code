@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct-q4_K_M",
+  "model_digest": "dfd9bbf35961b4480dc476bb9a32730c3ede03b18a52f1b0901e74d43d338667",
+  "task_id": "HumanEval/4",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\nfrom typing import List\n\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    \"\"\" For a given list of input numbers, calculate Mean Absolute Deviation\n    around the mean of this dataset.\n    Mean Absolute Deviation is the average absolute difference between each\n    element and a centerpoint (mean in this case):\n    MAD = average | x - x_mean |\n    >>> mean_absolute_deviation([1.0, 2.0, 3.0, 4.0])\n    1.0\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-26T21:49:40+00:00",
+  "status": "ok",
+  "text": "\nHere is a self-contained Python script that solves the problem:\n```\nfrom typing import List\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    \"\"\" For a given list of input numbers, calculate Mean Absolute Deviation\n    around the mean of this dataset.\n    Mean Absolute Deviation is the average absolute difference between each\n    element and a centerpoint (mean in this case):\n    MAD = average | x - x_mean |\n    >>> mean_absolute_deviation([1.0, 2.0, 3.0, 4.0])\n    1.0\n    \"\"\"\n    mean = sum(numbers) / len(numbers)\n    deviations = [abs(x - mean) for x in numbers]\n    return sum(deviations) / len(deviations)\n```\nThis script defines a function `mean_absolute_deviation` that takes a list of floating-point numbers as input and returns the mean absolute deviation around the mean of the dataset. The function first calculates the mean of the input list using the `sum` function and the `len` function, and then calculates the absolute difference between each element and the mean using a list comprehension. Finally, the function calculates the mean of the absolute differences and returns it.\n\nHere is an example usage of the script:\n```\n>>> mean_absolute_deviation([1.0, 2.0, 3.0, 4.0])\n1.0\n```\nThis would calculate the mean absolute deviation around the mean of the dataset `[1.0, 2.0, 3.0, 4.0]`.",
+  "wall_seconds": 70.08,
+  "done_reason": "stop",
+  "prompt_eval_count": 174,
+  "eval_count": 372,
+  "eval_duration_ns": 63000653000,
+  "load_duration_ns": 18305400
+}

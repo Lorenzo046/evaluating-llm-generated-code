@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/51",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef remove_vowels(text):\n    \"\"\"\n    remove_vowels is a function that takes string and returns string without vowels.\n    >>> remove_vowels('')\n    ''\n    >>> remove_vowels(\"abcdef\\nghijklm\")\n    'bcdf\\nghjklm'\n    >>> remove_vowels('abcdef')\n    'bcdf'\n    >>> remove_vowels('aaaaa')\n    ''\n    >>> remove_vowels('aaBAA')\n    'B'\n    >>> remove_vowels('zbcd')\n    'zbcd'\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T02:02:56+00:00",
+  "status": "ok",
+  "text": "Here is the Python script that solves the problem:\n\n```python\ndef remove_vowels(text):\n    vowels = 'aeiouAEIOU'\n    return ''.join([char for char in text if char not in vowels])\n\n# Test cases\nprint(remove_vowels(''))  # ''\nprint(remove_vowels(\"abcdef\\nghijklm\"))  # 'bcdf\\nghjklm'\nprint(remove_vowels('abcdef'))  # 'bcdf'\nprint(remove_vowels('aaaaa'))  # ''\nprint(remove_vowels('aaBAA'))  # 'B'\nprint(remove_vowels('zbcd'))  # 'zbcd'\n```\n\nThis script defines a function `remove_vowels` that takes a string as input and returns a string with all vowels removed. It does this by using a list comprehension to iterate over each character in the input string, and only includes it in the output string if it is not a vowel. The `join` function is used to concatenate the characters back into a single string.\n\nThe test cases at the end of the script demonstrate that the function works as expected.\n",
+  "wall_seconds": 59.207,
+  "done_reason": "stop",
+  "prompt_eval_count": 248,
+  "eval_count": 285,
+  "eval_duration_ns": 48899645000,
+  "load_duration_ns": 10765200
+}

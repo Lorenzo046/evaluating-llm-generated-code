@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct-q4_K_M",
+  "model_digest": "dfd9bbf35961b4480dc476bb9a32730c3ede03b18a52f1b0901e74d43d338667",
+  "task_id": "HumanEval/56",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef correct_bracketing(brackets: str):\n    \"\"\" brackets is a string of \"<\" and \">\".\n    return True if every opening bracket has a corresponding closing bracket.\n\n    >>> correct_bracketing(\"<\")\n    False\n    >>> correct_bracketing(\"<>\")\n    True\n    >>> correct_bracketing(\"<<><>>\")\n    True\n    >>> correct_bracketing(\"><<>\")\n    False\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-26T22:46:57+00:00",
+  "status": "ok",
+  "text": "\nHere is a self-contained Python script that solves the problem:\n```\ndef correct_bracketing(brackets: str):\n    stack = []\n    for bracket in brackets:\n        if bracket == \"<\":\n            stack.append(bracket)\n        elif bracket == \">\":\n            if not stack:\n                return False\n            stack.pop()\n    return not stack\n```\nExplanation:\n\n* The function `correct_bracketing` takes a string of \"<\" and \">\" as input.\n* It creates an empty stack `stack`.\n* It iterates over the characters in the input string.\n* If the character is \"<\", it pushes it onto the stack.\n* If the character is \">\", it checks if the stack is empty. If it is, it returns `False`. Otherwise, it pops the top element from the stack.\n* If the stack is empty at the end of the iteration, it returns `True`. Otherwise, it returns `False`.\n\nTest cases:\n\n* `correct_bracketing(\"<\")` returns `False`\n* `correct_bracketing(\"<>\")` returns `True`\n* `correct_bracketing(\"<<><>>\")` returns `True`\n* `correct_bracketing(\"><<>\")` returns `False`",
+  "wall_seconds": 55.497,
+  "done_reason": "stop",
+  "prompt_eval_count": 151,
+  "eval_count": 292,
+  "eval_duration_ns": 49199153000,
+  "load_duration_ns": 13516500
+}

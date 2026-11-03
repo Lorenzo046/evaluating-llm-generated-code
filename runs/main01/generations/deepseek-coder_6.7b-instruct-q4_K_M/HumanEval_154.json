@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/154",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef cycpattern_check(a , b):\n    \"\"\"You are given 2 words. You need to return True if the second word or any of its rotations is a substring in the first word\n    cycpattern_check(\"abcd\",\"abd\") => False\n    cycpattern_check(\"hello\",\"ell\") => True\n    cycpattern_check(\"whassup\",\"psus\") => False\n    cycpattern_check(\"abab\",\"baa\") => True\n    cycpattern_check(\"efef\",\"eeff\") => False\n    cycpattern_check(\"himenss\",\"simen\") => True\n\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T03:52:54+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef cycpattern_check(a, b):\n    # Check if b is a substring of a\n    if b in a:\n        return True\n\n    # Check if any rotation of b is a substring of a\n    for i in range(len(b)):\n        if b[i:] + b[:i] in a:\n            return True\n\n    # If no rotation of b is a substring of a, return False\n    return False\n\n# Test cases\nprint(cycpattern_check(\"abcd\",\"abd\"))  # False\nprint(cycpattern_check(\"hello\",\"ell\"))  # True\nprint(cycpattern_check(\"whassup\",\"psus\"))  # False\nprint(cycpattern_check(\"abab\",\"baa\"))  # True\nprint(cycpattern_check(\"efef\",\"eeff\"))  # False\nprint(cycpattern_check(\"himenss\",\"simen\"))  # True\n```\n\nThis script first checks if the second word is a substring of the first word. If it is, it returns True. If not, it checks if any of the rotations of the second word are substrings of the first word. If any rotation is a substring, it returns True. If no rotation is a substring, it returns False.\n",
+  "wall_seconds": 62.546,
+  "done_reason": "stop",
+  "prompt_eval_count": 248,
+  "eval_count": 310,
+  "eval_duration_ns": 53275647000,
+  "load_duration_ns": 15168300
+}

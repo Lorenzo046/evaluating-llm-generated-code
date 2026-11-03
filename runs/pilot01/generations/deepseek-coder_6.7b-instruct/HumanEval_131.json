@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct",
+  "model_digest": "ce298d984115b93bb1b191b47fee6b39e4e9fbd5f18e651c02f9fa74e0edcd13",
+  "task_id": "HumanEval/131",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef digits(n):\n    \"\"\"Given a positive integer n, return the product of the odd digits.\n    Return 0 if all digits are even.\n    For example:\n    digits(1)  == 1\n    digits(4)  == 0\n    digits(235) == 15\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 768,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-16T18:25:12+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef digits(n):\n    product = 1\n    for digit in str(n):\n        if int(digit) % 2 != 0:\n            product *= int(digit)\n    return product if product != 1 else 0\n\n# Test cases\nprint(digits(1))  # 1\nprint(digits(4))  # 0\nprint(digits(235))  # 15\n```\n\nThis script works by converting the input number into a string, then iterating over each character in the string. If the character is an odd number (determined by checking if the remainder of dividing it by 2 is not 0), it is multiplied with the running product. If no odd digits are found, the product remains 1 and 0 is returned.\n",
+  "wall_seconds": 36.945,
+  "done_reason": "stop",
+  "prompt_eval_count": 177,
+  "eval_count": 200,
+  "eval_duration_ns": 30981893000,
+  "load_duration_ns": 11131900
+}

@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/156",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef int_to_mini_roman(number):\n    \"\"\"\n    Given a positive integer, obtain its roman numeral equivalent as a string,\n    and return it in lowercase.\n    Restrictions: 1 <= num <= 1000\n\n    Examples:\n    >>> int_to_mini_roman(19) == 'xix'\n    >>> int_to_mini_roman(152) == 'clii'\n    >>> int_to_mini_roman(426) == 'cdxxvi'\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T03:54:43+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef int_to_mini_roman(number):\n    val = [\n        1000, 900, 500, 400,\n        100, 90, 50, 40,\n        10, 9, 5, 4,\n        1\n        ]\n    syb = [\n        'm', 'cm', 'd', 'cd',\n        'c', 'xc', 'l', 'xl',\n        'x', 'ix', 'v', 'iv',\n        'i'\n        ]\n    roman_num = ''\n    i = 0\n    while  number > 0:\n        for _ in range(number // val[i]):\n            roman_num += syb[i]\n            number -= val[i]\n        i += 1\n    return roman_to_mini(roman_num)\n\ndef roman_to_mini(roman_num):\n    roman_num = roman_num.replace('iiii', 'iv')\n    roman_num = roman_num.replace('cccc', 'cd')\n    roman_num = roman_num.replace('viv', 'ix')\n    roman_num = roman_num.replace('lxl', 'xc')\n    roman_num = roman_num.replace('dcd', 'cm')\n    return roman_num\n\nprint(int_to_mini_roman(19))  # 'xix'\nprint(int_to_mini_roman(152))  # 'clii'\nprint(int_to_mini_roman(426))  # 'cdxxvi'\n```\n\nThis script first converts the integer to its roman numeral equivalent using a while loop and a list of roman numerals and their corresponding values. It then simplifies the roman numeral to its mini form by replacing 'iiii' with 'iv', 'cccc' with 'cd', 'viv' with 'ix', 'lxl' with 'xc', and 'dcd' with 'cm'.\n",
+  "wall_seconds": 95.05,
+  "done_reason": "stop",
+  "prompt_eval_count": 239,
+  "eval_count": 496,
+  "eval_duration_ns": 86498135000,
+  "load_duration_ns": 17559800
+}

@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct-q4_K_M",
+  "model_digest": "dfd9bbf35961b4480dc476bb9a32730c3ede03b18a52f1b0901e74d43d338667",
+  "task_id": "HumanEval/58",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef common(l1: list, l2: list):\n    \"\"\"Return sorted unique common elements for two lists.\n    >>> common([1, 4, 3, 34, 653, 2, 5], [5, 7, 1, 5, 9, 653, 121])\n    [1, 5, 653]\n    >>> common([5, 3, 2, 8], [3, 2])\n    [2, 3]\n\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-26T22:49:07+00:00",
+  "status": "ok",
+  "text": "\nHere is a self-contained Python script that solves the problem:\n```\ndef common(l1, l2):\n    return sorted(set(l1).intersection(set(l2)))\n```\nExplanation:\n\n* `set(l1)` creates a set from the first list `l1`.\n* `set(l2)` creates a set from the second list `l2`.\n* `set(l1).intersection(set(l2))` returns the intersection of the two sets, i.e., the elements that are common to both sets.\n* `sorted(set(l1).intersection(set(l2)))` sorts the intersection of the two sets in ascending order.\n\nNote that the `sorted` function is used to sort the intersection of the two sets in ascending order. If you want to sort the intersection in descending order, you can use the `sorted` function with the `reverse` parameter set to `True`. For example:\n```\ndef common(l1, l2):\n    return sorted(set(l1).intersection(set(l2)), reverse=True)\n```\nThis will return the sorted intersection of the two lists in descending order.",
+  "wall_seconds": 53.408,
+  "done_reason": "stop",
+  "prompt_eval_count": 172,
+  "eval_count": 270,
+  "eval_duration_ns": 45838399000,
+  "load_duration_ns": 14614600
+}

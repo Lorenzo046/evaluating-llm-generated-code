@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct-q4_K_M",
+  "model_digest": "dfd9bbf35961b4480dc476bb9a32730c3ede03b18a52f1b0901e74d43d338667",
+  "task_id": "HumanEval/19",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\nfrom typing import List\n\n\ndef sort_numbers(numbers: str) -> str:\n    \"\"\" Input is a space-delimited string of numberals from 'zero' to 'nine'.\n    Valid choices are 'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight' and 'nine'.\n    Return the string with numbers sorted from smallest to largest\n    >>> sort_numbers('three one five')\n    'one three five'\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-26T22:07:51+00:00",
+  "status": "ok",
+  "text": "\nHere is a self-contained Python script that solves the problem:\n```\nfrom typing import List\n\ndef sort_numbers(numbers: str) -> str:\n    \"\"\" Input is a space-delimited string of numberals from 'zero' to 'nine'.\n    Valid choices are 'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight' and 'nine'.\n    Return the string with numbers sorted from smallest to largest\n    >>> sort_numbers('three one five')\n    'one three five'\n    \"\"\"\n    number_list = numbers.split()\n    number_list.sort(key=int)\n    return ' '.join(number_list)\n```\nExplanation:\n\n* The `from typing import List` statement imports the `List` type from the `typing` module.\n* The `def sort_numbers(numbers: str) -> str` function definition specifies that the function takes a string `numbers` as input and returns a string.\n* The function first splits the input string into a list of number strings using the `split()` method.\n* The list of number strings is then sorted using the `sort()` method, with the `key` parameter set to `int` to sort the numbers based on their numerical value.\n* Finally, the sorted list of number strings is joined back into a single string using the `join()` method and returned as the output of the function.\n\nNote that this script assumes that the input string contains only valid number strings from 'zero' to 'nine'. If the input string contains other characters, the script will raise a `ValueError`.",
+  "wall_seconds": 69.126,
+  "done_reason": "stop",
+  "prompt_eval_count": 162,
+  "eval_count": 369,
+  "eval_duration_ns": 62160735000,
+  "load_duration_ns": 19359700
+}

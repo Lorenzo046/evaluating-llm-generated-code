@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/39",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef prime_fib(n: int):\n    \"\"\"\n    prime_fib returns n-th number that is a Fibonacci number and it's also prime.\n    >>> prime_fib(1)\n    2\n    >>> prime_fib(2)\n    3\n    >>> prime_fib(3)\n    5\n    >>> prime_fib(4)\n    13\n    >>> prime_fib(5)\n    89\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T01:50:24+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef is_prime(n: int) -> bool:\n    if n <= 1:\n        return False\n    if n <= 3:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += 6\n    return True\n\ndef fibonacci(n: int) -> int:\n    if n <= 1:\n        return n\n    else:\n        a, b = 0, 1\n        for _ in range(n - 1):\n            a, b = b, a + b\n        return b\n\ndef prime_fib(n: int) -> int:\n    i = 1\n    while True:\n        fib_num = fibonacci(i)\n        if is_prime(fib_num):\n            n -= 1\n            if n == 0:\n                return fib_num\n        i += 1\n\n# Test cases\nprint(prime_fib(1))  # 2\nprint(prime_fib(2))  # 3\nprint(prime_fib(3))  # 5\nprint(prime_fib(4))  # 13\nprint(prime_fib(5))  # 89\n```\n\nThis script defines three functions:\n\n- `is_prime(n: int) -> bool`: checks if a number is prime.\n- `fibonacci(n: int) -> int`: calculates the n-th Fibonacci number.\n- `prime_fib(n: int) -> int`: finds the n-th Fibonacci number that is also prime.\n\nThe `prime_fib(n: int)` function uses a while loop to generate Fibonacci numbers and check if they are prime. If a Fibonacci number is prime, it decreases the count `n` by 1. When `n` reaches 0, the function returns the current Fibonacci number.\n\nPlease note that this script may take a long time to run for large inputs due to the nature of the problem.\n",
+  "wall_seconds": 103.226,
+  "done_reason": "stop",
+  "prompt_eval_count": 212,
+  "eval_count": 539,
+  "eval_duration_ns": 95218551000,
+  "load_duration_ns": 13754700
+}

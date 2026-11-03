@@ -1,0 +1,20 @@
+# Ambiente Python e cache
+.venv/
+__pycache__/
+*.pyc
+
+# Dataset scaricato: si riscarica e se ne verifica lo SHA-256
+data/
+
+# Ricostruibili rieseguendo `evaluate` a partire dalle generazioni
+runs/*/eval/
+
+# Run di autoverifica: si rifanno con `selftest`
+runs/selftest*/
+
+# Copie di sicurezza create da annotate.py
+runs/*/annotation/annotazione.backup-*.xlsx
+
+# File temporanei di Excel (compaiono mentre il foglio è aperto) e di Windows
+~$*
+Thumbs.db

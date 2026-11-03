@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct",
+  "model_digest": "ce298d984115b93bb1b191b47fee6b39e4e9fbd5f18e651c02f9fa74e0edcd13",
+  "task_id": "HumanEval/26",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\nfrom typing import List\n\n\ndef remove_duplicates(numbers: List[int]) -> List[int]:\n    \"\"\" From a list of integers, remove all elements that occur more than once.\n    Keep order of elements left the same as in the input.\n    >>> remove_duplicates([1, 2, 3, 2, 4])\n    [1, 3, 4]\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 768,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-16T18:17:08+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\nfrom typing import List\n\ndef remove_duplicates(numbers: List[int]) -> List[int]:\n    \"\"\" From a list of integers, remove all elements that occur more than once.\n    Keep order of elements left the same as in the input.\n    >>> remove_duplicates([1, 2, 3, 2, 4])\n    [1, 3, 4]\n    \"\"\"\n    result = []\n    seen = set()\n    for num in numbers:\n        if num not in seen:\n            seen.add(num)\n            result.append(num)\n    return result\n\n# Test the function\nprint(remove_duplicates([1, 2, 3, 2, 4]))\n```\n\nThis script defines a function `remove_duplicates` that takes a list of integers as input and returns a new list with all duplicates removed. The function uses a set to keep track of the numbers that have already been seen. If a number is not in the set, it is added to the result list and the set. The order of the elements in the input list is preserved in the output list.\n",
+  "wall_seconds": 49.596,
+  "done_reason": "stop",
+  "prompt_eval_count": 194,
+  "eval_count": 276,
+  "eval_duration_ns": 43533696000,
+  "load_duration_ns": 13248100
+}

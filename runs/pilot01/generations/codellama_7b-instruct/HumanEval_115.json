@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct",
+  "model_digest": "8fdf8f752f6e80de33e82f381aba784c025982752cd1ae9377add66449d2225f",
+  "task_id": "HumanEval/115",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\nimport math\n\ndef max_fill(grid, capacity):\n    \"\"\"\n    You are given a rectangular grid of wells. Each row represents a single well,\n    and each 1 in a row represents a single unit of water.\n    Each well has a corresponding bucket that can be used to extract water from it, \n    and all buckets have the same capacity.\n    Your task is to use the buckets to empty the wells.\n    Output the number of times you need to lower the buckets.\n\n    Example 1:\n        Input: \n            grid : [[0,0,1,0], [0,1,0,0], [1,1,1,1]]\n            bucket_capacity : 1\n        Output: 6\n\n    Example 2:\n        Input: \n            grid : [[0,0,1,1], [0,0,0,0], [1,1,1,1], [0,1,1,1]]\n            bucket_capacity : 2\n        Output: 5\n    \n    Example 3:\n        Input: \n            grid : [[0,0,0], [0,0,0]]\n            bucket_capacity : 5\n        Output: 0\n\n    Constraints:\n        * all wells have the same length\n        * 1 <= grid.length <= 10^2\n        * 1 <= grid[:,1].length <= 10^2\n        * grid[i][j] -> 0 | 1\n        * 1 <= capacity <= 10\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 768,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-16T17:55:54+00:00",
+  "status": "ok",
+  "text": "\nHere is a self-contained Python script that solves the problem:\n```\nimport math\n\ndef max_fill(grid, capacity):\n    \"\"\"\n    You are given a rectangular grid of wells. Each row represents a single well,\n    and each 1 in a row represents a single unit of water.\n    Each well has a corresponding bucket that can be used to extract water from it, \n    and all buckets have the same capacity.\n    Your task is to use the buckets to empty the wells.\n    Output the number of times you need to lower the buckets.\n\n    Example 1:\n        Input: \n            grid : [[0,0,1,0], [0,1,0,0], [1,1,1,1]]\n            bucket_capacity : 1\n        Output: 6\n\n    Example 2:\n        Input: \n            grid : [[0,0,1,1], [0,0,0,0], [1,1,1,1], [0,1,1,1]]\n            bucket_capacity : 2\n        Output: 5\n    \n    Example 3:\n        Input: \n            grid : [[0,0,0], [0,0,0]]\n            bucket_capacity : 5\n        Output: 0\n\n    Constraints:\n        * all wells have the same length\n        * 1 <= grid.length <= 10^2\n        * 1 <= grid[:,1].length <= 10^2\n        * grid[i][j] -> 0 | 1\n        * 1 <= capacity <= 10\n    \"\"\"\n\n    # Initialize variables\n    rows = len(grid)\n    cols = len(grid[0])\n    bucket_count = 0\n    bucket_capacity = capacity\n    well_count = 0\n    well_water_level = 0\n    bucket_water_level = 0\n    bucket_water_level_sum = 0\n    bucket_water_level_max = 0\n    bucket_water_level_min = 0\n    bucket_water_level_avg = 0\n    bucket_water_level_std = 0\n    bucket_water_level_var = 0\n    bucket_water_level_skew = 0\n    bucket_water_level_kurt = 0\n    bucket_water_level_median = 0\n    bucket_water_level_q1 = 0\n    bucket_water_level_q2 = 0\n    bucket_water_level_q3 = 0\n    bucket_water_level_iqr = 0\n    bucket_water_level_mad = 0\n    bucket_water_level_sem = 0\n    bucket_water_level_cv = 0\n    bucket_water_level_mse = 0\n    bucket_water_level_r2 = 0\n    bucket_water_level_r = 0\n    bucket_water_level_p = 0\n    bucket_water_level_t = 0\n    bucket_water_level_f = 0\n    bucket_water_level_chi2 = 0\n    bucket_water_level_f_p = 0\n    bucket_water_level_f_t = 0\n    bucket",
+  "wall_seconds": 165.102,
+  "done_reason": "length",
+  "prompt_eval_count": 410,
+  "eval_count": 768,
+  "eval_duration_ns": 142516761000,
+  "load_duration_ns": 13330900
+}

@@ -1,0 +1,170 @@
+{
+  "environment": {
+    "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+    "python_executable": "C:\\Users\\loren\\Desktop\\pilota-tesi\\.venv\\Scripts\\python.exe",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "packages": {
+      "radon": "6.0.1",
+      "bandit": "1.9.4"
+    },
+    "pip_freeze_sha256": "631eaa66afc602c0efbba2f8e0f4a594eb034a3013c38601300fb38a3c8eb5ea"
+  },
+  "history": [
+    {
+      "section": "environment",
+      "at": "2026-10-16T16:28:26+00:00"
+    },
+    {
+      "section": "dataset",
+      "at": "2026-10-16T16:28:26+00:00"
+    },
+    {
+      "section": "harness_sha256",
+      "at": "2026-10-16T16:28:26+00:00"
+    },
+    {
+      "section": "generation",
+      "at": "2026-10-16T17:27:03+00:00"
+    },
+    {
+      "section": "generation",
+      "at": "2026-10-16T17:44:28+00:00"
+    },
+    {
+      "section": "generation",
+      "at": "2026-10-16T18:14:42+00:00"
+    },
+    {
+      "section": "sandbox",
+      "at": "2026-10-17T09:44:42+00:00"
+    },
+    {
+      "section": "sandbox",
+      "at": "2026-10-17T09:49:28+00:00"
+    },
+    {
+      "section": "sandbox",
+      "at": "2026-10-17T09:50:48+00:00"
+    },
+    {
+      "section": "sandbox",
+      "at": "2026-10-17T09:52:00+00:00"
+    }
+  ],
+  "dataset": {
+    "name": "HumanEval+",
+    "version": "v0.1.10",
+    "url": "https://github.com/evalplus/humanevalplus_release/releases/download/v0.1.10/HumanEvalPlus.jsonl.gz",
+    "seed": 2026,
+    "n_tasks": 20,
+    "exclude": [
+      "HumanEval/32",
+      "HumanEval/38",
+      "HumanEval/50"
+    ],
+    "sha256_verified": "272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101",
+    "n_available": 164,
+    "selected": [
+      "HumanEval/0",
+      "HumanEval/20",
+      "HumanEval/26",
+      "HumanEval/28",
+      "HumanEval/30",
+      "HumanEval/60",
+      "HumanEval/64",
+      "HumanEval/84",
+      "HumanEval/110",
+      "HumanEval/115",
+      "HumanEval/128",
+      "HumanEval/131",
+      "HumanEval/134",
+      "HumanEval/143",
+      "HumanEval/145",
+      "HumanEval/149",
+      "HumanEval/153",
+      "HumanEval/156",
+      "HumanEval/160",
+      "HumanEval/162"
+    ]
+  },
+  "harness_sha256": "c81df6c70982cc326cba52a2db8b4387a0bbc9e07d8e95a978301423cf29cc64",
+  "generation": {
+    "models": {
+      "qwen2.5-coder:7b-instruct": {
+        "name": "qwen2.5-coder:7b-instruct",
+        "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "size_bytes": 4683087561,
+        "modified_at": "2026-10-16T18:24:25.7447094+02:00",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "7.6B",
+          "quantization_level": "Q4_K_M"
+        },
+        "template_sha_prefix": "1e65450c30670713",
+        "parameters": ""
+      },
+      "codellama:7b-instruct": {
+        "name": "codellama:7b-instruct",
+        "digest": "8fdf8f752f6e80de33e82f381aba784c025982752cd1ae9377add66449d2225f",
+        "size_bytes": 3825910662,
+        "modified_at": "2026-10-16T18:25:49.241164+02:00",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "llama",
+          "families": null,
+          "parameter_size": "7B",
+          "quantization_level": "Q4_0"
+        },
+        "template_sha_prefix": "2e0493f67d0c8c9c",
+        "parameters": "rope_frequency_base            1e+06\nstop                           \"[INST]\"\nstop                           \"[/INST]\"\nstop                           \"<<SYS>>\"\nstop                           \"<</SYS>>\""
+      },
+      "deepseek-coder:6.7b-instruct": {
+        "name": "deepseek-coder:6.7b-instruct",
+        "digest": "ce298d984115b93bb1b191b47fee6b39e4e9fbd5f18e651c02f9fa74e0edcd13",
+        "size_bytes": 3827834503,
+        "modified_at": "2026-10-16T18:27:49.7045304+02:00",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "llama",
+          "families": [
+            "llama"
+          ],
+          "parameter_size": "7B",
+          "quantization_level": "Q4_0"
+        },
+        "template_sha_prefix": "8893e08fa9f91f7d",
+        "parameters": ""
+      }
+    },
+    "prompt_template": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\n{prompt}\n```\n",
+    "options": {
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42,
+      "num_predict": 768,
+      "num_ctx": 4096
+    },
+    "ollama_version": "0.40.5"
+  },
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "512m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 300,
+    "docker_server_version": "29.8.2",
+    "image_id": "sha256:6ffa743c485f670971f771b62472f9d67edcd7761027e7ac71c0f137c0a7d3f4",
+    "image_repo_digests": "[\"tesi-sandbox@sha256:6ffa743c485f670971f771b62472f9d67edcd7761027e7ac71c0f137c0a7d3f4\"]"
+  }
+}

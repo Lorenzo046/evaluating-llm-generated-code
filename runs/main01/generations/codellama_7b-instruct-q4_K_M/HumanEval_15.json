@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct-q4_K_M",
+  "model_digest": "dfd9bbf35961b4480dc476bb9a32730c3ede03b18a52f1b0901e74d43d338667",
+  "task_id": "HumanEval/15",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef string_sequence(n: int) -> str:\n    \"\"\" Return a string containing space-delimited numbers starting from 0 upto n inclusive.\n    >>> string_sequence(0)\n    '0'\n    >>> string_sequence(5)\n    '0 1 2 3 4 5'\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-26T22:03:18+00:00",
+  "status": "ok",
+  "text": "\nHere is a self-contained Python script that solves the problem:\n```\ndef string_sequence(n: int) -> str:\n    \"\"\" Return a string containing space-delimited numbers starting from 0 upto n inclusive.\n    >>> string_sequence(0)\n    '0'\n    >>> string_sequence(5)\n    '0 1 2 3 4 5'\n    \"\"\"\n    return ' '.join(str(i) for i in range(n+1))\n```\nExplanation:\n\n* The `string_sequence` function takes an integer `n` as input.\n* It uses a list comprehension to generate a list of strings representing the numbers from 0 to `n` inclusive.\n* The `join` method is used to concatenate the strings in the list with spaces between them.\n* The resulting string is returned by the function.\n\nTest cases:\n\n* `string_sequence(0)` should return `'0'`.\n* `string_sequence(5)` should return `'0 1 2 3 4 5'`.\n* `string_sequence(10)` should return `'0 1 2 3 4 5 6 7 8 9 10'`.",
+  "wall_seconds": 52.905,
+  "done_reason": "stop",
+  "prompt_eval_count": 123,
+  "eval_count": 284,
+  "eval_duration_ns": 48000342000,
+  "load_duration_ns": 22257900
+}

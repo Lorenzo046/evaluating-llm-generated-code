@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/119",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef match_parens(lst):\n    '''\n    You are given a list of two strings, both strings consist of open\n    parentheses '(' or close parentheses ')' only.\n    Your job is to check if it is possible to concatenate the two strings in\n    some order, that the resulting string will be good.\n    A string S is considered to be good if and only if all parentheses in S\n    are balanced. For example: the string '(())()' is good, while the string\n    '())' is not.\n    Return 'Yes' if there's a way to make a good string, and return 'No' otherwise.\n\n    Examples:\n    match_parens(['()(', ')']) == 'Yes'\n    match_parens([')', ')']) == 'No'\n    '''\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T03:14:19+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef match_parens(lst):\n    # Initialize the count of open and close parentheses\n    open_count = 0\n    close_count = 0\n\n    # Iterate over each string in the list\n    for string in lst:\n        # Iterate over each character in the string\n        for char in string:\n            # If the character is an open parenthesis, increment the count\n            if char == '(':\n                open_count += 1\n            # If the character is a close parenthesis, increment the count\n            elif char == ')':\n                close_count += 1\n\n    # If the number of open parentheses is greater than or equal to the number of close parentheses,\n    # it is possible to make a good string\n    if open_count >= close_count:\n        return 'Yes'\n    else:\n        return 'No'\n\n# Test the function\nprint(match_parens(['()(', ')']))  # Output: 'Yes'\nprint(match_parens([')', ')']))  # Output: 'No'\n```\n\nThis script works by iterating over each string in the list and then iterating over each character in the string. If the character is an open parenthesis, it increments the count of open parentheses. If the character is a close parenthesis, it increments the count of close parentheses. Finally, it checks if the number of open parentheses is greater than or equal to the number of close parentheses. If it is, it returns 'Yes', indicating that it is possible to make a good string. Otherwise, it returns 'No'.\n",
+  "wall_seconds": 79.528,
+  "done_reason": "stop",
+  "prompt_eval_count": 297,
+  "eval_count": 386,
+  "eval_duration_ns": 67607204000,
+  "load_duration_ns": 13678700
+}

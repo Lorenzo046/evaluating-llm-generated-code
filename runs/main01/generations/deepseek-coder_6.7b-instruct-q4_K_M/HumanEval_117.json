@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/117",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef select_words(s, n):\n    \"\"\"Given a string s and a natural number n, you have been tasked to implement \n    a function that returns a list of all words from string s that contain exactly \n    n consonants, in order these words appear in the string s.\n    If the string s is empty then the function should return an empty list.\n    Note: you may assume the input string contains only letters and spaces.\n    Examples:\n    select_words(\"Mary had a little lamb\", 4) ==> [\"little\"]\n    select_words(\"Mary had a little lamb\", 3) ==> [\"Mary\", \"lamb\"]\n    select_words(\"simple white space\", 2) ==> []\n    select_words(\"Hello world\", 4) ==> [\"world\"]\n    select_words(\"Uncle sam\", 3) ==> [\"Uncle\"]\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T03:12:25+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef select_words(s, n):\n    vowels = \"aeiouAEIOU\"\n    words = s.split()\n    consonants = [word for word in words if sum(1 for char in word if char not in vowels) == n]\n    return consonants\n\n# Test cases\nprint(select_words(\"Mary had a little lamb\", 4))  # [\"little\"]\nprint(select_words(\"Mary had a little lamb\", 3))  # [\"Mary\", \"lamb\"]\nprint(select_words(\"simple white space\", 2))  # []\nprint(select_words(\"Hello world\", 4))  # [\"world\"]\nprint(select_words(\"Uncle sam\", 3))  # [\"Uncle\"]\n```\n\nThis script first splits the input string `s` into a list of words. Then it creates a list of words that contain exactly `n` consonants. The number of consonants in a word is determined by counting the number of characters that are not vowels. The function then returns this list of words.\n",
+  "wall_seconds": 57.232,
+  "done_reason": "stop",
+  "prompt_eval_count": 309,
+  "eval_count": 260,
+  "eval_duration_ns": 44772911000,
+  "load_duration_ns": 13518500
+}

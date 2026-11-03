@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/155",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef even_odd_count(num):\n    \"\"\"Given an integer. return a tuple that has the number of even and odd digits respectively.\n\n     Example:\n        even_odd_count(-12) ==> (1, 1)\n        even_odd_count(123) ==> (1, 2)\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T03:53:57+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef even_odd_count(num):\n    even_count = 0\n    odd_count = 0\n    for digit in str(abs(num)):\n        if int(digit) % 2 == 0:\n            even_count += 1\n        else:\n            odd_count += 1\n    return (even_count, odd_count)\n\n# Test cases\nprint(even_odd_count(-12))  # ==> (1, 1)\nprint(even_odd_count(123))  # ==> (1, 2)\n```\n\nThis script works by converting the absolute value of the input number to a string, then iterating over each character in the string. If the character is an even number (i.e., the remainder of the division by 2 is 0), it increments the `even_count` variable. Otherwise, it increments the `odd_count` variable. Finally, it returns a tuple containing the counts of even and odd digits.\n",
+  "wall_seconds": 45.928,
+  "done_reason": "stop",
+  "prompt_eval_count": 179,
+  "eval_count": 241,
+  "eval_duration_ns": 40722223000,
+  "load_duration_ns": 13729500
+}

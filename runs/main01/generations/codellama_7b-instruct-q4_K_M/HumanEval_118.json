@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct-q4_K_M",
+  "model_digest": "dfd9bbf35961b4480dc476bb9a32730c3ede03b18a52f1b0901e74d43d338667",
+  "task_id": "HumanEval/118",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef get_closest_vowel(word):\n    \"\"\"You are given a word. Your task is to find the closest vowel that stands between \n    two consonants from the right side of the word (case sensitive).\n    \n    Vowels in the beginning and ending doesn't count. Return empty string if you didn't\n    find any vowel met the above condition. \n\n    You may assume that the given string contains English letter only.\n\n    Example:\n    get_closest_vowel(\"yogurt\") ==> \"u\"\n    get_closest_vowel(\"FULL\") ==> \"U\"\n    get_closest_vowel(\"quick\") ==> \"\"\n    get_closest_vowel(\"ab\") ==> \"\"\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T00:13:07+00:00",
+  "status": "ok",
+  "text": "\nHere is a self-contained Python script that solves the problem:\n```\ndef get_closest_vowel(word):\n    \"\"\"\n    Find the closest vowel that stands between two consonants from the right side of the word.\n    Vowels in the beginning and ending don't count.\n    Return empty string if no vowel is found.\n    \"\"\"\n    vowels = \"aeiou\"\n    consonants = \"bcdfghjklmnpqrstvwxyz\"\n    for i in range(len(word)-1, -1, -1):\n        if word[i] in consonants and word[i+1] in consonants:\n            return word[i]\n    return \"\"\n```\nHere is a breakdown of the script:\n\n1. The first line defines a list of vowels, `vowels`, which contains the letters \"a\", \"e\", \"i\", \"o\", and \"u\".\n2. The second line defines a list of consonants, `consonants`, which contains the letters \"b\", \"c\", \"d\", \"f\", \"g\", \"h\", \"j\", \"k\", \"l\", \"m\", \"n\", \"p\", \"q\", \"r\", \"s\", \"t\", \"v\", \"w\", \"x\", \"y\", and \"z\".\n3. The third line defines a for loop that iterates over the characters in the word, starting from the last character and moving backwards.\n4. The fourth line checks if the current character is a consonant and the next character is also a consonant. If both conditions are true, the script returns the current character, which is the closest vowel between two consonants.\n5. The final line returns an empty string if no vowel is found.\n\nThe script can be tested with the following examples:\n```\nprint(get_closest_vowel(\"yogurt\")) # Output: \"u\"\nprint(get_closest_vowel(\"FULL\")) # Output: \"U\"\nprint(get_closest_vowel(\"quick\")) # Output: \"\"\nprint(get_closest_vowel(\"ab\")) # Output: \"\"\n```",
+  "wall_seconds": 96.371,
+  "done_reason": "stop",
+  "prompt_eval_count": 220,
+  "eval_count": 498,
+  "eval_duration_ns": 85803402000,
+  "load_duration_ns": 16197800
+}

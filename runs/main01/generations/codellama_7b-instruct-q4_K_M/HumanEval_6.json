@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct-q4_K_M",
+  "model_digest": "dfd9bbf35961b4480dc476bb9a32730c3ede03b18a52f1b0901e74d43d338667",
+  "task_id": "HumanEval/6",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\nfrom typing import List\n\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    \"\"\" Input to this function is a string represented multiple groups for nested parentheses separated by spaces.\n    For each of the group, output the deepest level of nesting of parentheses.\n    E.g. (()()) has maximum two levels of nesting while ((())) has three.\n\n    >>> parse_nested_parens('(()()) ((())) () ((())()())')\n    [2, 3, 1, 3]\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-26T21:52:02+00:00",
+  "status": "ok",
+  "text": "\nHere is a self-contained Python script that solves the problem:\n```\nfrom typing import List\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    \"\"\" Input to this function is a string represented multiple groups for nested parentheses separated by spaces.\n    For each of the group, output the deepest level of nesting of parentheses.\n    E.g. (()()) has maximum two levels of nesting while ((())) has three.\n\n    >>> parse_nested_parens('(()()) ((())) () ((())()())')\n    [2, 3, 1, 3]\n    \"\"\"\n\n    # Initialize a list to store the results\n    results = []\n\n    # Iterate over the groups of parentheses in the input string\n    for group in paren_string.split(' '):\n        # Initialize a counter to keep track of the current level of nesting\n        level = 0\n\n        # Iterate over the characters in the current group\n        for char in group:\n            # If the character is an opening parenthesis, increase the level of nesting\n            if char == '(':\n                level += 1\n            # If the character is a closing parenthesis, decrease the level of nesting\n            elif char == ')':\n                level -= 1\n\n        # Add the current level of nesting to the results list\n        results.append(level)\n\n    # Return the results list\n    return results\n```\nThis script uses a simple state machine to parse the input string and determine the deepest level of nesting for each group of parentheses. The state machine starts in the initial state, which is not in a nested parentheses group. When it encounters an opening parenthesis, it moves to the nested state, which is in a nested parentheses group. When it encounters a closing parenthesis, it moves back to the initial state. The level of nesting is increased or decreased accordingly. The script uses a list to store the results, which is returned at the end.",
+  "wall_seconds": 84.786,
+  "done_reason": "stop",
+  "prompt_eval_count": 173,
+  "eval_count": 453,
+  "eval_duration_ns": 77277053000,
+  "load_duration_ns": 14607200
+}

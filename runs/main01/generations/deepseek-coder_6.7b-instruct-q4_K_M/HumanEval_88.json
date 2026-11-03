@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/88",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef sort_array(array):\n    \"\"\"\n    Given an array of non-negative integers, return a copy of the given array after sorting,\n    you will sort the given array in ascending order if the sum( first index value, last index value) is odd,\n    or sort it in descending order if the sum( first index value, last index value) is even.\n\n    Note:\n    * don't change the given array.\n\n    Examples:\n    * sort_array([]) => []\n    * sort_array([5]) => [5]\n    * sort_array([2, 4, 3, 0, 1, 5]) => [0, 1, 2, 3, 4, 5]\n    * sort_array([2, 4, 3, 0, 1, 5, 6]) => [6, 5, 4, 3, 2, 1, 0]\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T02:40:20+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef sort_array(array):\n    if not array:\n        return array\n    if len(array) == 1:\n        return array\n\n    first = array[0]\n    last = array[-1]\n\n    if (first + last) % 2 == 0:\n        return sorted(array, reverse=True)\n    else:\n        return sorted(array)\n\n# Test cases\nprint(sort_array([]))  # []\nprint(sort_array([5]))  # [5]\nprint(sort_array([2, 4, 3, 0, 1, 5]))  # [0, 1, 2, 3, 4, 5]\nprint(sort_array([2, 4, 3, 0, 1, 5, 6]))  # [6, 5, 4, 3, 2, 1, 0]\n```\n\nThis script first checks if the array is empty or contains only one element. If so, it returns the array as it is, as there's nothing to sort.\n\nThen it gets the first and last elements of the array. It calculates the sum of these two elements and checks if it's even or odd.\n\nIf the sum is even, it sorts the array in descending order (using the `sorted` function with `reverse=True`). If the sum is odd, it sorts the array in ascending order (using the `sorted` function without `reverse`).\n\nFinally, it tests the function with the provided test cases.\n",
+  "wall_seconds": 79.236,
+  "done_reason": "stop",
+  "prompt_eval_count": 328,
+  "eval_count": 373,
+  "eval_duration_ns": 65901028999,
+  "load_duration_ns": 14035100
+}

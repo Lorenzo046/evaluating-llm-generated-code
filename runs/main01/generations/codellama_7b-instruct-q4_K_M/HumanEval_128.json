@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct-q4_K_M",
+  "model_digest": "dfd9bbf35961b4480dc476bb9a32730c3ede03b18a52f1b0901e74d43d338667",
+  "task_id": "HumanEval/128",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef prod_signs(arr):\n    \"\"\"\n    You are given an array arr of integers and you need to return\n    sum of magnitudes of integers multiplied by product of all signs\n    of each number in the array, represented by 1, -1 or 0.\n    Note: return None for empty arr.\n\n    Example:\n    >>> prod_signs([1, 2, 2, -4]) == -9\n    >>> prod_signs([0, 1]) == 0\n    >>> prod_signs([]) == None\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T00:27:14+00:00",
+  "status": "ok",
+  "text": "\nHere is a self-contained Python script that solves the problem:\n```\ndef prod_signs(arr):\n    if not arr:\n        return None\n    product = 1\n    for num in arr:\n        sign = 1 if num > 0 else -1 if num < 0 else 0\n        product *= sign\n    return product\n```\nExplanation:\n\n* The function first checks if the input array is empty. If it is, it returns `None` using the `return` statement.\n* If the array is not empty, it initializes a variable `product` to 1.\n* It then iterates over the array using a `for` loop, and for each element `num` in the array, it calculates the sign of `num` using the ternary operator `sign = 1 if num > 0 else -1 if num < 0 else 0`.\n* It then multiplies `product` by the sign of `num` using the `*` operator.\n* Finally, it returns the product using the `return` statement.\n\nNote that the function uses the `if not arr:` syntax to check if the input array is empty. This is a more concise way of checking if a list is empty than using `if len(arr) == 0:`.",
+  "wall_seconds": 56.251,
+  "done_reason": "stop",
+  "prompt_eval_count": 175,
+  "eval_count": 291,
+  "eval_duration_ns": 48360677000,
+  "load_duration_ns": 16020600
+}

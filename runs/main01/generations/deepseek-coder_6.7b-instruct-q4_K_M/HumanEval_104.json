@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/104",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef unique_digits(x):\n    \"\"\"Given a list of positive integers x. return a sorted list of all \n    elements that hasn't any even digit.\n\n    Note: Returned list should be sorted in increasing order.\n    \n    For example:\n    >>> unique_digits([15, 33, 1422, 1])\n    [1, 15, 33]\n    >>> unique_digits([152, 323, 1422, 10])\n    []\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T02:58:19+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef unique_digits(x):\n    \"\"\"Given a list of positive integers x. return a sorted list of all \n    elements that hasn't any even digit.\n\n    Note: Returned list should be sorted in increasing order.\n    \n    For example:\n    >>> unique_digits([15, 33, 1422, 1])\n    [1, 15, 33]\n    >>> unique_digits([152, 323, 1422, 10])\n    []\n    \"\"\"\n    def has_even_digit(n):\n        \"\"\"Check if a number has an even digit.\"\"\"\n        return any(int(digit) % 2 == 0 for digit in str(n))\n\n    return sorted([num for num in x if not has_even_digit(num)])\n\n# Test cases\nprint(unique_digits([15, 33, 1422, 1]))  # [1, 15, 33]\nprint(unique_digits([152, 323, 1422, 10]))  # []\n```\n\nThis script defines a function `unique_digits` that takes a list of positive integers as input. It uses a helper function `has_even_digit` to check if a number has an even digit. The main function uses a list comprehension to generate a new list that contains only the numbers from the input list that do not have an even digit. The new list is then sorted in increasing order before being returned.\n",
+  "wall_seconds": 74.127,
+  "done_reason": "stop",
+  "prompt_eval_count": 226,
+  "eval_count": 379,
+  "eval_duration_ns": 66126217999,
+  "load_duration_ns": 16019900
+}

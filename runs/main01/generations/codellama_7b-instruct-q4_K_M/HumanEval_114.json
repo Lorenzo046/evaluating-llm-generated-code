@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct-q4_K_M",
+  "model_digest": "dfd9bbf35961b4480dc476bb9a32730c3ede03b18a52f1b0901e74d43d338667",
+  "task_id": "HumanEval/114",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef minSubArraySum(nums):\n    \"\"\"\n    Given an array of integers nums, find the minimum sum of any non-empty sub-array\n    of nums.\n    Example\n    minSubArraySum([2, 3, 4, 1, 2, 4]) == 1\n    minSubArraySum([-1, -2, -3]) == -6\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T00:05:54+00:00",
+  "status": "ok",
+  "text": "\nHere is a self-contained Python script that solves the problem:\n```\ndef minSubArraySum(nums):\n    \"\"\"\n    Given an array of integers nums, find the minimum sum of any non-empty sub-array\n    of nums.\n    Example\n    minSubArraySum([2, 3, 4, 1, 2, 4]) == 1\n    minSubArraySum([-1, -2, -3]) == -6\n    \"\"\"\n    # Initialize the minimum sum to infinity\n    min_sum = float('inf')\n    # Loop through the array and calculate the sum of each sub-array\n    for i in range(len(nums)):\n        sum = 0\n        for j in range(i, len(nums)):\n            sum += nums[j]\n            if sum < min_sum:\n                min_sum = sum\n    return min_sum\n```\nThis script uses a nested loop to iterate through the array and calculate the sum of each sub-array. The minimum sum is initialized to infinity and updated as the sum of each sub-array is calculated. The final minimum sum is returned at the end of the function.\n\nHere is an example usage of the script:\n```\nprint(minSubArraySum([2, 3, 4, 1, 2, 4])) # Output: 1\nprint(minSubArraySum([-1, -2, -3])) # Output: -6\n```\nThis script can be run in a Python interpreter or in a Python script file.",
+  "wall_seconds": 64.931,
+  "done_reason": "stop",
+  "prompt_eval_count": 139,
+  "eval_count": 350,
+  "eval_duration_ns": 58905391000,
+  "load_duration_ns": 22245800
+}

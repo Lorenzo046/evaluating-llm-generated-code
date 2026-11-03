@@ -1,0 +1,8 @@
+# Dipendenze dirette (versioni bloccate). Le dipendenze transitive finiscono in
+# requirements.lock.txt (pip freeze) e nel pip-freeze.txt di ogni run.
+radon==6.0.1
+bandit==1.9.4
+# Aggiunte il 3 novembre 2026 (metriche RQ2 e annotazione RQ3)
+pylint==4.1.3
+cognitive-complexity==1.3.0
+openpyxl==3.1.5

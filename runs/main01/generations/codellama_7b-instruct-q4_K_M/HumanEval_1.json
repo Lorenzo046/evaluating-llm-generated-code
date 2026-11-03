@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct-q4_K_M",
+  "model_digest": "dfd9bbf35961b4480dc476bb9a32730c3ede03b18a52f1b0901e74d43d338667",
+  "task_id": "HumanEval/1",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\nfrom typing import List\n\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    \"\"\" Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n    separate those group into separate strings and return the list of those.\n    Separate groups are balanced (each open brace is properly closed) and not nested within each other\n    Ignore any spaces in the input string.\n    >>> separate_paren_groups('( ) (( )) (( )( ))')\n    ['()', '(())', '(()())']\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-26T21:46:10+00:00",
+  "status": "ok",
+  "text": "\nHere is a self-contained Python script that solves the problem:\n```\nfrom typing import List\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    \"\"\" Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n    separate those group into separate strings and return the list of those.\n    Separate groups are balanced (each open brace is properly closed) and not nested within each other\n    Ignore any spaces in the input string.\n    >>> separate_paren_groups('( ) (( )) (( )( ))')\n    ['()', '(())', '(()())']\n    \"\"\"\n\n    # Initialize an empty list to store the separated groups\n    separated_groups = []\n\n    # Iterate through the characters in the input string\n    for char in paren_string:\n        # If the current character is an opening parenthesis, add it to the current group\n        if char == '(':\n            current_group += char\n        # If the current character is a closing parenthesis, add it to the current group and append the group to the list of separated groups\n        elif char == ')':\n            current_group += char\n            separated_groups.append(current_group)\n            current_group = ''\n        # If the current character is a space, ignore it\n        elif char == ' ':\n            continue\n        # If the current character is anything else, raise an error\n        else:\n            raise ValueError(f'Invalid character {char} in input string')\n\n    # Return the list of separated groups\n    return separated_groups\n```\nThis script uses a simple state machine to keep track of the current group of parentheses being parsed. It starts by initializing an empty list to store the separated groups, and then iterates through the characters in the input string.\n\nFor each character, the script checks if it is an opening parenthesis, a closing parenthesis, or a space. If it is an opening parenthesis, it adds the character to the current group. If it is a closing parenthesis, it adds the character to the current group and appends the group to the list of separated groups. If it is a space, it ignores it. If it is anything else, it raises an error.\n\nFinally, the script returns the list of separated groups.",
+  "wall_seconds": 100.22,
+  "done_reason": "stop",
+  "prompt_eval_count": 182,
+  "eval_count": 529,
+  "eval_duration_ns": 92046919000,
+  "load_duration_ns": 16659300
+}

@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct",
+  "model_digest": "ce298d984115b93bb1b191b47fee6b39e4e9fbd5f18e651c02f9fa74e0edcd13",
+  "task_id": "HumanEval/162",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef string_to_md5(text):\n    \"\"\"\n    Given a string 'text', return its md5 hash equivalent string.\n    If 'text' is an empty string, return None.\n\n    >>> string_to_md5('Hello world') == '3e25960a79dbc69b674cd4ec67a72c62'\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 768,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-16T18:40:08+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\nimport hashlib\n\ndef string_to_md5(text):\n    \"\"\"\n    Given a string 'text', return its md5 hash equivalent string.\n    If 'text' is an empty string, return None.\n\n    >>> string_to_md5('Hello world') == '3e25960a79dbc69b674cd4ec67a72c62'\n    \"\"\"\n    if text == \"\":\n        return None\n    else:\n        return hashlib.md5(text.encode()).hexdigest()\n\n# Test the function\nprint(string_to_md5('Hello world'))\n```\n\nThis script uses the hashlib library to generate the md5 hash of the input string. If the input string is empty, it returns None.\n",
+  "wall_seconds": 37.07,
+  "done_reason": "stop",
+  "prompt_eval_count": 192,
+  "eval_count": 198,
+  "eval_duration_ns": 30952582000,
+  "load_duration_ns": 12784700
+}

@@ -1,0 +1,22 @@
+{
+  "model": "qwen2.5-coder:7b-instruct",
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "task_id": "HumanEval/95",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef check_dict_case(dict):\n    \"\"\"\n    Given a dictionary, return True if all keys are strings in lower \n    case or all keys are strings in upper case, else return False.\n    The function should return False is the given dictionary is empty.\n    Examples:\n    check_dict_case({\"a\":\"apple\", \"b\":\"banana\"}) should return True.\n    check_dict_case({\"a\":\"apple\", \"A\":\"banana\", \"B\":\"banana\"}) should return False.\n    check_dict_case({\"a\":\"apple\", 8:\"banana\", \"a\":\"apple\"}) should return False.\n    check_dict_case({\"Name\":\"John\", \"Age\":\"36\", \"City\":\"Houston\"}) should return False.\n    check_dict_case({\"STATE\":\"NC\", \"ZIP\":\"12345\" }) should return True.\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-26T20:49:57+00:00",
+  "status": "ok",
+  "text": "```\npython\ndef check_dict_case(dictionary):\n    if not dictionary:\n        return False\n\n    lower_case = upper_case = None\n\n    for key in dictionary.keys():\n        if not isinstance(key, str):\n            return False\n\n        if lower_case is None and upper_case is None:\n            lower_case = key.islower()\n            upper_case = key.isupper()\n        elif (lower_case and not key.islower()) or (upper_case and not key.isupper()):\n            return False\n\n    return True\n\n# Test cases\nprint(check_dict_case({\"a\":\"apple\", \"b\":\"banana\"}))  # True\nprint(check_dict_case({\"a\":\"apple\", \"A\":\"banana\", \"B\":\"banana\"}))  # False\nprint(check_dict_case({\"a\":\"apple\", 8:\"banana\", \"a\":\"apple\"}))  # False\nprint(check_dict_case({\"Name\":\"John\", \"Age\":\"36\", \"City\":\"Houston\"}))  # False\nprint(check_dict_case({\"STATE\":\"NC\", \"ZIP\":\"12345\" }))  # True\n```",
+  "wall_seconds": 49.168,
+  "done_reason": "stop",
+  "prompt_eval_count": 218,
+  "eval_count": 225,
+  "eval_duration_ns": 39441274000,
+  "load_duration_ns": 12162200
+}

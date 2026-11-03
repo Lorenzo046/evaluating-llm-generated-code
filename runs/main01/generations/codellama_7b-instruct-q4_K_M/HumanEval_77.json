@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct-q4_K_M",
+  "model_digest": "dfd9bbf35961b4480dc476bb9a32730c3ede03b18a52f1b0901e74d43d338667",
+  "task_id": "HumanEval/77",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef iscube(a):\n    '''\n    Write a function that takes an integer a and returns True \n    if this ingeger is a cube of some integer number.\n    Note: you may assume the input is always valid.\n    Examples:\n    iscube(1) ==> True\n    iscube(2) ==> False\n    iscube(-1) ==> True\n    iscube(64) ==> True\n    iscube(0) ==> True\n    iscube(180) ==> False\n    '''\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-26T23:14:16+00:00",
+  "status": "ok",
+  "text": "\nHere is a self-contained Python script that solves the problem:\n```\ndef iscube(a):\n    \"\"\"\n    Check if a is a cube of some integer number.\n    \"\"\"\n    if a < 0:\n        return iscube(-a)\n    for i in range(1, int(a ** 0.5) + 1):\n        if a == i ** 3:\n            return True\n    return False\n```\nExplanation:\n\n* The function first checks if the input `a` is negative. If it is, it calls itself with the absolute value of `a` to handle negative inputs.\n* Then, it iterates over the range of integers from 1 to `a ** 0.5` (inclusive), and checks if each integer `i` is a cube of some integer number. If it finds a cube, it returns `True`.\n* If it reaches the end of the loop without finding a cube, it returns `False`.\n\nNote that this function assumes that the input is always valid, i.e., it is an integer. If the input is not an integer, the function will raise a `TypeError`.",
+  "wall_seconds": 58.074,
+  "done_reason": "stop",
+  "prompt_eval_count": 170,
+  "eval_count": 261,
+  "eval_duration_ns": 47839493000,
+  "load_duration_ns": 14476400
+}

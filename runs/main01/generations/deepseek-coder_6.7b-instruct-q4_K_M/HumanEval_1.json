@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/1",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\nfrom typing import List\n\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    \"\"\" Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n    separate those group into separate strings and return the list of those.\n    Separate groups are balanced (each open brace is properly closed) and not nested within each other\n    Ignore any spaces in the input string.\n    >>> separate_paren_groups('( ) (( )) (( )( ))')\n    ['()', '(())', '(()())']\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T01:17:41+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\nfrom typing import List\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    paren_string = paren_string.replace(\" \", \"\")  # Remove spaces\n    stack = []  # Stack to keep track of parentheses\n    result = []  # Result list to store separate groups\n    temp = \"\"  # Temporary string to store current group\n\n    for char in paren_string:\n        if char == \"(\":\n            if temp:  # If there is a group in progress, add it to the result list\n                result.append(temp)\n                temp = \"\"\n            stack.append(char)\n        elif char == \")\":\n            stack.pop()\n            temp += char\n            if not stack:  # If the stack is empty, a group is complete\n                result.append(temp)\n                temp = \"\"\n        else:\n            raise ValueError(\"Invalid character in input string\")\n\n    if stack:  # If there are unbalanced parentheses in the input string\n        raise ValueError(\"Unbalanced parentheses in input string\")\n\n    return result\n\n\n# Test the function\nprint(separate_paren_groups('(  )  (( ))  (( )( ))'))  # ['()', '(())', '(()())']\n```\n\nThis script uses a stack to keep track of the parentheses. It iterates over the input string, adding characters to the current group and popping from the stack whenever a closing parenthesis is encountered. When the stack is empty, a group is complete and is added to the result list. If there are unbalanced parentheses in the input string, a ValueError is raised.\n",
+  "wall_seconds": 77.547,
+  "done_reason": "stop",
+  "prompt_eval_count": 239,
+  "eval_count": 406,
+  "eval_duration_ns": 69025059000,
+  "load_duration_ns": 13304500
+}

@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/98",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef count_upper(s):\n    \"\"\"\n    Given a string s, count the number of uppercase vowels in even indices.\n    \n    For example:\n    count_upper('aBCdEf') returns 1\n    count_upper('abcdefg') returns 0\n    count_upper('dBBE') returns 0\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T02:52:32+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef count_upper(s):\n    \"\"\"\n    Given a string s, count the number of uppercase vowels in even indices.\n    \n    For example:\n    count_upper('aBCdEf') returns 1\n    count_upper('abcdefg') returns 0\n    count_upper('dBBE') returns 0\n    \"\"\"\n    vowels = 'AEIOU'\n    return sum(1 for i in range(0, len(s), 2) if s[i] in vowels)\n\n# Test cases\nprint(count_upper('aBCdEf'))  # returns 1\nprint(count_upper('abcdefg'))  # returns 0\nprint(count_upper('dBBE'))  # returns 0\n```\n\nThis script defines a function `count_upper` that takes a string `s` as input. It then iterates over the string `s` with a step of 2 (i.e., it only checks the characters at even indices), and counts the number of times an uppercase vowel (`A`, `E`, `I`, `O`, `U`) is found. The function then returns this count.\n\nThe test cases at the end of the script demonstrate that the function works as expected.\n",
+  "wall_seconds": 56.82,
+  "done_reason": "stop",
+  "prompt_eval_count": 176,
+  "eval_count": 305,
+  "eval_duration_ns": 51774547000,
+  "load_duration_ns": 13532900
+}

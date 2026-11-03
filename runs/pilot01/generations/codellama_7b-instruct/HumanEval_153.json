@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct",
+  "model_digest": "8fdf8f752f6e80de33e82f381aba784c025982752cd1ae9377add66449d2225f",
+  "task_id": "HumanEval/153",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef Strongest_Extension(class_name, extensions):\n    \"\"\"You will be given the name of a class (a string) and a list of extensions.\n    The extensions are to be used to load additional classes to the class. The\n    strength of the extension is as follows: Let CAP be the number of the uppercase\n    letters in the extension's name, and let SM be the number of lowercase letters \n    in the extension's name, the strength is given by the fraction CAP - SM. \n    You should find the strongest extension and return a string in this \n    format: ClassName.StrongestExtensionName.\n    If there are two or more extensions with the same strength, you should\n    choose the one that comes first in the list.\n    For example, if you are given \"Slices\" as the class and a list of the\n    extensions: ['SErviNGSliCes', 'Cheese', 'StuFfed'] then you should\n    return 'Slices.SErviNGSliCes' since 'SErviNGSliCes' is the strongest extension \n    (its strength is -1).\n    Example:\n    for Strongest_Extension('my_class', ['AA', 'Be', 'CC']) == 'my_class.AA'\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 768,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-16T18:07:42+00:00",
+  "status": "ok",
+  "text": "```\ndef Strongest_Extension(class_name, extensions):\n    \"\"\"\n    Find the strongest extension and return a string in the format: ClassName.StrongestExtensionName\n    \"\"\"\n    # Initialize a dictionary to store the strength of each extension\n    extension_strengths = {}\n\n    # Loop through each extension and calculate its strength\n    for extension in extensions:\n        # Calculate the number of uppercase letters in the extension's name\n        cap_count = sum(1 for c in extension if c.isupper())\n        # Calculate the number of lowercase letters in the extension's name\n        sm_count = sum(1 for c in extension if c.islower())\n        # Calculate the strength of the extension\n        strength = cap_count - sm_count\n        # Add the strength to the dictionary\n        extension_strengths[extension] = strength\n\n    # Find the strongest extension\n    strongest_extension = max(extension_strengths, key=extension_strengths.get)\n\n    # Return the strongest extension in the format: ClassName.StrongestExtensionName\n    return f\"{class_name}.{strongest_extension}\"\n```\nExample usage:\n```\nprint(Strongest_Extension('my_class', ['AA', 'Be', 'CC'])) # Output: my_class.AA\n```\nThis script first initializes a dictionary to store the strength of each extension. It then loops through each extension and calculates its strength using the formula `cap_count - sm_count`, where `cap_count` is the number of uppercase letters in the extension's name and `sm_count` is the number of lowercase letters. The strength of each extension is then added to the dictionary using the extension name as the key.\n\nNext, the script finds the strongest extension by finding the maximum value in the dictionary using the `max` function and the `key` parameter. The `key` parameter is used to specify the key to use for the comparison. In this case, the key is the strength of the extension, which is the value associated with the extension name in the dictionary.\n\nFinally, the script returns the strongest extension in the format `ClassName.StrongestExtensionName`, where `ClassName` is the name of the class and `StrongestExtensionName` is the name of the strongest extension.",
+  "wall_seconds": 106.198,
+  "done_reason": "stop",
+  "prompt_eval_count": 347,
+  "eval_count": 528,
+  "eval_duration_ns": 87679486000,
+  "load_duration_ns": 18633100
+}

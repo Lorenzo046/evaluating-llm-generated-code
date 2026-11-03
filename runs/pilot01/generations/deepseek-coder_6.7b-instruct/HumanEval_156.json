@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct",
+  "model_digest": "ce298d984115b93bb1b191b47fee6b39e4e9fbd5f18e651c02f9fa74e0edcd13",
+  "task_id": "HumanEval/156",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef int_to_mini_roman(number):\n    \"\"\"\n    Given a positive integer, obtain its roman numeral equivalent as a string,\n    and return it in lowercase.\n    Restrictions: 1 <= num <= 1000\n\n    Examples:\n    >>> int_to_mini_roman(19) == 'xix'\n    >>> int_to_mini_roman(152) == 'clii'\n    >>> int_to_mini_roman(426) == 'cdxxvi'\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 768,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-16T18:34:44+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef int_to_mini_roman(number):\n    val = [\n        1000, 900, 500, 400,\n        100, 90, 50, 40,\n        10, 9, 5, 4,\n        1\n        ]\n    syb = [\n        \"m\", \"cm\", \"d\", \"cd\",\n        \"c\", \"xc\", \"l\", \"xl\",\n        \"x\", \"ix\", \"v\", \"iv\",\n        \"i\"\n        ]\n    roman_num = ''\n    i = 0\n    while  number > 0:\n        for _ in range(number // val[i]):\n            roman_num += syb[i]\n            number -= val[i]\n        i += 1\n    return roman_num\n\n# Test cases\nprint(int_to_mini_roman(19))  # 'xix'\nprint(int_to_mini_roman(152))  # 'clii'\nprint(int_to_mini_roman(426))  # 'cdxxvi'\n```\n\nThis script uses a lookup table to map integers to roman numerals. It iterates over the lookup table, appending the corresponding roman numeral to the result string for each integer that can be subtracted from the input number. The iteration continues until the input number becomes zero.\n\nPlease note that the function `int_to_mini_roman` does not handle the case where the input number is out of the range 1 to 1000. If you need to handle such cases, you can add a check at the beginning of the function.\n",
+  "wall_seconds": 252.891,
+  "done_reason": "stop",
+  "prompt_eval_count": 239,
+  "eval_count": 413,
+  "eval_duration_ns": 225566920000,
+  "load_duration_ns": 140165900
+}

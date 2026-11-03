@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct-q4_K_M",
+  "model_digest": "dfd9bbf35961b4480dc476bb9a32730c3ede03b18a52f1b0901e74d43d338667",
+  "task_id": "HumanEval/150",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef x_or_y(n, x, y):\n    \"\"\"A simple program which should return the value of x if n is \n    a prime number and should return the value of y otherwise.\n\n    Examples:\n    for x_or_y(7, 34, 12) == 34\n    for x_or_y(15, 8, 5) == 5\n    \n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T00:57:04+00:00",
+  "status": "ok",
+  "text": "\nHere is a self-contained Python script that solves the problem:\n```\ndef x_or_y(n, x, y):\n    if is_prime(n):\n        return x\n    else:\n        return y\n\ndef is_prime(n):\n    if n < 2:\n        return False\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n```\nExplanation:\n\nThe `x_or_y` function takes three arguments: `n`, `x`, and `y`. It returns `x` if `n` is a prime number, and `y` otherwise.\n\nThe `is_prime` function takes one argument: `n`. It returns `True` if `n` is a prime number, and `False` otherwise.\n\nThe `is_prime` function uses a simple algorithm to check if a number is prime. It starts by checking if `n` is less than 2, and if so, it returns `False`. Otherwise, it iterates over the numbers from 2 to the square root of `n`, and checks if `n` is divisible by any of those numbers. If it finds a divisor, it returns `False`. If it reaches the end of the loop without finding a divisor, it returns `True`.\n\nThe `x_or_y` function uses the `is_prime` function to determine whether `n` is a prime number. If it is a prime number, it returns `x`. Otherwise, it returns `y`.",
+  "wall_seconds": 66.084,
+  "done_reason": "stop",
+  "prompt_eval_count": 146,
+  "eval_count": 360,
+  "eval_duration_ns": 59878985000,
+  "load_duration_ns": 12050800
+}

@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/85",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef add(lst):\n    \"\"\"Given a non-empty list of integers lst. add the even elements that are at odd indices..\n\n\n    Examples:\n        add([4, 2, 6, 7]) ==> 2 \n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T02:37:33+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef add(lst):\n    \"\"\"Given a non-empty list of integers lst. add the even elements that are at odd indices..\n\n    Examples:\n        add([4, 2, 6, 7]) ==> returns 2\n    \"\"\"\n    return sum(lst[i] for i in range(1, len(lst), 2) if lst[i] % 2 == 0)\n\n# Test the function\nprint(add([4, 2, 6, 7]))  # Output: 2\n```\n\nThis script defines a function `add` that takes a list of integers `lst` as input. It then uses a generator expression to iterate over the elements of `lst` at odd indices (using `range(1, len(lst), 2)`), checks if each element is even (using `if lst[i] % 2 == 0`), and adds them to a running total. The `sum` function then returns this total.\n\nThe test at the end of the script demonstrates how to use this function with the example provided in the problem statement.\n",
+  "wall_seconds": 48.48,
+  "done_reason": "stop",
+  "prompt_eval_count": 157,
+  "eval_count": 269,
+  "eval_duration_ns": 44483760000,
+  "load_duration_ns": 14129300
+}

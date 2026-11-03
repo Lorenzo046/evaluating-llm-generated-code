@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct",
+  "model_digest": "8fdf8f752f6e80de33e82f381aba784c025982752cd1ae9377add66449d2225f",
+  "task_id": "HumanEval/162",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef string_to_md5(text):\n    \"\"\"\n    Given a string 'text', return its md5 hash equivalent string.\n    If 'text' is an empty string, return None.\n\n    >>> string_to_md5('Hello world') == '3e25960a79dbc69b674cd4ec67a72c62'\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 768,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-16T18:13:52+00:00",
+  "status": "ok",
+  "text": "```\nimport hashlib\n\ndef string_to_md5(text):\n    if text == '':\n        return None\n    else:\n        return hashlib.md5(text.encode()).hexdigest()\n```\nExplanation:\n\nThe `hashlib` module provides a function called `md5` that takes a string as input and returns its MD5 hash equivalent as a hexadecimal string. The `hexdigest()` method is used to convert the hash to a hexadecimal string.\n\nIn the function `string_to_md5`, we first check if the input string is an empty string. If it is, we return `None` instead of computing the MD5 hash. Otherwise, we compute the MD5 hash of the input string using the `md5` function and return the resulting hexadecimal string using the `hexdigest()` method.\n\nThe function is tested using the `doctest` module, which checks that the output of the function matches the expected output for a given input. In this case, the input is a string 'Hello world', and the expected output is the MD5 hash of that string, which is '3e25960a79dbc69b674cd4ec67a72c62'.",
+  "wall_seconds": 50.092,
+  "done_reason": "stop",
+  "prompt_eval_count": 138,
+  "eval_count": 284,
+  "eval_duration_ns": 43748949000,
+  "load_duration_ns": 17295900
+}

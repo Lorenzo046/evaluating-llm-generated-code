@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/31",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef is_prime(n):\n    \"\"\"Return true if a given number is prime, and false otherwise.\n    >>> is_prime(6)\n    False\n    >>> is_prime(101)\n    True\n    >>> is_prime(11)\n    True\n    >>> is_prime(13441)\n    True\n    >>> is_prime(61)\n    True\n    >>> is_prime(4)\n    False\n    >>> is_prime(1)\n    False\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T01:44:53+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef is_prime(n):\n    \"\"\"Return true if a given number is prime, and false otherwise.\n    \"\"\"\n    if n <= 1:\n        return False\n    elif n <= 3:\n        return True\n    elif n % 2 == 0 or n % 3 == 0:\n        return False\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += 6\n    return True\n\n# Test cases\nprint(is_prime(6))  # False\nprint(is_prime(101))  # True\nprint(is_prime(11))  # True\nprint(is_prime(13441))  # False\nprint(is_prime(61))  # True\nprint(is_prime(4))  # False\nprint(is_prime(1))  # False\n```\n\nThis script defines a function `is_prime(n)` that checks if a given number `n` is prime. It first handles the special cases where `n` is less than or equal to 1, and then checks if `n` is divisible by 2 or 3. If `n` is not divisible by 2 or 3, it checks the remaining numbers for divisibility. If `n` is divisible by any of these numbers, it is not prime, and the function returns `False`. If `n` is not divisible by any of these numbers, it is prime, and the function returns `True`.\n",
+  "wall_seconds": 70.818,
+  "done_reason": "stop",
+  "prompt_eval_count": 215,
+  "eval_count": 372,
+  "eval_duration_ns": 63495909000,
+  "load_duration_ns": 15254300
+}

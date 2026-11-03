@@ -1,0 +1,22 @@
+{
+  "model": "qwen2.5-coder:7b-instruct",
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "task_id": "HumanEval/132",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef is_nested(string):\n    '''\n    Create a function that takes a string as input which contains only square brackets.\n    The function should return True if and only if there is a valid subsequence of brackets \n    where at least one bracket in the subsequence is nested.\n\n    is_nested('[[]]') ➞ True\n    is_nested('[]]]]]]][[[[[]') ➞ False\n    is_nested('[][]') ➞ False\n    is_nested('[]') ➞ False\n    is_nested('[[][]]') ➞ True\n    is_nested('[[]][[') ➞ True\n    '''\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-26T21:21:19+00:00",
+  "status": "ok",
+  "text": "```\npython\ndef is_nested(string):\n    stack = []\n    nested = False\n    for char in string:\n        if char == '[':\n            stack.append(char)\n        elif char == ']' and stack:\n            stack.pop()\n            if stack:\n                nested = True\n    return nested and not stack\n\n# Test cases\nprint(is_nested('[[]]'))  # ➞ True\nprint(is_nested('[]]]]]]][[[[[]'))  # ➞ False\nprint(is_nested('[][]'))  # ➞ False\nprint(is_nested('[]'))  # ➞ False\nprint(is_nested('[[][]]'))  # ➞ True\nprint(is_nested('[[]][['))  # ➞ True\n```",
+  "wall_seconds": 33.791,
+  "done_reason": "stop",
+  "prompt_eval_count": 178,
+  "eval_count": 152,
+  "eval_duration_ns": 26295214000,
+  "load_duration_ns": 14510300
+}

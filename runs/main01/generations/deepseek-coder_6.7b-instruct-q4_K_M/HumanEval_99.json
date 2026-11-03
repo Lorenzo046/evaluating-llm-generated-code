@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/99",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef closest_integer(value):\n    '''\n    Create a function that takes a value (string) representing a number\n    and returns the closest integer to it. If the number is equidistant\n    from two integers, round it away from zero.\n\n    Examples\n    >>> closest_integer(\"10\")\n    10\n    >>> closest_integer(\"15.3\")\n    15\n\n    Note:\n    Rounding away from zero means that if the given number is equidistant\n    from two integers, the one you should return is the one that is the\n    farthest from zero. For example closest_integer(\"14.5\") should\n    return 15 and closest_integer(\"-14.5\") should return -15.\n    '''\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T02:53:28+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef closest_integer(value):\n    '''\n    Create a function that takes a value  (string) representing a number\n    and returns the closest integer to it. If the number is equidistant\n    from two integers, round it away from zero.\n\n    Examples\n    >>> closest_integer(\"10\")\n    10\n    >>> closest_integer(\"15.3\")\n    15\n\n    Note:\n    Rounding away from zero means that if the given number is equidistant\n    from two integers, the one you should return is the one that is the\n    farthest from zero. For example closest_integer(\"14.5\") should\n    return 15 and closest_integer(\"-14.5\") should return -15.\n    '''\n    num = float(value)\n    if num > 0:\n        return int(num) if num - int(num) < 0.5 else int(num) + 1\n    else:\n        return int(num) if int(num) - num < 0.5 else int(num) - 1\n\n# Test cases\nprint(closest_integer(\"10\"))  # 10\nprint(closest_integer(\"15.3\"))  # 15\nprint(closest_integer(\"14.5\"))  # 15\nprint(closest_integer(\"-14.5\"))  # -15\n```\n\nThis script defines a function `closest_integer` that takes a string `value` representing a number. It converts the string to a float `num`. If `num` is greater than 0, it checks if the decimal part of `num` is less than 0.5. If it is, it returns the integer part of `num`. Otherwise, it returns the integer part of `num` plus 1. If `num` is less than or equal to 0, it does the same thing but subtracts 1 instead of adding 1.\n",
+  "wall_seconds": 95.109,
+  "done_reason": "stop",
+  "prompt_eval_count": 275,
+  "eval_count": 462,
+  "eval_duration_ns": 83147290000,
+  "load_duration_ns": 13315300
+}

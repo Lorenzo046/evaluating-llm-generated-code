@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct-q4_K_M",
+  "model_digest": "dfd9bbf35961b4480dc476bb9a32730c3ede03b18a52f1b0901e74d43d338667",
+  "task_id": "HumanEval/105",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef by_length(arr):\n    \"\"\"\n    Given an array of integers, sort the integers that are between 1 and 9 inclusive,\n    reverse the resulting array, and then replace each digit by its corresponding name from\n    \"One\", \"Two\", \"Three\", \"Four\", \"Five\", \"Six\", \"Seven\", \"Eight\", \"Nine\".\n\n    For example:\n      arr = [2, 1, 1, 4, 5, 8, 2, 3]   \n            -> sort arr -> [1, 1, 2, 2, 3, 4, 5, 8] \n            -> reverse arr -> [8, 5, 4, 3, 2, 2, 1, 1]\n      return [\"Eight\", \"Five\", \"Four\", \"Three\", \"Two\", \"Two\", \"One\", \"One\"]\n    \n      If the array is empty, return an empty array:\n      arr = []\n      return []\n    \n      If the array has any strange number ignore it:\n      arr = [1, -1 , 55] \n            -> sort arr -> [-1, 1, 55]\n            -> reverse arr -> [55, 1, -1]\n      return = ['One']\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-26T23:51:15+00:00",
+  "status": "ok",
+  "text": "\nHere is a self-contained Python script that solves the problem:\n```\ndef by_length(arr):\n    \"\"\"\n    Given an array of integers, sort the integers that are between 1 and 9 inclusive,\n    reverse the resulting array, and then replace each digit by its corresponding name from\n    \"One\", \"Two\", \"Three\", \"Four\", \"Five\", \"Six\", \"Seven\", \"Eight\", \"Nine\".\n\n    For example:\n      arr = [2, 1, 1, 4, 5, 8, 2, 3]   \n            -> sort arr -> [1, 1, 2, 2, 3, 4, 5, 8] \n            -> reverse arr -> [8, 5, 4, 3, 2, 2, 1, 1]\n      return [\"Eight\", \"Five\", \"Four\", \"Three\", \"Two\", \"Two\", \"One\", \"One\"]\n    \n      If the array is empty, return an empty array:\n      arr = []\n      return []\n    \n      If the array has any strange number ignore it:\n      arr = [1, -1 , 55] \n            -> sort arr -> [-1, 1, 55]\n            -> reverse arr -> [55, 1, -1]\n      return = ['One']\n    \"\"\"\n    # Check if the array is empty\n    if not arr:\n        return []\n\n    # Sort the array and reverse it\n    sorted_arr = sorted(arr)\n    reversed_arr = sorted_arr[::-1]\n\n    # Replace each digit by its corresponding name\n    names = []\n    for digit in reversed_arr:\n        if digit == 1:\n            names.append(\"One\")\n        elif digit == 2:\n            names.append(\"Two\")\n        elif digit == 3:\n            names.append(\"Three\")\n        elif digit == 4:\n            names.append(\"Four\")\n        elif digit == 5:\n            names.append(\"Five\")\n        elif digit == 6:\n            names.append(\"Six\")\n        elif digit == 7:\n            names.append(\"Seven\")\n        elif digit == 8:\n            names.append(\"Eight\")\n        elif digit == 9:\n            names.append(\"Nine\")\n        else:\n            names.append(\"\")\n\n    return names\n```\nThis script first checks if the input array is empty. If it is, it returns an empty array.\n\nNext, it sorts the array and reverses it using the `sorted` and `reversed` functions.\n\nThen, it iterates over the reversed array and replaces each digit by its corresponding name using a series of `if` statements. If the digit is not between 1 and 9, it appends an empty string to the `names` list.\n\nFinally, it returns the `names` list.",
+  "wall_seconds": 143.302,
+  "done_reason": "stop",
+  "prompt_eval_count": 352,
+  "eval_count": 687,
+  "eval_duration_ns": 126142329000,
+  "load_duration_ns": 25089800
+}

@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/96",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef count_up_to(n):\n    \"\"\"Implement a function that takes an non-negative integer and returns an array of the first n\n    integers that are prime numbers and less than n.\n    for example:\n    count_up_to(5) => [2,3]\n    count_up_to(11) => [2,3,5,7]\n    count_up_to(0) => []\n    count_up_to(20) => [2,3,5,7,11,13,17,19]\n    count_up_to(1) => []\n    count_up_to(18) => [2,3,5,7,11,13,17]\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T02:50:26+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef count_up_to(n):\n    def is_prime(num):\n        if num < 2:\n            return False\n        for i in range(2, num):\n            if num % i == 0:\n                return False\n        return True\n\n    primes = []\n    for i in range(2, n):\n        if is_prime(i):\n            primes.append(i)\n    return primes\n\n# Test cases\nprint(count_up_to(5))  # [2, 3]\nprint(count_up_to(11))  # [2, 3, 5, 7]\nprint(count_up_to(0))  # []\nprint(count_up_to(20))  # [2, 3, 5, 7, 11, 13, 17, 19]\nprint(count_up_to(1))  # []\nprint(count_up_to(18))  # [2, 3, 5, 7, 11, 13, 17]\n```\n\nThis script defines a function `count_up_to(n)` that returns a list of prime numbers less than `n`. It uses a helper function `is_prime(num)` to check if a number is prime. The `count_up_to(n)` function iterates from 2 to `n` (exclusive), checks if each number is prime, and if it is, adds it to the list of primes.\n",
+  "wall_seconds": 76.862,
+  "done_reason": "stop",
+  "prompt_eval_count": 284,
+  "eval_count": 373,
+  "eval_duration_ns": 65079203000,
+  "load_duration_ns": 15728700
+}

@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct-q4_K_M",
+  "model_digest": "dfd9bbf35961b4480dc476bb9a32730c3ede03b18a52f1b0901e74d43d338667",
+  "task_id": "HumanEval/157",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef right_angle_triangle(a, b, c):\n    '''\n    Given the lengths of the three sides of a triangle. Return True if the three\n    sides form a right-angled triangle, False otherwise.\n    A right-angled triangle is a triangle in which one angle is right angle or \n    90 degree.\n    Example:\n    right_angle_triangle(3, 4, 5) == True\n    right_angle_triangle(1, 2, 3) == False\n    '''\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T01:06:48+00:00",
+  "status": "ok",
+  "text": "\nHere is a self-contained Python script that solves the problem:\n```\ndef right_angle_triangle(a, b, c):\n    \"\"\"\n    Given the lengths of the three sides of a triangle. Return True if the three\n    sides form a right-angled triangle, False otherwise.\n    A right-angled triangle is a triangle in which one angle is right angle or \n    90 degree.\n    Example:\n    right_angle_triangle(3, 4, 5) == True\n    right_angle_triangle(1, 2, 3) == False\n    \"\"\"\n    if a**2 + b**2 == c**2:\n        return True\n    else:\n        return False\n```\nExplanation:\n\nThe script defines a function `right_angle_triangle` that takes three arguments `a`, `b`, and `c`, which represent the lengths of the three sides of a triangle. The function first calculates the sum of the squares of the three sides using the formula `a**2 + b**2 + c**2`. If this sum is equal to the square of the length of the third side `c`, then the three sides form a right-angled triangle, and the function returns `True`. Otherwise, the function returns `False`.\n\nThe function is tested using the examples provided in the problem statement.",
+  "wall_seconds": 62.042,
+  "done_reason": "stop",
+  "prompt_eval_count": 164,
+  "eval_count": 300,
+  "eval_duration_ns": 53161184000,
+  "load_duration_ns": 15468000
+}

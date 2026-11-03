@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct-q4_K_M",
+  "model_digest": "dfd9bbf35961b4480dc476bb9a32730c3ede03b18a52f1b0901e74d43d338667",
+  "task_id": "HumanEval/103",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef rounded_avg(n, m):\n    \"\"\"You are given two positive integers n and m, and your task is to compute the\n    average of the integers from n through m (including n and m). \n    Round the answer to the nearest integer and convert that to binary.\n    If n is greater than m, return -1.\n    Example:\n    rounded_avg(1, 5) => \"0b11\"\n    rounded_avg(7, 5) => -1\n    rounded_avg(10, 20) => \"0b1111\"\n    rounded_avg(20, 33) => \"0b11010\"\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-26T23:48:50+00:00",
+  "status": "ok",
+  "text": "\nHere is a self-contained Python script that solves the problem:\n```\ndef rounded_avg(n, m):\n    if n > m:\n        return -1\n    sum = 0\n    for i in range(n, m+1):\n        sum += i\n    avg = sum / (m-n+1)\n    return format(round(avg), 'b')\n```\nExplanation:\n\n* The function first checks if `n` is greater than `m`. If it is, it returns `-1` immediately.\n* Otherwise, it initializes a variable `sum` to 0 and starts a `for` loop that iterates from `n` to `m+1`.\n* In each iteration, it adds the current value of `i` to `sum`.\n* After the loop, it computes the average of the numbers from `n` to `m` by dividing `sum` by the number of iterations (`m-n+1`).\n* Finally, it rounds the average to the nearest integer using the `round()` function and converts it to binary using the `format()` function with the `'b'` format specifier.\n\nNote that this script assumes that `n` and `m` are both positive integers. If they can be negative or zero, you may need to modify the script accordingly.",
+  "wall_seconds": 59.928,
+  "done_reason": "stop",
+  "prompt_eval_count": 210,
+  "eval_count": 297,
+  "eval_duration_ns": 50264507000,
+  "load_duration_ns": 13915500
+}

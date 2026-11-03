@@ -1,0 +1,38 @@
+{
+  "dataset": {
+    "name": "HumanEval+",
+    "version": "v0.1.10",
+    "url": "https://github.com/evalplus/humanevalplus_release/releases/download/v0.1.10/HumanEvalPlus.jsonl.gz",
+    "sha256": "272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101",
+    "n_tasks": 20,
+    "seed": 2026,
+    "exclude": ["HumanEval/32", "HumanEval/38", "HumanEval/50"],
+    "task_ids": []
+  },
+  "models": [
+    "qwen2.5-coder:7b-instruct",
+    "codellama:7b-instruct",
+    "deepseek-coder:6.7b-instruct"
+  ],
+  "ollama": {
+    "host": "http://127.0.0.1:11434",
+    "timeout_s": 900,
+    "options": {
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42,
+      "num_predict": 768,
+      "num_ctx": 4096
+    }
+  },
+  "prompt_template": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\n{prompt}\n```\n",
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "512m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 300
+  }
+}

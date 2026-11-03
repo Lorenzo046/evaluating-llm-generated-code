@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/24",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef largest_divisor(n: int) -> int:\n    \"\"\" For a given number n, find the largest number that divides n evenly, smaller than n\n    >>> largest_divisor(15)\n    5\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T01:39:11+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef largest_divisor(n: int) -> int:\n    \"\"\" For a given number n, find the largest number that divides n evenly, smaller than n\n    >>> largest_divisor(15)\n    5\n    \"\"\"\n    for i in range(n-1, 0, -1):\n        if n % i == 0:\n            return i\n\n# Test the function\nprint(largest_divisor(15))\n```\n\nThis script starts from `n-1` and goes down to `1`, checking each number to see if it divides `n` evenly (i.e., if `n` modulo `i` equals `0`). The first number that satisfies this condition is the largest divisor of `n`, so the function returns that number.\n",
+  "wall_seconds": 37.328,
+  "done_reason": "stop",
+  "prompt_eval_count": 153,
+  "eval_count": 198,
+  "eval_duration_ns": 32665519000,
+  "load_duration_ns": 12989800
+}

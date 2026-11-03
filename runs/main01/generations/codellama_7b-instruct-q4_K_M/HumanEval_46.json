@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct-q4_K_M",
+  "model_digest": "dfd9bbf35961b4480dc476bb9a32730c3ede03b18a52f1b0901e74d43d338667",
+  "task_id": "HumanEval/46",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef fib4(n: int):\n    \"\"\"The Fib4 number sequence is a sequence similar to the Fibbonacci sequnece that's defined as follows:\n    fib4(0) -> 0\n    fib4(1) -> 0\n    fib4(2) -> 2\n    fib4(3) -> 0\n    fib4(n) -> fib4(n-1) + fib4(n-2) + fib4(n-3) + fib4(n-4).\n    Please write a function to efficiently compute the n-th element of the fib4 number sequence.  Do not use recursion.\n    >>> fib4(5)\n    4\n    >>> fib4(6)\n    8\n    >>> fib4(7)\n    14\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-26T22:34:48+00:00",
+  "status": "ok",
+  "text": "\nHere is a self-contained Python script that solves the problem:\n```\ndef fib4(n: int):\n    \"\"\"The Fib4 number sequence is a sequence similar to the Fibbonacci sequnece that's defined as follows:\n    fib4(0) -> 0\n    fib4(1) -> 0\n    fib4(2) -> 2\n    fib4(3) -> 0\n    fib4(n) -> fib4(n-1) + fib4(n-2) + fib4(n-3) + fib4(n-4).\n    Please write a function to efficiently compute the n-th element of the fib4 number sequence.  Do not use recursion.\n    >>> fib4(5)\n    4\n    >>> fib4(6)\n    8\n    >>> fib4(7)\n    14\n    \"\"\"\n\n    # Initialize the sequence with the first four elements\n    fib4_seq = [0, 0, 2, 0]\n\n    # Compute the remaining elements of the sequence using the recurrence relation\n    for i in range(4, n):\n        fib4_seq.append(fib4_seq[i-1] + fib4_seq[i-2] + fib4_seq[i-3] + fib4_seq[i-4])\n\n    # Return the n-th element of the sequence\n    return fib4_seq[n-1]\n```\nThis script defines a function `fib4` that takes an integer `n` as input and returns the `n-th` element of the Fib4 number sequence. The function uses a loop to compute the remaining elements of the sequence using the recurrence relation, and stores the result in a list `fib4_seq`. The list is initialized with the first four elements of the sequence, and the remaining elements are computed using the recurrence relation. The function returns the `n-th` element of the sequence.\n\nNote that this script does not use recursion, as requested in the problem statement.",
+  "wall_seconds": 90.997,
+  "done_reason": "stop",
+  "prompt_eval_count": 227,
+  "eval_count": 461,
+  "eval_duration_ns": 80587872000,
+  "load_duration_ns": 16511400
+}

@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct-q4_K_M",
+  "model_digest": "dfd9bbf35961b4480dc476bb9a32730c3ede03b18a52f1b0901e74d43d338667",
+  "task_id": "HumanEval/151",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef double_the_difference(lst):\n    '''\n    Given a list of numbers, return the sum of squares of the numbers\n    in the list that are odd. Ignore numbers that are negative or not integers.\n    \n    double_the_difference([1, 3, 2, 0]) == 1 + 9 + 0 + 0 = 10\n    double_the_difference([-1, -2, 0]) == 0\n    double_the_difference([9, -2]) == 81\n    double_the_difference([0]) == 0  \n   \n    If the input list is empty, return 0.\n    '''\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T00:58:10+00:00",
+  "status": "ok",
+  "text": "\nHere is a self-contained Python script that solves the problem:\n```\ndef double_the_difference(lst):\n    \"\"\"\n    Given a list of numbers, return the sum of squares of the numbers\n    in the list that are odd. Ignore numbers that are negative or not integers.\n    \n    double_the_difference([1, 3, 2, 0]) == 1 + 9 + 0 + 0 = 10\n    double_the_difference([-1, -2, 0]) == 0\n    double_the_difference([9, -2]) == 81\n    double_the_difference([0]) == 0  \n    \n    If the input list is empty, return 0.\n    \"\"\"\n    # Check if the input list is empty\n    if not lst:\n        return 0\n    \n    # Initialize the sum to 0\n    sum = 0\n    \n    # Iterate over the list and calculate the squares of the odd numbers\n    for num in lst:\n        if num % 2 == 1 and num >= 0:\n            sum += num ** 2\n    \n    # Return the sum\n    return sum\n```\nExplanation:\n\n* The function first checks if the input list is empty. If it is, it returns 0.\n* Otherwise, it initializes the sum to 0.\n* It then iterates over the list and calculates the squares of the odd numbers.\n* If a number is odd and non-negative, it is added to the sum.\n* Finally, the function returns the sum.\n\nNote: The function uses the modulo operator (`%`) to check if a number is odd. If the result of the modulo operation is 1, the number is odd.",
+  "wall_seconds": 81.206,
+  "done_reason": "stop",
+  "prompt_eval_count": 205,
+  "eval_count": 406,
+  "eval_duration_ns": 71622132000,
+  "load_duration_ns": 15433300
+}

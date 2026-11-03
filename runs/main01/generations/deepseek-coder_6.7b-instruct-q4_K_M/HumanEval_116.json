@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/116",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef sort_array(arr):\n    \"\"\"\n    In this Kata, you have to sort an array of non-negative integers according to\n    number of ones in their binary representation in ascending order.\n    For similar number of ones, sort based on decimal value.\n\n    It must be implemented like this:\n    >>> sort_array([1, 5, 2, 3, 4]) == [1, 2, 3, 4, 5]\n    >>> sort_array([-2, -3, -4, -5, -6]) == [-6, -5, -4, -3, -2]\n    >>> sort_array([1, 0, 2, 3, 4]) [0, 1, 2, 3, 4]\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T03:11:18+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef sort_array(arr):\n    # Function to count the number of ones in the binary representation of a number\n    def count_ones(n):\n        return bin(n).count('1')\n\n    # Sort the array based on the number of ones in the binary representation and the decimal value\n    return sorted(arr, key=lambda x: (count_ones(x), x))\n\n# Test cases\nprint(sort_array([1, 5, 2, 3, 4]))  # [1, 2, 3, 4, 5]\nprint(sort_array([-2, -3, -4, -5, -6]))  # [-6, -5, -4, -3, -2]\nprint(sort_array([1, 0, 2, 3, 4]))  # [0, 1, 2, 3, 4]\n```\n\nThis script defines a function `sort_array` that sorts an array of non-negative integers according to the number of ones in their binary representation and their decimal value. The function `count_ones` is used to count the number of ones in the binary representation of a number. The `sorted` function is used with a custom key that sorts the array first by the number of ones in the binary representation and then by the decimal value.\n",
+  "wall_seconds": 66.687,
+  "done_reason": "stop",
+  "prompt_eval_count": 292,
+  "eval_count": 318,
+  "eval_duration_ns": 54691819000,
+  "load_duration_ns": 12901200
+}

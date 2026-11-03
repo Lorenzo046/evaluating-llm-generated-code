@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct",
+  "model_digest": "ce298d984115b93bb1b191b47fee6b39e4e9fbd5f18e651c02f9fa74e0edcd13",
+  "task_id": "HumanEval/60",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef sum_to_n(n: int):\n    \"\"\"sum_to_n is a function that sums numbers from 1 to n.\n    >>> sum_to_n(30)\n    465\n    >>> sum_to_n(100)\n    5050\n    >>> sum_to_n(5)\n    15\n    >>> sum_to_n(10)\n    55\n    >>> sum_to_n(1)\n    1\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 768,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-16T18:19:19+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef sum_to_n(n: int):\n    \"\"\"sum_to_n is a function that sums numbers from 1 to n.\n    \"\"\"\n    return sum(range(1, n+1))\n\n# Test cases\nprint(sum_to_n(30))  # 465\nprint(sum_to_n(100))  # 5050\nprint(sum_to_n(5))  # 15\nprint(sum_to_n(10))  # 55\nprint(sum_to_n(1))  # 1\n```\n\nThis script defines a function `sum_to_n` that takes an integer `n` as input and returns the sum of all integers from 1 to `n`. The `range` function is used to generate a sequence of numbers from 1 to `n`, and the `sum` function is used to add them all up. The test cases at the end of the script demonstrate the function's correctness by checking that it returns the expected results.\n",
+  "wall_seconds": 53.677,
+  "done_reason": "stop",
+  "prompt_eval_count": 217,
+  "eval_count": 256,
+  "eval_duration_ns": 45678495000,
+  "load_duration_ns": 17292500
+}

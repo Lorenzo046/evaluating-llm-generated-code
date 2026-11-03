@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/34",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef unique(l: list):\n    \"\"\"Return sorted unique elements in a list\n    >>> unique([5, 3, 5, 2, 3, 3, 9, 0, 123])\n    [0, 2, 3, 5, 9, 123]\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T01:47:05+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef unique(l: list):\n    \"\"\"Return sorted unique elements in a list\n    >>> unique([5, 3, 5, 2, 3, 3, 9, 0, 123])\n    [0, 2, 3, 5, 9, 123]\n    \"\"\"\n    return sorted(set(l))\n\n# Test the function\nprint(unique([5, 3, 5, 2, 3, 3, 9, 0, 123]))\n```\n\nThis script defines a function `unique` that takes a list `l` as input and returns a new list that contains the unique elements of `l`, sorted in ascending order. The function uses the built-in `set` data type in Python, which automatically removes duplicates from a list. The `sorted` function is then used to sort the elements of the set in ascending order.\n\nThe last line of the script tests the `unique` function with the list `[5, 3, 5, 2, 3, 3, 9, 0, 123]` and prints the result.\n",
+  "wall_seconds": 55.671,
+  "done_reason": "stop",
+  "prompt_eval_count": 172,
+  "eval_count": 281,
+  "eval_duration_ns": 49267133000,
+  "load_duration_ns": 14533200
+}

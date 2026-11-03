@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/128",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef prod_signs(arr):\n    \"\"\"\n    You are given an array arr of integers and you need to return\n    sum of magnitudes of integers multiplied by product of all signs\n    of each number in the array, represented by 1, -1 or 0.\n    Note: return None for empty arr.\n\n    Example:\n    >>> prod_signs([1, 2, 2, -4]) == -9\n    >>> prod_signs([0, 1]) == 0\n    >>> prod_signs([]) == None\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-27T03:25:11+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef prod_signs(arr):\n    if not arr:\n        return None\n    total = 0\n    sign = 1\n    for num in arr:\n        if num < 0:\n            sign *= -1\n        elif num > 0:\n            sign *= 1\n        total += abs(num)\n    return total * sign\n\n# Test cases\nprint(prod_signs([1, 2, 2, -4]))  # -9\nprint(prod_signs([0, 1]))  # 0\nprint(prod_signs([]))  # None\n```\n\nThis script works by iterating over each number in the array. If the number is negative, it multiplies the current sign by -1. If the number is positive, it multiplies the current sign by 1 (which doesn't change the sign). It then adds the absolute value of the number to the total. Finally, it returns the total multiplied by the sign.\n",
+  "wall_seconds": 47.87,
+  "done_reason": "stop",
+  "prompt_eval_count": 232,
+  "eval_count": 234,
+  "eval_duration_ns": 39708853000,
+  "load_duration_ns": 23954400
+}

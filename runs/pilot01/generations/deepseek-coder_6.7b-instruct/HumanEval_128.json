@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct",
+  "model_digest": "ce298d984115b93bb1b191b47fee6b39e4e9fbd5f18e651c02f9fa74e0edcd13",
+  "task_id": "HumanEval/128",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef prod_signs(arr):\n    \"\"\"\n    You are given an array arr of integers and you need to return\n    sum of magnitudes of integers multiplied by product of all signs\n    of each number in the array, represented by 1, -1 or 0.\n    Note: return None for empty arr.\n\n    Example:\n    >>> prod_signs([1, 2, 2, -4]) == -9\n    >>> prod_signs([0, 1]) == 0\n    >>> prod_signs([]) == None\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 768,
+    "num_ctx": 4096
+  },
+  "at": "2026-10-16T18:24:18+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef prod_signs(arr):\n    if not arr:\n        return None\n    product = 1\n    sum_magnitudes = 0\n    for num in arr:\n        if num < 0:\n            product *= -1\n        elif num > 0:\n            product *= 1\n        sum_magnitudes += abs(num)\n    return product * sum_magnitudes\n\n# Test cases\nprint(prod_signs([1, 2, 2, -4]))  # -9\nprint(prod_signs([0, 1]))  # 0\nprint(prod_signs([]))  # None\n```\n\nThis script first checks if the input array is empty. If it is, it returns None. Then it initializes two variables: `product` to 1 and `sum_magnitudes` to 0. It iterates over each number in the array. If the number is negative, it multiplies `product` by -1. If the number is positive, it leaves `product` as it is. It adds the absolute value of the number to `sum_magnitudes`. Finally, it returns the product of `product` and `sum_magnitudes`.\n",
+  "wall_seconds": 54.228,
+  "done_reason": "stop",
+  "prompt_eval_count": 232,
+  "eval_count": 290,
+  "eval_duration_ns": 45080305000,
+  "load_duration_ns": 15771700
+}
