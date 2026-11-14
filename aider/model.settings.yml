@@ -1,0 +1,15 @@
+# Impostazioni del modello per Aider (configurazione iterativa).
+# Stessi parametri di generazione del one-shot (config.main.json -> ollama.options):
+# temperature 0, top_p 1, seed 42, num_ctx 4096, num_predict 1536.
+# Se num_ctx manca, Aider lo calcola da solo a ogni richiesta (token del prompt * 1.25 + 8192):
+# va quindi fissato qui. run_iterative.py verifica dai payload registrati che arrivino davvero a Ollama.
+- name: ollama_chat/qwen2.5-coder:7b-instruct-q4_K_M
+  edit_format: whole
+  use_repo_map: false
+  use_temperature: 0
+  streaming: false
+  extra_params:
+    num_ctx: 4096
+    seed: 42
+    top_p: 1
+    max_tokens: 1536

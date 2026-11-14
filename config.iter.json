@@ -1,0 +1,48 @@
+{
+  "dataset": {
+    "name": "HumanEval+",
+    "version": "v0.1.10",
+    "url": "https://github.com/evalplus/humanevalplus_release/releases/download/v0.1.10/HumanEvalPlus.jsonl.gz",
+    "sha256": "272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101",
+    "n_tasks": 161,
+    "seed": 2026,
+    "exclude": ["HumanEval/32", "HumanEval/38", "HumanEval/50"],
+    "task_ids": []
+  },
+  "models": [
+    "qwen2.5-coder:7b-instruct-q4_K_M"
+  ],
+  "ollama": {
+    "host": "http://127.0.0.1:11434",
+    "timeout_s": 900,
+    "options": {
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42,
+      "num_predict": 1536,
+      "num_ctx": 4096
+    }
+  },
+  "prompt_template": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\n{prompt}\n```\n",
+  "iterative": {
+    "aider_python": ".venv-aider/Scripts/python.exe",
+    "model_settings": "aider/model.settings.yml",
+    "edit_format": "whole",
+    "max_corrections": 3,
+    "solution_file": "solution.py",
+    "chat_language": "English",
+    "message_template": "Please provide a self-contained Python script that solves the following problem in {solution_file}:\n```\n{prompt}\n```\n",
+    "per_example_timeout_s": 5,
+    "task_timeout_s": 1800,
+    "selftest_tasks": ["HumanEval/26", "HumanEval/131", "HumanEval/115"]
+  },
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 300
+  }
+}

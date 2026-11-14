@@ -32,7 +32,7 @@ def docker_info(image: str) -> dict:
     }
 
 
-def run_docker(task_dir: Path, sb: dict) -> dict:
+def run_docker(task_dir: Path, sb: dict, harness: Path = HARNESS) -> dict:
     name = f"pilot-{uuid.uuid4().hex[:12]}"
     cmd = [
         "docker", "run", "--rm", "--name", name,
@@ -44,7 +44,7 @@ def run_docker(task_dir: Path, sb: dict) -> dict:
         "--user", "65534:65534",                 # utente nobody
         "-e", "PYTHONDONTWRITEBYTECODE=1", "-e", "PYTHONHASHSEED=0",
         "-v", f"{task_dir.resolve()}:/work:ro",
-        "-v", f"{HARNESS.resolve()}:/harness/harness.py:ro",
+        "-v", f"{harness.resolve()}:/harness/harness.py:ro",
         "-w", "/tmp",
         sb["image"], "python", "-I", "/harness/harness.py", "/work",
     ]
@@ -61,10 +61,10 @@ def run_docker(task_dir: Path, sb: dict) -> dict:
         return {"sandbox_error": f"output non valido: {e}; stderr: {p.stderr[-300:]}"}
 
 
-def run_local(task_dir: Path, sb: dict) -> dict:
+def run_local(task_dir: Path, sb: dict, harness: Path = HARNESS) -> dict:
     """NON isolato: il codice generato gira con i permessi dell'utente. Solo per debug."""
     try:
-        p = subprocess.run([sys.executable, "-I", str(HARNESS), str(task_dir.resolve())],
+        p = subprocess.run([sys.executable, "-I", str(harness), str(task_dir.resolve())],
                            capture_output=True, text=True, timeout=sb["task_timeout_s"],
                            cwd=str(task_dir))
     except subprocess.TimeoutExpired:
@@ -74,11 +74,12 @@ def run_local(task_dir: Path, sb: dict) -> dict:
     return _parse(p.stdout)
 
 
-def evaluate(task_dir: Path, sb: dict) -> dict:
+def evaluate(task_dir: Path, sb: dict, harness: Path = HARNESS) -> dict:
+    """harness: lo script da eseguire nella sandbox (default: i test HumanEval+; vedi examples_harness.py)."""
     if sb["backend"] == "docker":
         if not shutil.which("docker"):
             raise SystemExit("Docker non trovato. Avvia Docker Desktop o usa --unsafe-local (sconsigliato).")
-        return run_docker(task_dir, sb)
+        return run_docker(task_dir, sb, harness)
     if sb["backend"] == "local":
-        return run_local(task_dir, sb)
+        return run_local(task_dir, sb, harness)
     raise ValueError(sb["backend"])

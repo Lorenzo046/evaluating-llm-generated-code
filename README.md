@@ -195,3 +195,102 @@ python annotate.py kappa --run main01                  # accordo umano-LLM sul c
   istruzioni le sezioni 2-4 di `docs/codebook.md`, cioè le stesse regole dell'annotatore umano. Le risposte grezze,
   il digest del modello e le opzioni finiscono in `llm_<modello>.jsonl`; il comando riprende se interrotto.
 - Il kappa va calcolato solo dopo aver annotato a mano le righe del campione, senza guardare le risposte dell'LLM.
+
+## 10. Configurazione iterativa con Aider (RQ4)
+
+Stesso modello del one-shot (`qwen2.5-coder:7b-instruct-q4_K_M`, digest `dae161e27b0e`, identico al tag
+`qwen2.5-coder:7b-instruct` di `main01`). Aider riceve `solution.py` con firma + docstring e corregge il codice
+in base al **solo** esito degli esempi della docstring. Censimento dei formati: [docs/esempi_docstring.md](docs/esempi_docstring.md).
+
+### Ambiente (una volta sola)
+
+```powershell
+py -3.12 -m venv .venv-aider                       # Aider non supporta Python 3.14
+.\.venv-aider\Scripts\python.exe -m pip install aider-chat
+ollama pull qwen2.5-coder:7b-instruct-q4_K_M       # nessun download pesante: stessi blob del tag di main01
+```
+
+Il venv di Aider è separato, quindi `requirements.txt` non cambia. Gli script si lanciano comunque con il venv principale (`.venv`).
+
+### File
+
+| file | ruolo |
+|---|---|
+| `run_iterative.py` | `prepare` · `generate` · `compare` · `selftest` |
+| `check_examples.py` | comando di test di Aider: esegue gli esempi della docstring nella sandbox Docker; `census` per il conteggio |
+| `pilot/examples.py`, `pilot/examples_harness.py` | estrazione degli esempi (solo prompt) ed esecuzione nel container |
+| `aider/model.settings.yml` | temperature 0, top_p 1, seed 42, num_ctx 4096, max_tokens 1536 |
+| `config.iter.json` | come `config.main.json` + sezione `iterative` |
+
+### Lancio
+
+Servono Ollama e Docker Desktop attivi. Una run può riprendere da dove si era interrotta: basta rilanciare lo stesso comando.
+
+```powershell
+python run_iterative.py selftest                                       # ~20-30 min, 3 task
+python run_iterative.py prepare  --run iter-pilot01 --tasks-from pilot01
+python run_iterative.py generate --run iter-pilot01                    # 20 task
+python run_pilot.py evaluate --run iter-pilot01 --config config.iter.json
+python run_pilot.py analyze  --run iter-pilot01 --config config.iter.json
+python run_iterative.py compare  --run iter-pilot01 --base main01      # -> compare.md
+```
+
+Studio completo, solo dopo aver controllato `iter-pilot01`:
+
+```powershell
+python run_iterative.py prepare  --run iter01
+python run_iterative.py generate --run iter01                          # 161 task: molte ore
+python run_pilot.py evaluate --run iter01 --config config.iter.json
+python run_iterative.py compare  --run iter01 --base main01
+```
+
+### Cosa produce
+
+- `generations/aider_qwen2.5-coder_7b-instruct-q4_K_M/` contiene il file finale nel formato del one-shot (`evaluate` lo valuta senza modifiche).
+  Il JSON ha in più la sezione `iterative`, con round, esito del check a ogni round, motivo di arresto e parametri verificati.
+- `aider/<task>/` contiene tutto il percorso di un task:
+  - `llm_requests.jsonl`: payload esatti inviati a Ollama e risposte, con i token;
+  - `aider.chat.history.md` e `aider.llm.history.txt`: la conversazione;
+  - `checks/NN/`: per ogni round, il codice controllato e il rapporto mostrato al modello;
+  - `final_check/`: un controllo finale non mostrato al modello.
+- `feedback_types.csv` e `iterative.csv` riportano una riga per task: `feedback_type` (doctest / solo_sintassi), chiamate, sequenza dei check (es. `FFP`), tempo e token.
+- `compare.md` contiene:
+  - pass@1 one-shot vs iterativo, con McNemar esatto, in totale e per `feedback_type`;
+  - i task che cambiano esito (✗→✓ e ✓→✗);
+  - il costo;
+  - l'accordo tra "esempi superati" e "corretto sui test HumanEval+".
+
+### Scelte di protocollo (da dichiarare nella tesi)
+
+- **Feedback.** Arriva solo dagli esempi della docstring, eseguiti nella sandbox. Mai i test HumanEval+ né la soluzione canonica.
+  Nei 23 task senza esempi eseguibili il feedback si riduce al solo controllo che il file si importi e definisca la funzione.
+- **Limite delle correzioni.** Sono al massimo 3 dopo la prima generazione. In Aider il limite è `Coder.max_reflections = 3`,
+  fisso nel sorgente (`aider/coders/base_coder.py`) e senza un flag per cambiarlo. Come garanzia esterna, il proxy rifiuta ogni chiamata
+  di chat oltre la quarta.
+- **Parametri.** Arrivano tramite `aider/model.settings.yml`. Il runner li verifica a ogni chiamata dai payload registrati da un proxy
+  locale tra Aider e Ollama (`params_verified`). Senza `num_ctx` esplicito, Aider lo calcolerebbe da solo.
+- **Prompt.** È il prompt EvalPlus del one-shot con un solo adattamento: "in a markdown code block" diventa "in solution.py",
+  e il file contiene già firma e docstring. Il resto del prompt è di Aider:
+  - il prompt di sistema del formato `whole`, con i suoi esempi;
+  - il contenuto del file;
+  - il messaggio "I ran this command … And got this output" con il rapporto del check.
+- **Flag di Aider.**
+  - `--edit-format whole`: il modello riscrive tutto il file, più robusto con un 7B;
+  - `--no-auto-lint`: altrimenti flake8 darebbe un secondo feedback;
+  - `--chat-language English`: altrimenti Aider legge la lingua di Windows e scrive nel prompt "Reply in Italian_Italy.";
+  - `--max-chat-history-tokens 65536`: altrimenti Aider fa chiamate extra per riassumere la chat;
+  - `--map-tokens 0`, `--no-git`, `--yes-always`, `--no-stream`, `--analytics-disable`, `--no-check-update`.
+- **Path dello spec.** Arriva a `check_examples.py` da una variabile d'ambiente. Così il comando di test che il modello vede non
+  contiene l'identificativo del task.
+- **Costo.** Il prompt di Aider è più lungo di quello del one-shot (~800–2400 token contro ~170), quindi ogni chiamata
+  dura circa 2 minuti su CPU. Un task che fallisce sempre costa 4 chiamate, cioè circa 9 minuti.
+- **Correzioni e formato.** Ogni correzione di Aider conta per il limite di 3, anche quando è causata da una
+  risposta in formato non valido ("The LLM did not conform to the edit format") e non da un check fallito.
+  Le chiamate e la sequenza dei check sono in `iterative.csv`.
+- **Integrità del checker.** Nel selftest, al terzo round il modello ha provato a "sistemare" `check_examples.py`
+  invece della soluzione: ha creato un suo file nella cartella di lavoro, che non viene mai eseguito.
+  Per evitare che modifichi il checker vero tramite il path assoluto:
+  - durante `generate` i file del protocollo sono di sola lettura;
+  - dopo ogni task il runner ne verifica l'hash e ferma la run se qualcosa è cambiato.
+
+  I file extra creati dal modello finiscono in `extra_files`. Durante `generate` non modificare il codice del progetto.

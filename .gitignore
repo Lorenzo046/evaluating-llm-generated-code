@@ -18,3 +18,8 @@ runs/*/annotation/annotazione.backup-*.xlsx
 # File temporanei di Excel (compaiono mentre il foglio è aperto) e di Windows
 ~$*
 Thumbs.db
+# Ambiente separato per Aider (configurazione iterativa)
+.venv-aider/
+
+# Cartella temporanea del censimento degli esempi
+runs/_census_tmp/
