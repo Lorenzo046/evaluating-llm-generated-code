@@ -1,0 +1,196 @@
+{
+  "environment": {
+    "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+    "python_executable": "C:\\Users\\loren\\Desktop\\pilota-tesi\\.venv\\Scripts\\python.exe",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "packages": {
+      "radon": "6.0.1",
+      "bandit": "1.9.4",
+      "pylint": "4.1.3",
+      "astroid": "4.3.4",
+      "cognitive_complexity": "1.3.0",
+      "openpyxl": "3.1.5"
+    },
+    "pip_freeze_sha256": "ce02b2f84b9e5117ffbcc4aac8c5167adf19343c6a6dd63d83135cf9d927b014"
+  },
+  "history": [
+    {
+      "section": "environment",
+      "at": "2026-11-14T17:42:30+00:00"
+    },
+    {
+      "section": "dataset",
+      "at": "2026-11-14T17:42:30+00:00"
+    },
+    {
+      "section": "iterative",
+      "at": "2026-11-14T17:42:33+00:00"
+    },
+    {
+      "section": "sandbox",
+      "at": "2026-11-14T18:57:41+00:00"
+    },
+    {
+      "section": "evaluation",
+      "at": "2026-11-14T18:57:41+00:00"
+    }
+  ],
+  "dataset": {
+    "name": "HumanEval+",
+    "version": "v0.1.10",
+    "url": "https://github.com/evalplus/humanevalplus_release/releases/download/v0.1.10/HumanEvalPlus.jsonl.gz",
+    "seed": 2026,
+    "n_tasks": 161,
+    "exclude": [
+      "HumanEval/32",
+      "HumanEval/38",
+      "HumanEval/50"
+    ],
+    "sha256_verified": "272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101",
+    "n_available": 164,
+    "tasks_from": "pilot01",
+    "selected": [
+      "HumanEval/0",
+      "HumanEval/20",
+      "HumanEval/26",
+      "HumanEval/28",
+      "HumanEval/30",
+      "HumanEval/60",
+      "HumanEval/64",
+      "HumanEval/84",
+      "HumanEval/110",
+      "HumanEval/115",
+      "HumanEval/128",
+      "HumanEval/131",
+      "HumanEval/134",
+      "HumanEval/143",
+      "HumanEval/145",
+      "HumanEval/149",
+      "HumanEval/153",
+      "HumanEval/156",
+      "HumanEval/160",
+      "HumanEval/162"
+    ]
+  },
+  "iterative": {
+    "tool": "aider",
+    "aider_version": "0.86.2",
+    "litellm_version": "1.81.10",
+    "aider_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "aider_pip_freeze_sha256": "90efc29670790af323d86a858d18cacb0da2e2df3f6dbff4b1004c1ccf1440b0",
+    "model": "qwen2.5-coder:7b-instruct-q4_K_M",
+    "model_info": {
+      "name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+      "size_bytes": 4683087561,
+      "modified_at": "2026-11-13T19:42:32.0877372+01:00",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "7.6B",
+        "quantization_level": "Q4_K_M"
+      },
+      "template_sha_prefix": "1e65450c30670713",
+      "parameters": ""
+    },
+    "ollama_version": "0.40.16",
+    "label": "aider+qwen2.5-coder:7b-instruct-q4_K_M",
+    "expected_options": {
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 1536
+    },
+    "max_corrections": 3,
+    "max_corrections_enforcement": "Aider Coder.max_reflections = 3 (fisso nel sorgente, nessun flag) + proxy che rifiuta le chiamate di chat oltre 1 + max_corrections",
+    "message_template": "Please provide a self-contained Python script that solves the following problem in {solution_file}:\n```\n{prompt}\n```\n",
+    "solution_file": "solution.py",
+    "chat_language": "English",
+    "aider_cmd_example": [
+      "C:\\Users\\loren\\Desktop\\pilota-tesi\\.venv-aider\\Scripts\\python.exe",
+      "-m",
+      "aider",
+      "--model",
+      "ollama_chat/qwen2.5-coder:7b-instruct-q4_K_M",
+      "--weak-model",
+      "ollama_chat/qwen2.5-coder:7b-instruct-q4_K_M",
+      "--model-settings-file",
+      "C:\\Users\\loren\\Desktop\\pilota-tesi\\aider\\model.settings.yml",
+      "--edit-format",
+      "whole",
+      "--no-git",
+      "--no-gitignore",
+      "--yes-always",
+      "--map-tokens",
+      "0",
+      "--no-stream",
+      "--max-chat-history-tokens",
+      "65536",
+      "--analytics-disable",
+      "--no-check-update",
+      "--no-show-model-warnings",
+      "--no-auto-lint",
+      "--auto-test",
+      "--test-cmd",
+      "\"C:\\Users\\loren\\Desktop\\pilota-tesi\\.venv\\Scripts\\python.exe\" \"C:\\Users\\loren\\Desktop\\pilota-tesi\\check_examples.py\" check solution.py",
+      "--no-suggest-shell-commands",
+      "--no-detect-urls",
+      "--chat-language",
+      "English",
+      "--no-pretty",
+      "--no-fancy-input",
+      "--encoding",
+      "utf-8",
+      "--env-file",
+      "<task>\\no.env",
+      "--chat-history-file",
+      "<task>\\aider.chat.history.md",
+      "--input-history-file",
+      "<task>\\aider.input.history",
+      "--llm-history-file",
+      "<task>\\aider.llm.history.txt",
+      "--no-restore-chat-history",
+      "--message",
+      "<messaggio>",
+      "solution.py"
+    ],
+    "files_sha256": {
+      "check_examples.py": "5f9bef08b7c0416f21959a6976194c87845e7d810be5d3b9d253b576a055fbde",
+      "pilot/examples.py": "c188746344a2174532706c6f6bc70515ad3d51b012205091fef32ef31f571c5a",
+      "pilot/examples_harness.py": "a22848cfb819678536645879c21ff52d88ba33396d7427da47fde5cced0f3d99",
+      "run_iterative.py": "7a107e97991de786ebfe0dfdd94627a25f5adb8d8091013e2fd84e84ffd31587",
+      "aider/model.settings.yml": "5fb8ab591044acd788dd22badb5250df5fbf3b37990b0064c47ae66d5578703d"
+    }
+  },
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 300,
+    "docker_server_version": "29.9.2",
+    "image_id": "sha256:6ffa743c485f670971f771b62472f9d67edcd7761027e7ac71c0f137c0a7d3f4",
+    "image_repo_digests": "[\"tesi-sandbox@sha256:6ffa743c485f670971f771b62472f9d67edcd7761027e7ac71c0f137c0a7d3f4\"]"
+  },
+  "evaluation": {
+    "harness_sha256": "9fe76cdbd3b94172e182c77e607def5a980f991f1ad07605fabeb1aaad65c79d",
+    "static_metrics_sha256": "b2028fc3d9b366e4637f342eaba6b66b7371d438be8cdad19ca9512cd0161d21",
+    "packages": {
+      "radon": "6.0.1",
+      "bandit": "1.9.4",
+      "pylint": "4.1.3",
+      "astroid": "4.3.4",
+      "cognitive_complexity": "1.3.0",
+      "openpyxl": "3.1.5"
+    }
+  }
+}

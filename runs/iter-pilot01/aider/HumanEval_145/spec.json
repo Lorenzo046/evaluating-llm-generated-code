@@ -1,0 +1,34 @@
+{
+  "task_id": "HumanEval/145",
+  "entry_point": "order_by_points",
+  "feedback_type": "doctest",
+  "category": "doctest",
+  "examples": [
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "order_by_points([1, 11, -1, -11, -12]) == [-1, -11, 1, -12, 11]",
+      "want": "True",
+      "line": ">>> order_by_points([1, 11, -1, -11, -12]) == [-1, -11, 1, -12, 11]",
+      "normalized": "eq_senza_true"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "order_by_points([]) == []",
+      "want": "True",
+      "line": ">>> order_by_points([]) == []",
+      "normalized": "eq_senza_true"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

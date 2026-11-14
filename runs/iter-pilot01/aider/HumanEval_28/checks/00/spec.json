@@ -1,0 +1,1 @@
+{"entry_point": "concatenate", "examples": [{"kind": "doctest", "compare": "value", "source": "concatenate([])", "want": "''", "line": ">>> concatenate([])"}, {"kind": "doctest", "compare": "value", "source": "concatenate(['a', 'b', 'c'])", "want": "'abc'", "line": ">>> concatenate(['a', 'b', 'c'])"}], "per_example_timeout_s": 5}

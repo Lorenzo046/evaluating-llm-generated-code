@@ -1,0 +1,64 @@
+{
+  "model": "aider+qwen2.5-coder:7b-instruct-q4_K_M",
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "task_id": "HumanEval/115",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in solution.py:\n```\nimport math\n\ndef max_fill(grid, capacity):\n    \"\"\"\n    You are given a rectangular grid of wells. Each row represents a single well,\n    and each 1 in a row represents a single unit of water.\n    Each well has a corresponding bucket that can be used to extract water from it, \n    and all buckets have the same capacity.\n    Your task is to use the buckets to empty the wells.\n    Output the number of times you need to lower the buckets.\n\n    Example 1:\n        Input: \n            grid : [[0,0,1,0], [0,1,0,0], [1,1,1,1]]\n            bucket_capacity : 1\n        Output: 6\n\n    Example 2:\n        Input: \n            grid : [[0,0,1,1], [0,0,0,0], [1,1,1,1], [0,1,1,1]]\n            bucket_capacity : 2\n        Output: 5\n    \n    Example 3:\n        Input: \n            grid : [[0,0,0], [0,0,0]]\n            bucket_capacity : 5\n        Output: 0\n\n    Constraints:\n        * all wells have the same length\n        * 1 <= grid.length <= 10^2\n        * 1 <= grid[:,1].length <= 10^2\n        * grid[i][j] -> 0 | 1\n        * 1 <= capacity <= 10\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 1536
+  },
+  "at": "2026-11-14T18:08:22+00:00",
+  "status": "ok",
+  "text": "```python\nimport math\n\ndef max_fill(grid, capacity):\n    \"\"\"\n    You are given a rectangular grid of wells. Each row represents a single well,\n    and each 1 in a row represents a single unit of water.\n    Each well has a corresponding bucket that can be used to extract water from it, \n    and all buckets have the same capacity.\n    Your task is to use the buckets to empty the wells.\n    Output the number of times you need to lower the buckets.\n\n    Example 1:\n        Input: \n            grid : [[0,0,1,0], [0,1,0,0], [1,1,1,1]]\n            bucket_capacity : 1\n        Output: 6\n\n    Example 2:\n        Input: \n            grid : [[0,0,1,1], [0,0,0,0], [1,1,1,1], [0,1,1,1]]\n            bucket_capacity : 2\n        Output: 5\n    \n    Example 3:\n        Input: \n            grid : [[0,0,0], [0,0,0]]\n            bucket_capacity : 5\n        Output: 0\n\n    Constraints:\n        * all wells have the same length\n        * 1 <= grid.length <= 10^2\n        * 1 <= grid[:,1].length <= 10^2\n        * grid[i][j] -> 0 | 1\n        * 1 <= capacity <= 10\n    \"\"\"\n    total_water = sum(sum(row) for row in grid)\n    return math.ceil(total_water / capacity)\n\n# Example usage:\nif __name__ == '__main__':\n    grid1 = [[0,0,1,0], [0,1,0,0], [1,1,1,1]]\n    capacity1 = 1\n    print(max_fill(grid1, capacity1))  # Output: 6\n\n    grid2 = [[0,0,1,1], [0,0,0,0], [1,1,1,1], [0,1,1,1]]\n    capacity2 = 2\n    print(max_fill(grid2, capacity2))  # Output: 5\n\n    grid3 = [[0,0,0], [0,0,0]]\n    capacity3 = 5\n    print(max_fill(grid3, capacity3))  # Output: 0\n```\n",
+  "wall_seconds": 202.053,
+  "done_reason": "stop",
+  "prompt_eval_count": 1309,
+  "eval_count": 667,
+  "error": null,
+  "iterative": {
+    "tool": "aider",
+    "feedback_type": "solo_sintassi",
+    "examples_category": "altro_formato",
+    "n_examples": 0,
+    "n_llm_calls": 1,
+    "n_corrections": 0,
+    "n_checks": 1,
+    "checks": [
+      {
+        "round": 0,
+        "ok": true,
+        "n": 0,
+        "passed": 0,
+        "load_error": null,
+        "sandbox_error": null
+      }
+    ],
+    "first_check_ok": true,
+    "final_examples_ok": true,
+    "final_examples_passed": 0,
+    "stop_reason": "examples_pass",
+    "edited": true,
+    "extra_files": [],
+    "aider_exit": 0,
+    "params_verified": true,
+    "param_mismatches": [],
+    "options_seen": {
+      "temperature": 0.0,
+      "top_p": 1,
+      "num_predict": 1536,
+      "seed": 42,
+      "num_ctx": 4096
+    },
+    "reply_language": [
+      "English"
+    ],
+    "n_refused": 0,
+    "max_prompt_tokens": 1309,
+    "eval_count_per_call": [
+      667
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "task_id": "HumanEval/110",
+  "entry_point": "exchange",
+  "feedback_type": "doctest",
+  "category": "prosa",
+  "examples": [
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "exchange([1, 2, 3, 4], [1, 2, 3, 4])",
+      "want": "\"YES\"",
+      "line": "exchange([1, 2, 3, 4], [1, 2, 3, 4]) => \"YES\""
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "exchange([1, 2, 3, 4], [1, 5, 3, 4])",
+      "want": "\"NO\"",
+      "line": "exchange([1, 2, 3, 4], [1, 5, 3, 4]) => \"NO\""
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

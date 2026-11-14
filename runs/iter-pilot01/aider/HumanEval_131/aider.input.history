@@ -1,0 +1,14 @@
+
+# 2026-11-14 19:10:04.052413
++Please provide a self-contained Python script that solves the following problem in solution.py:
++```
++def digits(n):
++    """Given a positive integer n, return the product of the odd digits.
++    Return 0 if all digits are even.
++    For example:
++    digits(1)  == 1
++    digits(4)  == 0
++    digits(235) == 15
++    """
++```
++

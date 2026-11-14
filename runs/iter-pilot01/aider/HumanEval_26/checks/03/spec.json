@@ -1,0 +1,1 @@
+{"entry_point": "remove_duplicates", "examples": [{"kind": "doctest", "compare": "value", "source": "remove_duplicates([1, 2, 3, 2, 4])", "want": "[1, 3, 4]", "line": ">>> remove_duplicates([1, 2, 3, 2, 4])"}], "per_example_timeout_s": 5}

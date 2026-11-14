@@ -1,0 +1,7 @@
+Checked the examples in the docstring of `remove_duplicates`: 0 of 1 passed.
+
+Example 1 failed: >>> remove_duplicates([1, 2, 3, 2, 4])
+Expected:
+    [1, 3, 4]
+Got:
+    [1, 2, 3, 4]

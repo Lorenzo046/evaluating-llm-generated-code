@@ -1,0 +1,16 @@
+
+# 2026-11-14 18:55:37.434086
++Please provide a self-contained Python script that solves the following problem in solution.py:
++```
++from typing import List
++
++
++def concatenate(strings: List[str]) -> str:
++    """ Concatenate list of strings into a single string
++    >>> concatenate([])
++    ''
++    >>> concatenate(['a', 'b', 'c'])
++    'abc'
++    """
++```
++

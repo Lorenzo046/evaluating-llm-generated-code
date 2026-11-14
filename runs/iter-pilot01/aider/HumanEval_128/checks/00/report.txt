@@ -1,0 +1,1 @@
+Checked the examples in the docstring of `prod_signs`: 3 of 3 passed.

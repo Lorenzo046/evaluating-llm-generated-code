@@ -1,0 +1,1 @@
+Checked the examples in the docstring of `string_to_md5`: 1 of 1 passed.

@@ -1,0 +1,42 @@
+{
+  "task_id": "HumanEval/156",
+  "entry_point": "int_to_mini_roman",
+  "feedback_type": "doctest",
+  "category": "doctest",
+  "examples": [
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "int_to_mini_roman(19) == 'xix'",
+      "want": "True",
+      "line": ">>> int_to_mini_roman(19) == 'xix'",
+      "normalized": "eq_senza_true"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "int_to_mini_roman(152) == 'clii'",
+      "want": "True",
+      "line": ">>> int_to_mini_roman(152) == 'clii'",
+      "normalized": "eq_senza_true"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "int_to_mini_roman(426) == 'cdxxvi'",
+      "want": "True",
+      "line": ">>> int_to_mini_roman(426) == 'cdxxvi'",
+      "normalized": "eq_senza_true"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}
