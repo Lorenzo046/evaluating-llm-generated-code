@@ -1,6 +1,6 @@
 # Codebook per l'annotazione dei fallimenti (RQ3)
 
-Versione 1.0, 3 novembre 2026. Ogni modifica va registrata in fondo, nella sezione *Storico delle modifiche*.
+Versione 1.1, 15 novembre 2026. Ogni modifica va registrata in fondo, nella sezione *Storico delle modifiche*.
 
 ## 1. Scopo e unità di annotazione
 
@@ -40,7 +40,7 @@ nel pilota e nello studio principale. Il nome inglese tra parentesi è quello de
 | `ESE` | Codice legato agli esempi (*Prompt-biased Code*) | Il codice è costruito sugli esempi del requisito invece che sulla regola generale: valori scritti a mano, casi speciali copiati, logica che vale solo per gli esempi. | `if x == [1, 2, 3, 2, 4]: return [1, 3, 4]`. |
 | `NRI` | Comportamento non richiesto (*Non-Prompted Consideration*) | Il codice aggiunge controlli, trasformazioni o eccezioni che il requisito non chiede, e sono questi a causare il fallimento. | Solleva `ValueError` su un input che il requisito considera valido. |
 | `LIM` | Caso limite mancante (*Missing Corner Case*) | La logica è giusta in generale ma non gestisce input particolari: vuoti, zero, negativi, un solo elemento, valori ai bordi. | HumanEval/55, codellama: `fib` senza il caso `n = 0`. |
-| `BAN` | Errore banale (*Silly Mistake*) | L'interpretazione è giusta, ma c'è un errore di implementazione piccolo e locale: operatore o indice sbagliato, off-by-one, condizione invertita, variabile non inizializzata, **import mancante** di un modulo standard. | HumanEval/2 e /133, codellama, e HumanEval/91, deepseek: usano `math` o `re` senza importarli. HumanEval/1, codellama: variabile usata prima di essere assegnata. |
+| `BAN` | Errore banale (*Silly Mistake*) | L'interpretazione è giusta, ma c'è un errore di implementazione piccolo e locale: operatore o indice sbagliato, off-by-one, condizione invertita, variabile non inizializzata, **import mancante** di un modulo standard. | HumanEval/2 e /133, codellama, e HumanEval/91, deepseek: usano `math` o `re` senza importarli. (HumanEval/1, codellama, ha una variabile usata prima di essere assegnata, ma è `BAN` solo come secondaria: vedi «Un errore che ne nasconde un altro».) |
 | `EFF` | Inefficienza *(aggiunta)* | La logica è corretta, ma l'algoritmo è troppo lento e supera il limite di tempo sugli input grandi. | HumanEval/13, codellama: massimo comune divisore per sottrazioni ripetute. HumanEval/83, codellama: conta tutti i numeri di n cifre uno per uno. |
 | `CIC` | Specifico del ciclo *(aggiunta, solo configurazione iterativa)* | Il fallimento dipende dal ciclo di correzione: i test interni passano su codice errato, una correzione introduce un errore che prima non c'era, oppure il ciclo esaurisce i tentativi senza convergere. | Da osservare. |
 | `ALT` | Altro | Nessuna delle categorie precedenti. La nota è obbligatoria: se lo stesso caso si ripete, si valuta una nuova categoria. | — |
@@ -80,8 +80,12 @@ alla prima risposta affermativa.
   è giusta e basta una riga per correggere. Un modulo esterno (`sympy`, `numpy`, ...) è `DEP`.
 - **`FRA` o `LIM`.** Se il codice sbaglia su input *normali* che il requisito descrive esplicitamente, è `FRA`.
   Se sbaglia solo su input particolari che il requisito non nomina (vuoto, zero, negativi), è `LIM`.
-- **Più errori indipendenti.** Si sceglie come principale quello che fa fallire il primo input fallito,
-  e si mette l'altro come secondaria.
+- **Un errore che ne nasconde un altro.** Se il codice si interrompe per un errore banale (es. variabile non
+  inizializzata) ma, corretto quello, la logica resterebbe comunque sbagliata rispetto al requisito, la principale
+  è la causa più a monte (es. `FRA`) e l'errore banale va come secondaria (`BAN`). Esempio: HumanEval/1, codellama.
+- **Più errori indipendenti.** Vale solo quando i due errori non dipendono l'uno dall'altro, cioè quando
+  correggerne uno non rivela né nasconde l'altro. Si sceglie come principale quello che fa fallire il primo input
+  fallito, e si mette l'altro come secondaria.
 
 ## 4. Flag di ambiguità del requisito
 
@@ -117,3 +121,4 @@ sostanziale, oltre 0,80 quasi perfetto.
 | Versione | Data | Modifica |
 |---|---|---|
 | 1.0 | 3 novembre 2026 | Prima versione, da Tambon et al. (2025) e dai casi del pilota e dello studio principale. |
+| 1.1 | 15 novembre 2026 | Nuova regola «Un errore che ne nasconde un altro»; «Più errori indipendenti» limitata agli errori che non dipendono l'uno dall'altro; HumanEval/1 di codellama tolto dagli esempi di `BAN` come principale. |
