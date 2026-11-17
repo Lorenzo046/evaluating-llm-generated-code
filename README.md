@@ -196,6 +196,32 @@ python annotate.py kappa --run main01                  # accordo umano-LLM sul c
   il digest del modello e le opzioni finiscono in `llm_<modello>.jsonl`; il comando riprende se interrotto.
 - Il kappa va calcolato solo dopo aver annotato a mano le righe del campione, senza guardare le risposte dell'LLM.
 
+**Turni di accordo.** Il turno 1 su `main01` (κ = 0,217 su 18 casi) è stato un turno di calibrazione: dopo di lui il
+codebook è passato alla v1.2. Ogni turno usa un campione nuovo del 10%, stratificato per modello, con seme
+2026 + N − 1 e senza i casi dei turni precedenti.
+
+```powershell
+python annotate.py congela  --run main01 --turno 1   # archivia il turno 1 in annotation\turno1\ (già fatto)
+python annotate.py campione --run main01 --turno 2   # 18 casi nuovi, seme 2027 (già fatto)
+#   -> annota a mano le righe con "campione turno 2" = sì, usando il codebook v1.2
+python annotate.py llm      --run main01 --turno 2 --model gemma3:12b
+python annotate.py kappa    --run main01 --turno 2   # -> annotation\turno2\kappa.md
+python annotate.py congela  --run main01 --turno 2   # facoltativo: archivia anche il turno 2
+```
+
+- `congela` scrive in `turno<N>/` il campione, le etichette umane (`etichette_umane.csv`), le risposte dell'LLM e
+  `kappa.md`. Aggiunge poi al foglio la colonna `etichetta turno <N>`.
+- Le colonne `etichetta turno N` e `campione turno N` sono in sola lettura: il foglio è protetto senza password e
+  solo quelle celle sono bloccate. Si sblocca da *Revisione > Rimuovi protezione foglio*.
+  Ogni modifica del foglio fatta dallo script crea prima una copia `annotazione.backup-*.xlsx` e aggiorna il foglio *Codici* con la versione corrente del codebook.
+- Le risposte dell'LLM registrano versione e hash del codebook usato.
+- `kappa --turno N --congelate` ricalcola il kappa dalle etichette congelate (`turno<N>/etichette_umane.csv`)
+  invece che dal foglio, e scrive `turno<N>/kappa.congelate.md`. Il valore pubblicato resta riproducibile anche
+  dopo la riconciliazione. Turno 1: κ = 0,217, accordo osservato 33,3%; turno 2: κ = 0,217, accordo osservato 50%.
+- `disaccordo` scrive la colonna `disaccordo LLM`, in sola lettura e **nascosta**: per i 36 casi dei turni
+  congelati riporta l'etichetta dell'LLM solo dove differisce da quella umana congelata (21 casi).
+  A riconciliazione finita si rende visibile con `python annotate.py disaccordo --run main01 --mostra`.
+
 ## 10. Configurazione iterativa con Aider (RQ4)
 
 Stesso modello del one-shot (`qwen2.5-coder:7b-instruct-q4_K_M`, digest `dae161e27b0e`, identico al tag
