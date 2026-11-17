@@ -1,0 +1,1 @@
+Checked the examples in the docstring of `special_factorial`: 1 of 1 passed.

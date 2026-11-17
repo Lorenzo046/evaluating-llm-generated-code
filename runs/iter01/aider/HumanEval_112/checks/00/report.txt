@@ -1,0 +1,1 @@
+solution.py imports correctly and defines `reverse_delete`.

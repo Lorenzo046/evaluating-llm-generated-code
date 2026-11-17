@@ -1,0 +1,64 @@
+{
+  "model": "aider+qwen2.5-coder:7b-instruct-q4_K_M",
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "task_id": "HumanEval/46",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in solution.py:\n```\ndef fib4(n: int):\n    \"\"\"The Fib4 number sequence is a sequence similar to the Fibbonacci sequnece that's defined as follows:\n    fib4(0) -> 0\n    fib4(1) -> 0\n    fib4(2) -> 2\n    fib4(3) -> 0\n    fib4(n) -> fib4(n-1) + fib4(n-2) + fib4(n-3) + fib4(n-4).\n    Please write a function to efficiently compute the n-th element of the fib4 number sequence.  Do not use recursion.\n    >>> fib4(5)\n    4\n    >>> fib4(6)\n    8\n    >>> fib4(7)\n    14\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 1536
+  },
+  "at": "2026-11-14T20:36:50+00:00",
+  "status": "ok",
+  "text": "```python\ndef fib4(n: int) -> int:\n    \"\"\"The Fib4 number sequence is a sequence similar to the Fibbonacci sequnece that's defined as follows:\n    fib4(0) -> 0\n    fib4(1) -> 0\n    fib4(2) -> 2\n    fib4(3) -> 0\n    fib4(n) -> fib4(n-1) + fib4(n-2) + fib4(n-3) + fib4(n-4).\n    Please write a function to efficiently compute the n-th element of the fib4 number sequence.  Do not use recursion.\n    >>> fib4(5)\n    4\n    >>> fib4(6)\n    8\n    >>> fib4(7)\n    14\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"Input must be a non-negative integer\")\n    \n    # Base cases\n    if n == 0 or n == 1 or n == 3:\n        return 0\n    if n == 2:\n        return 2\n    \n    # Initialize the first four values of the sequence\n    a, b, c, d = 0, 0, 2, 0\n    \n    # Compute the n-th element iteratively\n    for _ in range(4, n + 1):\n        a, b, c, d = b, c, d, a + b + c + d\n    \n    return d\n\n# Test cases\nif __name__ == \"__main__\":\n    print(fib4(5))  # Output: 4\n    print(fib4(6))  # Output: 8\n    print(fib4(7))  # Output: 14\n```\n",
+  "wall_seconds": 145.469,
+  "done_reason": "stop",
+  "prompt_eval_count": 1003,
+  "eval_count": 490,
+  "error": null,
+  "iterative": {
+    "tool": "aider",
+    "feedback_type": "doctest",
+    "examples_category": "misto",
+    "n_examples": 7,
+    "n_llm_calls": 1,
+    "n_corrections": 0,
+    "n_checks": 1,
+    "checks": [
+      {
+        "round": 0,
+        "ok": true,
+        "n": 7,
+        "passed": 7,
+        "load_error": null,
+        "sandbox_error": null
+      }
+    ],
+    "first_check_ok": true,
+    "final_examples_ok": true,
+    "final_examples_passed": 7,
+    "stop_reason": "examples_pass",
+    "edited": true,
+    "extra_files": [],
+    "aider_exit": 0,
+    "params_verified": true,
+    "param_mismatches": [],
+    "options_seen": {
+      "temperature": 0.0,
+      "top_p": 1,
+      "num_predict": 1536,
+      "seed": 42,
+      "num_ctx": 4096
+    },
+    "reply_language": [
+      "English"
+    ],
+    "n_refused": 0,
+    "max_prompt_tokens": 1003,
+    "eval_count_per_call": [
+      490
+    ]
+  }
+}

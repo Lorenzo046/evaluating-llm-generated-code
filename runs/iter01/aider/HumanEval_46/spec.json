@@ -1,0 +1,67 @@
+{
+  "task_id": "HumanEval/46",
+  "entry_point": "fib4",
+  "feedback_type": "doctest",
+  "category": "misto",
+  "examples": [
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "fib4(5)",
+      "want": "4",
+      "line": ">>> fib4(5)"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "fib4(6)",
+      "want": "8",
+      "line": ">>> fib4(6)"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "fib4(7)",
+      "want": "14",
+      "line": ">>> fib4(7)"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "fib4(0)",
+      "want": "0",
+      "line": "fib4(0) -> 0"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "fib4(1)",
+      "want": "0",
+      "line": "fib4(1) -> 0"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "fib4(2)",
+      "want": "2",
+      "line": "fib4(2) -> 2"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "fib4(3)",
+      "want": "0",
+      "line": "fib4(3) -> 0"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

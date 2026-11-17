@@ -1,0 +1,1 @@
+{"entry_point": "all_prefixes", "examples": [{"kind": "doctest", "compare": "value", "source": "all_prefixes('abc')", "want": "['a', 'ab', 'abc']", "line": ">>> all_prefixes('abc')"}], "per_example_timeout_s": 5}

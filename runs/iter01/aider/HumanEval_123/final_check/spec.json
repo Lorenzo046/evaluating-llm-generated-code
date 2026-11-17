@@ -1,0 +1,1 @@
+{"entry_point": "get_odd_collatz", "examples": [{"kind": "prosa", "compare": "value", "source": "get_odd_collatz(5)", "want": "[1, 5]", "line": "get_odd_collatz(5) returns [1, 5] # The collatz sequence for 5 is [5, 16, 8, 4, 2, 1], so the odd numbers are only 1, and 5."}], "per_example_timeout_s": 5}

@@ -1,0 +1,53 @@
+{
+  "task_id": "HumanEval/39",
+  "entry_point": "prime_fib",
+  "feedback_type": "doctest",
+  "category": "doctest",
+  "examples": [
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "prime_fib(1)",
+      "want": "2",
+      "line": ">>> prime_fib(1)"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "prime_fib(2)",
+      "want": "3",
+      "line": ">>> prime_fib(2)"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "prime_fib(3)",
+      "want": "5",
+      "line": ">>> prime_fib(3)"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "prime_fib(4)",
+      "want": "13",
+      "line": ">>> prime_fib(4)"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "prime_fib(5)",
+      "want": "89",
+      "line": ">>> prime_fib(5)"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

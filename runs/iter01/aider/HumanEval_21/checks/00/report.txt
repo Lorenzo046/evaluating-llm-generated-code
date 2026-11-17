@@ -1,0 +1,1 @@
+Checked the examples in the docstring of `rescale_to_unit`: 1 of 1 passed.

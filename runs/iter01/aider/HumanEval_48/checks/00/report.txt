@@ -1,0 +1,1 @@
+Checked the examples in the docstring of `is_palindrome`: 4 of 4 passed.

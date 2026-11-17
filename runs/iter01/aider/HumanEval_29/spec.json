@@ -1,0 +1,32 @@
+{
+  "task_id": "HumanEval/29",
+  "entry_point": "filter_by_prefix",
+  "feedback_type": "doctest",
+  "category": "doctest",
+  "examples": [
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "filter_by_prefix([], 'a')",
+      "want": "[]",
+      "line": ">>> filter_by_prefix([], 'a')"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "filter_by_prefix(['abc', 'bcd', 'cde', 'array'], 'a')",
+      "want": "['abc', 'array']",
+      "line": ">>> filter_by_prefix(['abc', 'bcd', 'cde', 'array'], 'a')"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

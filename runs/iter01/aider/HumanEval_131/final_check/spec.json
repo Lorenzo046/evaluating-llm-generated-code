@@ -1,0 +1,1 @@
+{"entry_point": "digits", "examples": [{"kind": "prosa", "compare": "value", "source": "digits(1)", "want": "1", "line": "digits(1)  == 1"}, {"kind": "prosa", "compare": "value", "source": "digits(4)", "want": "0", "line": "digits(4)  == 0"}, {"kind": "prosa", "compare": "value", "source": "digits(235)", "want": "15", "line": "digits(235) == 15"}], "per_example_timeout_s": 5}

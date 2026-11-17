@@ -1,0 +1,1 @@
+{"entry_point": "strlen", "examples": [{"kind": "doctest", "compare": "value", "source": "strlen('')", "want": "0", "line": ">>> strlen('')"}, {"kind": "doctest", "compare": "value", "source": "strlen('abc')", "want": "3", "line": ">>> strlen('abc')"}], "per_example_timeout_s": 5}

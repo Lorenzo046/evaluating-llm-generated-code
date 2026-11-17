@@ -1,0 +1,7 @@
+Checked the examples in the docstring of `check_if_last_char_is_a_letter`: 3 of 4 passed.
+
+Example 3 failed: check_if_last_char_is_a_letter("apple pi e ") ➞ False
+Expected:
+    False
+Got:
+    True

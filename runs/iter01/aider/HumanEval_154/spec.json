@@ -1,0 +1,60 @@
+{
+  "task_id": "HumanEval/154",
+  "entry_point": "cycpattern_check",
+  "feedback_type": "doctest",
+  "category": "prosa",
+  "examples": [
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "cycpattern_check(\"abcd\",\"abd\")",
+      "want": "False",
+      "line": "cycpattern_check(\"abcd\",\"abd\") => False"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "cycpattern_check(\"hello\",\"ell\")",
+      "want": "True",
+      "line": "cycpattern_check(\"hello\",\"ell\") => True"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "cycpattern_check(\"whassup\",\"psus\")",
+      "want": "False",
+      "line": "cycpattern_check(\"whassup\",\"psus\") => False"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "cycpattern_check(\"abab\",\"baa\")",
+      "want": "True",
+      "line": "cycpattern_check(\"abab\",\"baa\") => True"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "cycpattern_check(\"efef\",\"eeff\")",
+      "want": "False",
+      "line": "cycpattern_check(\"efef\",\"eeff\") => False"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "cycpattern_check(\"himenss\",\"simen\")",
+      "want": "True",
+      "line": "cycpattern_check(\"himenss\",\"simen\") => True"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

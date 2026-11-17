@@ -1,0 +1,1 @@
+{"entry_point": "parse_music", "examples": [{"kind": "doctest", "compare": "value", "source": "parse_music('o o| .| o| o| .| .| .| .| o o')", "want": "[4, 2, 1, 2, 2, 1, 1, 1, 1, 4, 4]", "line": ">>> parse_music('o o| .| o| o| .| .| .| .| o o')"}], "per_example_timeout_s": 5}

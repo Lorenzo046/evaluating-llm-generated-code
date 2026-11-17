@@ -1,0 +1,64 @@
+{
+  "model": "aider+qwen2.5-coder:7b-instruct-q4_K_M",
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "task_id": "HumanEval/76",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in solution.py:\n```\ndef is_simple_power(x, n):\n    \"\"\"Your task is to write a function that returns true if a number x is a simple\n    power of n and false in other cases.\n    x is a simple power of n if n**int=x\n    For example:\n    is_simple_power(1, 4) => true\n    is_simple_power(2, 2) => true\n    is_simple_power(8, 2) => true\n    is_simple_power(3, 2) => false\n    is_simple_power(3, 1) => false\n    is_simple_power(5, 3) => false\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 1536
+  },
+  "at": "2026-11-14T21:38:34+00:00",
+  "status": "ok",
+  "text": "```python\nimport math\n\ndef is_simple_power(x, n):\n    \"\"\"Your task is to write a function that returns true if a number x is a simple\n    power of n and false in other cases.\n    x is a simple power of n if n**int=x\n    For example:\n    is_simple_power(1, 4) => true\n    is_simple_power(2, 2) => true\n    is_simple_power(8, 2) => true\n    is_simple_power(3, 2) => false\n    is_simple_power(3, 1) => false\n    is_simple_power(5, 3) => false\n    \"\"\"\n    if n == 1:\n        return x == 1\n    if n <= 0 or x <= 0:\n        return False\n    log_result = math.log(x, n)\n    return log_result.is_integer()\n\n# Test cases\nprint(is_simple_power(1, 4))  # True\nprint(is_simple_power(2, 2))  # True\nprint(is_simple_power(8, 2))  # True\nprint(is_simple_power(3, 2))  # False\nprint(is_simple_power(3, 1))  # False\nprint(is_simple_power(5, 3))  # False\n```\n",
+  "wall_seconds": 128.866,
+  "done_reason": "stop",
+  "prompt_eval_count": 943,
+  "eval_count": 446,
+  "error": null,
+  "iterative": {
+    "tool": "aider",
+    "feedback_type": "doctest",
+    "examples_category": "prosa",
+    "n_examples": 6,
+    "n_llm_calls": 1,
+    "n_corrections": 0,
+    "n_checks": 1,
+    "checks": [
+      {
+        "round": 0,
+        "ok": true,
+        "n": 6,
+        "passed": 6,
+        "load_error": null,
+        "sandbox_error": null
+      }
+    ],
+    "first_check_ok": true,
+    "final_examples_ok": true,
+    "final_examples_passed": 6,
+    "stop_reason": "examples_pass",
+    "edited": true,
+    "extra_files": [],
+    "aider_exit": 0,
+    "params_verified": true,
+    "param_mismatches": [],
+    "options_seen": {
+      "temperature": 0.0,
+      "top_p": 1,
+      "num_predict": 1536,
+      "seed": 42,
+      "num_ctx": 4096
+    },
+    "reply_language": [
+      "English"
+    ],
+    "n_refused": 0,
+    "max_prompt_tokens": 943,
+    "eval_count_per_call": [
+      446
+    ]
+  }
+}

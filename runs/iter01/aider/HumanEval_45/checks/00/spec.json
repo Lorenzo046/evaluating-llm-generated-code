@@ -1,0 +1,1 @@
+{"entry_point": "triangle_area", "examples": [{"kind": "doctest", "compare": "value", "source": "triangle_area(5, 3)", "want": "7.5", "line": ">>> triangle_area(5, 3)"}], "per_example_timeout_s": 5}

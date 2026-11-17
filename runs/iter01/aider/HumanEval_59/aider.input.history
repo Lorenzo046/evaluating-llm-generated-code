@@ -1,0 +1,13 @@
+
+# 2026-11-14 22:04:41.671542
++Please provide a self-contained Python script that solves the following problem in solution.py:
++```
++def largest_prime_factor(n: int):
++    """Return the largest prime factor of n. Assume n > 1 and is not a prime.
++    >>> largest_prime_factor(13195)
++    29
++    >>> largest_prime_factor(2048)
++    2
++    """
++```
++

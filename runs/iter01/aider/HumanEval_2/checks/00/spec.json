@@ -1,0 +1,1 @@
+{"entry_point": "truncate_number", "examples": [{"kind": "doctest", "compare": "value", "source": "truncate_number(3.5)", "want": "0.5", "line": ">>> truncate_number(3.5)"}], "per_example_timeout_s": 5}

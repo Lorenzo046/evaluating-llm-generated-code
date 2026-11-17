@@ -1,0 +1,53 @@
+{
+  "task_id": "HumanEval/60",
+  "entry_point": "sum_to_n",
+  "feedback_type": "doctest",
+  "category": "doctest",
+  "examples": [
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "sum_to_n(30)",
+      "want": "465",
+      "line": ">>> sum_to_n(30)"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "sum_to_n(100)",
+      "want": "5050",
+      "line": ">>> sum_to_n(100)"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "sum_to_n(5)",
+      "want": "15",
+      "line": ">>> sum_to_n(5)"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "sum_to_n(10)",
+      "want": "55",
+      "line": ">>> sum_to_n(10)"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "sum_to_n(1)",
+      "want": "1",
+      "line": ">>> sum_to_n(1)"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

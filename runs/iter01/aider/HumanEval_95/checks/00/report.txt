@@ -1,0 +1,1 @@
+Checked the examples in the docstring of `check_dict_case`: 5 of 5 passed.

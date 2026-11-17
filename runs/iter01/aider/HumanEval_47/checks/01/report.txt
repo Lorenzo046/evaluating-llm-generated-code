@@ -1,0 +1,7 @@
+Checked the examples in the docstring of `median`: 1 of 2 passed.
+
+Example 2 failed: >>> median([-10, 4, 6, 1000, 10, 20])
+Expected:
+    15.0
+Got:
+    8.0

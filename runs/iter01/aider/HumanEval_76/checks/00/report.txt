@@ -1,0 +1,1 @@
+Checked the examples in the docstring of `is_simple_power`: 6 of 6 passed.

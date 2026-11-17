@@ -1,0 +1,32 @@
+{
+  "task_id": "HumanEval/16",
+  "entry_point": "count_distinct_characters",
+  "feedback_type": "doctest",
+  "category": "doctest",
+  "examples": [
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "count_distinct_characters('xyzXYZ')",
+      "want": "3",
+      "line": ">>> count_distinct_characters('xyzXYZ')"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "count_distinct_characters('Jerry')",
+      "want": "4",
+      "line": ">>> count_distinct_characters('Jerry')"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

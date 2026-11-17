@@ -1,0 +1,1 @@
+{"entry_point": "Strongest_Extension", "examples": [{"kind": "prosa", "compare": "value", "source": "Strongest_Extension('my_class', ['AA', 'Be', 'CC'])", "want": "'my_class.AA'", "line": "for Strongest_Extension('my_class', ['AA', 'Be', 'CC']) == 'my_class.AA'"}], "per_example_timeout_s": 5}

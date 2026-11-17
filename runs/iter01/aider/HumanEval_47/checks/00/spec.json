@@ -1,0 +1,1 @@
+{"entry_point": "median", "examples": [{"kind": "doctest", "compare": "value", "source": "median([3, 1, 2, 4, 5])", "want": "3", "line": ">>> median([3, 1, 2, 4, 5])"}, {"kind": "doctest", "compare": "value", "source": "median([-10, 4, 6, 1000, 10, 20])", "want": "15.0", "line": ">>> median([-10, 4, 6, 1000, 10, 20])"}], "per_example_timeout_s": 5}

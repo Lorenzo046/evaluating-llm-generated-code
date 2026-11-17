@@ -1,0 +1,1 @@
+{"entry_point": "string_xor", "examples": [{"kind": "doctest", "compare": "value", "source": "string_xor('010', '110')", "want": "'100'", "line": ">>> string_xor('010', '110')"}], "per_example_timeout_s": 5}

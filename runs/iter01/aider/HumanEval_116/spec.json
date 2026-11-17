@@ -1,0 +1,41 @@
+{
+  "task_id": "HumanEval/116",
+  "entry_point": "sort_array",
+  "feedback_type": "doctest",
+  "category": "doctest",
+  "examples": [
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "sort_array([1, 5, 2, 3, 4]) == [1, 2, 3, 4, 5]",
+      "want": "True",
+      "line": ">>> sort_array([1, 5, 2, 3, 4]) == [1, 2, 3, 4, 5]",
+      "normalized": "eq_senza_true"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "sort_array([-2, -3, -4, -5, -6]) == [-6, -5, -4, -3, -2]",
+      "want": "True",
+      "line": ">>> sort_array([-2, -3, -4, -5, -6]) == [-6, -5, -4, -3, -2]",
+      "normalized": "eq_senza_true"
+    },
+    {
+      "kind": "doctest",
+      "compare": "text",
+      "source": "sort_array([1, 0, 2, 3, 4]) [0, 1, 2, 3, 4]",
+      "want": "",
+      "line": ">>> sort_array([1, 0, 2, 3, 4]) [0, 1, 2, 3, 4]"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

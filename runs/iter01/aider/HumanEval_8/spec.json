@@ -1,0 +1,32 @@
+{
+  "task_id": "HumanEval/8",
+  "entry_point": "sum_product",
+  "feedback_type": "doctest",
+  "category": "doctest",
+  "examples": [
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "sum_product([])",
+      "want": "(0, 1)",
+      "line": ">>> sum_product([])"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "sum_product([1, 2, 3, 4])",
+      "want": "(10, 24)",
+      "line": ">>> sum_product([1, 2, 3, 4])"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "task_id": "HumanEval/92",
+  "entry_point": "any_int",
+  "feedback_type": "doctest",
+  "category": "prosa",
+  "examples": [
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "any_int(5, 2, 7)",
+      "want": "True",
+      "line": "any_int(5, 2, 7) ➞ True"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "any_int(3, 2, 2)",
+      "want": "False",
+      "line": "any_int(3, 2, 2) ➞ False"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "any_int(3, -2, 1)",
+      "want": "True",
+      "line": "any_int(3, -2, 1) ➞ True"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "any_int(3.6, -2.2, 2)",
+      "want": "False",
+      "line": "any_int(3.6, -2.2, 2) ➞ False"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

@@ -1,0 +1,1 @@
+{"entry_point": "minSubArraySum", "examples": [{"kind": "prosa", "compare": "value", "source": "minSubArraySum([2, 3, 4, 1, 2, 4])", "want": "1", "line": "minSubArraySum([2, 3, 4, 1, 2, 4]) == 1"}, {"kind": "prosa", "compare": "value", "source": "minSubArraySum([-1, -2, -3])", "want": "-6", "line": "minSubArraySum([-1, -2, -3]) == -6"}], "per_example_timeout_s": 5}

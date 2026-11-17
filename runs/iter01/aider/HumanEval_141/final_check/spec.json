@@ -1,0 +1,1 @@
+{"entry_point": "file_name_check", "examples": [{"kind": "prosa", "compare": "value", "source": "file_name_check(\"example.txt\")", "want": "'Yes'", "line": "file_name_check(\"example.txt\") # => 'Yes'"}], "per_example_timeout_s": 5}

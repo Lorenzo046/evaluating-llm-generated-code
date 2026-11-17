@@ -1,0 +1,39 @@
+{
+  "task_id": "HumanEval/18",
+  "entry_point": "how_many_times",
+  "feedback_type": "doctest",
+  "category": "doctest",
+  "examples": [
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "how_many_times('', 'a')",
+      "want": "0",
+      "line": ">>> how_many_times('', 'a')"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "how_many_times('aaa', 'a')",
+      "want": "3",
+      "line": ">>> how_many_times('aaa', 'a')"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "how_many_times('aaaa', 'aa')",
+      "want": "3",
+      "line": ">>> how_many_times('aaaa', 'aa')"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

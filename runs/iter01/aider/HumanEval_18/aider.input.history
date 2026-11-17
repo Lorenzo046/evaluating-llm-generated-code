@@ -1,0 +1,15 @@
+
+# 2026-11-14 20:39:25.409336
++Please provide a self-contained Python script that solves the following problem in solution.py:
++```
++def how_many_times(string: str, substring: str) -> int:
++    """ Find how many times a given substring can be found in the original string. Count overlaping cases.
++    >>> how_many_times('', 'a')
++    0
++    >>> how_many_times('aaa', 'a')
++    3
++    >>> how_many_times('aaaa', 'aa')
++    3
++    """
++```
++

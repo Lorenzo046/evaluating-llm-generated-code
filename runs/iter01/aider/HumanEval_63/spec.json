@@ -1,0 +1,60 @@
+{
+  "task_id": "HumanEval/63",
+  "entry_point": "fibfib",
+  "feedback_type": "doctest",
+  "category": "misto",
+  "examples": [
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "fibfib(1)",
+      "want": "0",
+      "line": ">>> fibfib(1)"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "fibfib(5)",
+      "want": "4",
+      "line": ">>> fibfib(5)"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "fibfib(8)",
+      "want": "24",
+      "line": ">>> fibfib(8)"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "fibfib(0)",
+      "want": "0",
+      "line": "fibfib(0) == 0"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "fibfib(1)",
+      "want": "0",
+      "line": "fibfib(1) == 0"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "fibfib(2)",
+      "want": "1",
+      "line": "fibfib(2) == 1"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

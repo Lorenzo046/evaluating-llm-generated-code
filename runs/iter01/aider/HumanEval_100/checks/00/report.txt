@@ -1,0 +1,1 @@
+Checked the examples in the docstring of `make_a_pile`: 1 of 1 passed.

@@ -1,0 +1,11 @@
+
+# 2026-11-14 21:17:57.751552
++Please provide a self-contained Python script that solves the following problem in solution.py:
++```
++def unique(l: list):
++    """Return sorted unique elements in a list
++    >>> unique([5, 3, 5, 2, 3, 3, 9, 0, 123])
++    [0, 2, 3, 5, 9, 123]
++    """
++```
++

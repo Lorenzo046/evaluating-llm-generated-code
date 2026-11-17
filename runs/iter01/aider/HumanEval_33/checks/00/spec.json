@@ -1,0 +1,1 @@
+{"entry_point": "sort_third", "examples": [{"kind": "doctest", "compare": "value", "source": "sort_third([1, 2, 3])", "want": "[1, 2, 3]", "line": ">>> sort_third([1, 2, 3])"}, {"kind": "doctest", "compare": "value", "source": "sort_third([5, 6, 3, 4, 8, 9, 2])", "want": "[2, 6, 3, 4, 8, 9, 5]", "line": ">>> sort_third([5, 6, 3, 4, 8, 9, 2])"}], "per_example_timeout_s": 5}

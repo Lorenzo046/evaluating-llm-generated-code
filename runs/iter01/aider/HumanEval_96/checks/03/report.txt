@@ -1,0 +1,31 @@
+Checked the examples in the docstring of `count_up_to`: 1 of 6 passed.
+
+Example 1 failed: count_up_to(5) => [2,3]
+Expected:
+    [2,3]
+Got:
+    [2, 3, 5, 7, 11]
+
+Example 2 failed: count_up_to(11) => [2,3,5,7]
+Expected:
+    [2,3,5,7]
+Got:
+    [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31]
+
+Example 4 failed: count_up_to(20) => [2,3,5,7,11,13,17,19]
+Expected:
+    [2,3,5,7,11,13,17,19]
+Got:
+    [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71]
+
+Example 5 failed: count_up_to(1) => []
+Expected:
+    []
+Got:
+    [2]
+
+Example 6 failed: count_up_to(18) => [2,3,5,7,11,13,17]
+Expected:
+    [2,3,5,7,11,13,17]
+Got:
+    [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61]

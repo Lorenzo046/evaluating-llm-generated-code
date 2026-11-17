@@ -1,0 +1,64 @@
+{
+  "model": "aider+qwen2.5-coder:7b-instruct-q4_K_M",
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "task_id": "HumanEval/111",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in solution.py:\n```\ndef histogram(test):\n    \"\"\"Given a string representing a space separated lowercase letters, return a dictionary\n    of the letter with the most repetition and containing the corresponding count.\n    If several letters have the same occurrence, return all of them.\n    \n    Example:\n    histogram('a b c') == {'a': 1, 'b': 1, 'c': 1}\n    histogram('a b b a') == {'a': 2, 'b': 2}\n    histogram('a b c a b') == {'a': 2, 'b': 2}\n    histogram('b b b b a') == {'b': 4}\n    histogram('') == {}\n\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 1536
+  },
+  "at": "2026-11-14T23:05:16+00:00",
+  "status": "ok",
+  "text": "```python\ndef histogram(test):\n    \"\"\"Given a string representing a space separated lowercase letters, return a dictionary\n    of the letter with the most repetition and containing the corresponding count.\n    If several letters have the same occurrence, return all of them.\n    \n    Example:\n    histogram('a b c') == {'a': 1, 'b': 1, 'c': 1}\n    histogram('a b b a') == {'a': 2, 'b': 2}\n    histogram('a b c a b') == {'a': 2, 'b': 2}\n    histogram('b b b b a') == {'b': 4}\n    histogram('') == {}\n\n    \"\"\"\n    if not test:\n        return {}\n\n    # Split the input string into individual letters and count occurrences\n    letter_counts = {}\n    for letter in test.split():\n        if letter in letter_counts:\n            letter_counts[letter] += 1\n        else:\n            letter_counts[letter] = 1\n\n    # Find the maximum occurrence\n    max_count = max(letter_counts.values(), default=0)\n\n    # Return letters with the maximum occurrence\n    return {letter: count for letter, count in letter_counts.items() if count == max_count}\n```\n",
+  "wall_seconds": 108.682,
+  "done_reason": "stop",
+  "prompt_eval_count": 961,
+  "eval_count": 342,
+  "error": null,
+  "iterative": {
+    "tool": "aider",
+    "feedback_type": "doctest",
+    "examples_category": "prosa",
+    "n_examples": 5,
+    "n_llm_calls": 1,
+    "n_corrections": 0,
+    "n_checks": 1,
+    "checks": [
+      {
+        "round": 0,
+        "ok": true,
+        "n": 5,
+        "passed": 5,
+        "load_error": null,
+        "sandbox_error": null
+      }
+    ],
+    "first_check_ok": true,
+    "final_examples_ok": true,
+    "final_examples_passed": 5,
+    "stop_reason": "examples_pass",
+    "edited": true,
+    "extra_files": [],
+    "aider_exit": 0,
+    "params_verified": true,
+    "param_mismatches": [],
+    "options_seen": {
+      "temperature": 0.0,
+      "top_p": 1,
+      "num_predict": 1536,
+      "seed": 42,
+      "num_ctx": 4096
+    },
+    "reply_language": [
+      "English"
+    ],
+    "n_refused": 0,
+    "max_prompt_tokens": 961,
+    "eval_count_per_call": [
+      342
+    ]
+  }
+}

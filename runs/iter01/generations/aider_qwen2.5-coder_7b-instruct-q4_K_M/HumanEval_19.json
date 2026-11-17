@@ -1,0 +1,91 @@
+{
+  "model": "aider+qwen2.5-coder:7b-instruct-q4_K_M",
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "task_id": "HumanEval/19",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in solution.py:\n```\nfrom typing import List\n\n\ndef sort_numbers(numbers: str) -> str:\n    \"\"\" Input is a space-delimited string of numberals from 'zero' to 'nine'.\n    Valid choices are 'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight' and 'nine'.\n    Return the string with numbers sorted from smallest to largest\n    >>> sort_numbers('three one five')\n    'one three five'\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 1536
+  },
+  "at": "2026-11-14T19:53:04+00:00",
+  "status": "ok",
+  "text": "```python\nfrom typing import List\n\n\ndef sort_numbers(numbers: str) -> str:\n    \"\"\" Input is a space-delimited string of numberals from 'zero' to 'nine'.\n    Valid choices are 'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight' and 'nine'.\n    Return the string with numbers sorted from smallest to largest\n    >>> sort_numbers('three one five')\n    'one three five'\n    \"\"\"\n    numeral_to_number = {\n        'zero': 0, 'one': 1, 'two': 2, 'three': 3, 'four': 4,\n        'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9\n    }\n    \n    number_to_numeral = {number: numeral for numeral, number in numeral_to_number.items()}\n    \n    # Split the input string into a list of numerals\n    numerals = numbers.split()\n    \n    # Convert numerals to numbers, sort them, and then convert back to numerals\n    sorted_numbers = [number_to_numeral[numeral] for numeral in sorted(numerals, key=numeral_to_number.get)]\n    \n    # Join the sorted numerals back into a string\n    return ' '.join(sorted_numbers)\n\n\n# Example usage\nif __name__ == '__main__':\n    print(sort_numbers('three one five'))  # Output: 'one three five'\n```\n",
+  "wall_seconds": 739.722,
+  "done_reason": "stop",
+  "prompt_eval_count": 8317,
+  "eval_count": 1822,
+  "error": null,
+  "iterative": {
+    "tool": "aider",
+    "feedback_type": "doctest",
+    "examples_category": "doctest",
+    "n_examples": 1,
+    "n_llm_calls": 4,
+    "n_corrections": 3,
+    "n_checks": 4,
+    "checks": [
+      {
+        "round": 0,
+        "ok": false,
+        "n": 1,
+        "passed": 0,
+        "load_error": null,
+        "sandbox_error": null
+      },
+      {
+        "round": 1,
+        "ok": false,
+        "n": 1,
+        "passed": 0,
+        "load_error": null,
+        "sandbox_error": null
+      },
+      {
+        "round": 2,
+        "ok": false,
+        "n": 1,
+        "passed": 0,
+        "load_error": null,
+        "sandbox_error": null
+      },
+      {
+        "round": 3,
+        "ok": false,
+        "n": 1,
+        "passed": 0,
+        "load_error": null,
+        "sandbox_error": null
+      }
+    ],
+    "first_check_ok": false,
+    "final_examples_ok": false,
+    "final_examples_passed": 0,
+    "stop_reason": "max_corrections",
+    "edited": true,
+    "extra_files": [],
+    "aider_exit": 0,
+    "params_verified": true,
+    "param_mismatches": [],
+    "options_seen": {
+      "temperature": 0.0,
+      "top_p": 1,
+      "num_predict": 1536,
+      "seed": 42,
+      "num_ctx": 4096
+    },
+    "reply_language": [
+      "English"
+    ],
+    "n_refused": 0,
+    "max_prompt_tokens": 3192,
+    "eval_count_per_call": [
+      438,
+      478,
+      453,
+      453
+    ]
+  }
+}

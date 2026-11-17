@@ -1,0 +1,64 @@
+{
+  "model": "aider+qwen2.5-coder:7b-instruct-q4_K_M",
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "task_id": "HumanEval/27",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in solution.py:\n```\ndef flip_case(string: str) -> str:\n    \"\"\" For a given string, flip lowercase characters to uppercase and uppercase to lowercase.\n    >>> flip_case('Hello')\n    'hELLO'\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 1536
+  },
+  "at": "2026-11-14T20:10:33+00:00",
+  "status": "ok",
+  "text": "```python\ndef flip_case(string: str) -> str:\n    \"\"\" For a given string, flip lowercase characters to uppercase and uppercase to lowercase.\n    >>> flip_case('Hello')\n    'hELLO'\n    \"\"\"\n    return string.swapcase()\n```\n",
+  "wall_seconds": 53.726,
+  "done_reason": "stop",
+  "prompt_eval_count": 755,
+  "eval_count": 135,
+  "error": null,
+  "iterative": {
+    "tool": "aider",
+    "feedback_type": "doctest",
+    "examples_category": "doctest",
+    "n_examples": 1,
+    "n_llm_calls": 1,
+    "n_corrections": 0,
+    "n_checks": 1,
+    "checks": [
+      {
+        "round": 0,
+        "ok": true,
+        "n": 1,
+        "passed": 1,
+        "load_error": null,
+        "sandbox_error": null
+      }
+    ],
+    "first_check_ok": true,
+    "final_examples_ok": true,
+    "final_examples_passed": 1,
+    "stop_reason": "examples_pass",
+    "edited": true,
+    "extra_files": [],
+    "aider_exit": 0,
+    "params_verified": true,
+    "param_mismatches": [],
+    "options_seen": {
+      "temperature": 0.0,
+      "top_p": 1,
+      "num_predict": 1536,
+      "seed": 42,
+      "num_ctx": 4096
+    },
+    "reply_language": [
+      "English"
+    ],
+    "n_refused": 0,
+    "max_prompt_tokens": 755,
+    "eval_count_per_call": [
+      135
+    ]
+  }
+}

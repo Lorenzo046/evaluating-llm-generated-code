@@ -1,0 +1,39 @@
+{
+  "task_id": "HumanEval/25",
+  "entry_point": "factorize",
+  "feedback_type": "doctest",
+  "category": "doctest",
+  "examples": [
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "factorize(8)",
+      "want": "[2, 2, 2]",
+      "line": ">>> factorize(8)"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "factorize(25)",
+      "want": "[5, 5]",
+      "line": ">>> factorize(25)"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "factorize(70)",
+      "want": "[2, 5, 7]",
+      "line": ">>> factorize(70)"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

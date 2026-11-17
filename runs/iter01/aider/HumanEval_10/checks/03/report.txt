@@ -1,0 +1,13 @@
+Checked the examples in the docstring of `make_palindrome`: 1 of 3 passed.
+
+Example 2 failed: >>> make_palindrome('cat')
+Expected:
+    'catac'
+Got:
+    'cattac'
+
+Example 3 failed: >>> make_palindrome('cata')
+Expected:
+    'catac'
+Got:
+    'cataatac'

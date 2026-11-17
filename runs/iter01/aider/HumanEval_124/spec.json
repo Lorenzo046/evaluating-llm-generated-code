@@ -1,0 +1,53 @@
+{
+  "task_id": "HumanEval/124",
+  "entry_point": "valid_date",
+  "feedback_type": "doctest",
+  "category": "prosa",
+  "examples": [
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "valid_date('03-11-2000')",
+      "want": "True",
+      "line": "valid_date('03-11-2000') => True"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "valid_date('15-01-2012')",
+      "want": "False",
+      "line": "valid_date('15-01-2012') => False"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "valid_date('04-0-2040')",
+      "want": "False",
+      "line": "valid_date('04-0-2040') => False"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "valid_date('06-04-2020')",
+      "want": "True",
+      "line": "valid_date('06-04-2020') => True"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "valid_date('06/04/2020')",
+      "want": "False",
+      "line": "valid_date('06/04/2020') => False"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

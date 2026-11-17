@@ -1,0 +1,1 @@
+Checked the examples in the docstring of `is_equal_to_sum_even`: 3 of 3 passed.

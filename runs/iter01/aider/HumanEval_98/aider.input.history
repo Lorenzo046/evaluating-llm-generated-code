@@ -1,0 +1,15 @@
+
+# 2026-11-14 23:39:15.092226
++Please provide a self-contained Python script that solves the following problem in solution.py:
++```
++def count_upper(s):
++    """
++    Given a string s, count the number of uppercase vowels in even indices.
++    
++    For example:
++    count_upper('aBCdEf') returns 1
++    count_upper('abcdefg') returns 0
++    count_upper('dBBE') returns 0
++    """
++```
++

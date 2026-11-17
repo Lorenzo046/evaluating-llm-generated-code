@@ -1,0 +1,1 @@
+{"entry_point": "right_angle_triangle", "examples": [{"kind": "prosa", "compare": "value", "source": "right_angle_triangle(3, 4, 5)", "want": "True", "line": "right_angle_triangle(3, 4, 5) == True"}, {"kind": "prosa", "compare": "value", "source": "right_angle_triangle(1, 2, 3)", "want": "False", "line": "right_angle_triangle(1, 2, 3) == False"}], "per_example_timeout_s": 5}

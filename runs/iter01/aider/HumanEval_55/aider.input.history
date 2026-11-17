@@ -1,0 +1,15 @@
+
+# 2026-11-14 21:53:47.686874
++Please provide a self-contained Python script that solves the following problem in solution.py:
++```
++def fib(n: int):
++    """Return n-th Fibonacci number.
++    >>> fib(10)
++    55
++    >>> fib(1)
++    1
++    >>> fib(8)
++    21
++    """
++```
++

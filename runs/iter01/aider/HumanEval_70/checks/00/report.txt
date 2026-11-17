@@ -1,0 +1,1 @@
+Checked the examples in the docstring of `strange_sort_list`: 3 of 3 passed.

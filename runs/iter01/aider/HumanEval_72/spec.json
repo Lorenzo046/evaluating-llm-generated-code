@@ -1,0 +1,46 @@
+{
+  "task_id": "HumanEval/72",
+  "entry_point": "will_it_fly",
+  "feedback_type": "doctest",
+  "category": "prosa",
+  "examples": [
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "will_it_fly([1, 2], 5)",
+      "want": "False",
+      "line": "will_it_fly([1, 2], 5) ➞ False"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "will_it_fly([3, 2, 3], 1)",
+      "want": "False",
+      "line": "will_it_fly([3, 2, 3], 1) ➞ False"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "will_it_fly([3, 2, 3], 9)",
+      "want": "True",
+      "line": "will_it_fly([3, 2, 3], 9) ➞ True"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "will_it_fly([3], 5)",
+      "want": "True",
+      "line": "will_it_fly([3], 5) ➞ True"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

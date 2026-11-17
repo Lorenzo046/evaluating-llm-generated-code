@@ -1,0 +1,46 @@
+{
+  "task_id": "HumanEval/159",
+  "entry_point": "eat",
+  "feedback_type": "doctest",
+  "category": "prosa",
+  "examples": [
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "eat(5, 6, 10)",
+      "want": "[11, 4]",
+      "line": "* eat(5, 6, 10) -> [11, 4]"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "eat(4, 8, 9)",
+      "want": "[12, 1]",
+      "line": "* eat(4, 8, 9) -> [12, 1]"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "eat(1, 10, 10)",
+      "want": "[11, 0]",
+      "line": "* eat(1, 10, 10) -> [11, 0]"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "eat(2, 11, 5)",
+      "want": "[7, 0]",
+      "line": "* eat(2, 11, 5) -> [7, 0]"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

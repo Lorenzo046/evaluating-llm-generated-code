@@ -1,0 +1,60 @@
+{
+  "task_id": "HumanEval/66",
+  "entry_point": "digitSum",
+  "feedback_type": "doctest",
+  "category": "prosa",
+  "examples": [
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "digitSum(\"\")",
+      "want": "0",
+      "line": "digitSum(\"\") => 0"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "digitSum(\"abAB\")",
+      "want": "131",
+      "line": "digitSum(\"abAB\") => 131"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "digitSum(\"abcCd\")",
+      "want": "67",
+      "line": "digitSum(\"abcCd\") => 67"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "digitSum(\"helloE\")",
+      "want": "69",
+      "line": "digitSum(\"helloE\") => 69"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "digitSum(\"woArBld\")",
+      "want": "131",
+      "line": "digitSum(\"woArBld\") => 131"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "digitSum(\"aAaaaXa\")",
+      "want": "153",
+      "line": "digitSum(\"aAaaaXa\") => 153"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

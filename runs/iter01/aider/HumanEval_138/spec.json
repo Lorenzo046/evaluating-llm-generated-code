@@ -1,0 +1,39 @@
+{
+  "task_id": "HumanEval/138",
+  "entry_point": "is_equal_to_sum_even",
+  "feedback_type": "doctest",
+  "category": "prosa",
+  "examples": [
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "is_equal_to_sum_even(4)",
+      "want": "False",
+      "line": "is_equal_to_sum_even(4) == False"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "is_equal_to_sum_even(6)",
+      "want": "False",
+      "line": "is_equal_to_sum_even(6) == False"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "is_equal_to_sum_even(8)",
+      "want": "True",
+      "line": "is_equal_to_sum_even(8) == True"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

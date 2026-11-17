@@ -1,0 +1,1 @@
+{"entry_point": "sort_numbers", "examples": [{"kind": "doctest", "compare": "value", "source": "sort_numbers('three one five')", "want": "'one three five'", "line": ">>> sort_numbers('three one five')"}], "per_example_timeout_s": 5}

@@ -1,0 +1,1 @@
+{"entry_point": "choose_num", "examples": [{"kind": "prosa", "compare": "value", "source": "choose_num(12, 15)", "want": "14", "line": "choose_num(12, 15) = 14"}, {"kind": "prosa", "compare": "value", "source": "choose_num(13, 12)", "want": "-1", "line": "choose_num(13, 12) = -1"}], "per_example_timeout_s": 5}

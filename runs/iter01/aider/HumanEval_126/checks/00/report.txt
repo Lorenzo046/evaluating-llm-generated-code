@@ -1,0 +1,1 @@
+Checked the examples in the docstring of `is_sorted`: 8 of 8 passed.

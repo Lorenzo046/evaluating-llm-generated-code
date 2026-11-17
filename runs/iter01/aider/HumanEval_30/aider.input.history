@@ -1,0 +1,13 @@
+
+# 2026-11-14 21:12:54.911588
++Please provide a self-contained Python script that solves the following problem in solution.py:
++```
++def get_positive(l: list):
++    """Return only positive numbers in the list.
++    >>> get_positive([-1, 2, -4, 5, 6])
++    [2, 5, 6]
++    >>> get_positive([5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10])
++    [5, 3, 2, 3, 9, 123, 1]
++    """
++```
++

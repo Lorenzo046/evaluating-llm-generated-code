@@ -1,0 +1,11 @@
+
+# 2026-11-14 20:59:05.876948
++Please provide a self-contained Python script that solves the following problem in solution.py:
++```
++def largest_divisor(n: int) -> int:
++    """ For a given number n, find the largest number that divides n evenly, smaller than n
++    >>> largest_divisor(15)
++    5
++    """
++```
++

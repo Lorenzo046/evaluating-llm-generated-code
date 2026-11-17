@@ -1,0 +1,1 @@
+Checked the examples in the docstring of `solve`: 3 of 3 passed.

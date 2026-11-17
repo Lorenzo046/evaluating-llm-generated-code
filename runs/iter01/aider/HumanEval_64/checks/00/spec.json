@@ -1,0 +1,1 @@
+{"entry_point": "vowels_count", "examples": [{"kind": "doctest", "compare": "value", "source": "vowels_count(\"abcde\")", "want": "2", "line": ">>> vowels_count(\"abcde\")"}, {"kind": "doctest", "compare": "value", "source": "vowels_count(\"ACEDY\")", "want": "3", "line": ">>> vowels_count(\"ACEDY\")"}], "per_example_timeout_s": 5}

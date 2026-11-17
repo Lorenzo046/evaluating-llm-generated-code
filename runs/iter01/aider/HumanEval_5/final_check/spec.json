@@ -1,0 +1,1 @@
+{"entry_point": "intersperse", "examples": [{"kind": "doctest", "compare": "value", "source": "intersperse([], 4)", "want": "[]", "line": ">>> intersperse([], 4)"}, {"kind": "doctest", "compare": "value", "source": "intersperse([1, 2, 3], 4)", "want": "[1, 4, 2, 4, 3]", "line": ">>> intersperse([1, 2, 3], 4)"}], "per_example_timeout_s": 5}

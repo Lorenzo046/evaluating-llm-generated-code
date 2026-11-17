@@ -1,0 +1,1 @@
+{"entry_point": "f", "examples": [{"kind": "prosa", "compare": "value", "source": "f(5)", "want": "[1, 2, 6, 24, 15]", "line": "f(5) == [1, 2, 6, 24, 15]"}], "per_example_timeout_s": 5}

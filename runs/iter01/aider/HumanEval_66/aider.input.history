@@ -1,0 +1,19 @@
+
+# 2026-11-14 22:16:41.787981
++Please provide a self-contained Python script that solves the following problem in solution.py:
++```
++def digitSum(s):
++    """Task
++    Write a function that takes a string as input and returns the sum of the upper characters only'
++    ASCII codes.
++
++    Examples:
++        digitSum("") => 0
++        digitSum("abAB") => 131
++        digitSum("abcCd") => 67
++        digitSum("helloE") => 69
++        digitSum("woArBld") => 131
++        digitSum("aAaaaXa") => 153
++    """
++```
++

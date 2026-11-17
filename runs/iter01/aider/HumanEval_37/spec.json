@@ -1,0 +1,32 @@
+{
+  "task_id": "HumanEval/37",
+  "entry_point": "sort_even",
+  "feedback_type": "doctest",
+  "category": "doctest",
+  "examples": [
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "sort_even([1, 2, 3])",
+      "want": "[1, 2, 3]",
+      "line": ">>> sort_even([1, 2, 3])"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "sort_even([5, 6, 3, 4])",
+      "want": "[3, 6, 5, 4]",
+      "line": ">>> sort_even([5, 6, 3, 4])"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

@@ -1,0 +1,1 @@
+Checked the examples in the docstring of `is_multiply_prime`: 1 of 1 passed.

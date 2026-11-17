@@ -1,0 +1,53 @@
+{
+  "task_id": "HumanEval/95",
+  "entry_point": "check_dict_case",
+  "feedback_type": "doctest",
+  "category": "prosa",
+  "examples": [
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "check_dict_case({\"a\":\"apple\", \"b\":\"banana\"})",
+      "want": "True",
+      "line": "check_dict_case({\"a\":\"apple\", \"b\":\"banana\"}) should return True."
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "check_dict_case({\"a\":\"apple\", \"A\":\"banana\", \"B\":\"banana\"})",
+      "want": "False",
+      "line": "check_dict_case({\"a\":\"apple\", \"A\":\"banana\", \"B\":\"banana\"}) should return False."
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "check_dict_case({\"a\":\"apple\", 8:\"banana\", \"a\":\"apple\"})",
+      "want": "False",
+      "line": "check_dict_case({\"a\":\"apple\", 8:\"banana\", \"a\":\"apple\"}) should return False."
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "check_dict_case({\"Name\":\"John\", \"Age\":\"36\", \"City\":\"Houston\"})",
+      "want": "False",
+      "line": "check_dict_case({\"Name\":\"John\", \"Age\":\"36\", \"City\":\"Houston\"}) should return False."
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "check_dict_case({\"STATE\":\"NC\", \"ZIP\":\"12345\" })",
+      "want": "True",
+      "line": "check_dict_case({\"STATE\":\"NC\", \"ZIP\":\"12345\" }) should return True."
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

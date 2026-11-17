@@ -1,0 +1,1 @@
+{"entry_point": "move_one_ball", "examples": [{"kind": "prosa", "compare": "value", "source": "move_one_ball([3, 4, 5, 1, 2])", "want": "True", "line": "move_one_ball([3, 4, 5, 1, 2])==>True"}, {"kind": "prosa", "compare": "value", "source": "move_one_ball([3, 5, 4, 1, 2])", "want": "False", "line": "move_one_ball([3, 5, 4, 1, 2])==>False"}], "per_example_timeout_s": 5}

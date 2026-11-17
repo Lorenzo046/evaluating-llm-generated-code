@@ -1,0 +1,32 @@
+{
+  "task_id": "HumanEval/42",
+  "entry_point": "incr_list",
+  "feedback_type": "doctest",
+  "category": "doctest",
+  "examples": [
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "incr_list([1, 2, 3])",
+      "want": "[2, 3, 4]",
+      "line": ">>> incr_list([1, 2, 3])"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "incr_list([5, 3, 5, 2, 3, 3, 9, 0, 123])",
+      "want": "[6, 4, 6, 3, 4, 4, 10, 1, 124]",
+      "line": ">>> incr_list([5, 3, 5, 2, 3, 3, 9, 0, 123])"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

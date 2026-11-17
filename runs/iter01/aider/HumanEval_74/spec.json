@@ -1,0 +1,53 @@
+{
+  "task_id": "HumanEval/74",
+  "entry_point": "total_match",
+  "feedback_type": "doctest",
+  "category": "prosa",
+  "examples": [
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "total_match([], [])",
+      "want": "[]",
+      "line": "total_match([], []) ➞ []"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "total_match(['hi', 'admin'], ['hI', 'Hi'])",
+      "want": "['hI', 'Hi']",
+      "line": "total_match(['hi', 'admin'], ['hI', 'Hi']) ➞ ['hI', 'Hi']"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "total_match(['hi', 'admin'], ['hi', 'hi', 'admin', 'project'])",
+      "want": "['hi', 'admin']",
+      "line": "total_match(['hi', 'admin'], ['hi', 'hi', 'admin', 'project']) ➞ ['hi', 'admin']"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "total_match(['hi', 'admin'], ['hI', 'hi', 'hi'])",
+      "want": "['hI', 'hi', 'hi']",
+      "line": "total_match(['hi', 'admin'], ['hI', 'hi', 'hi']) ➞ ['hI', 'hi', 'hi']"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "total_match(['4'], ['1', '2', '3', '4', '5'])",
+      "want": "['4']",
+      "line": "total_match(['4'], ['1', '2', '3', '4', '5']) ➞ ['4']"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

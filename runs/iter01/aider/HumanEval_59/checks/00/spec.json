@@ -1,0 +1,1 @@
+{"entry_point": "largest_prime_factor", "examples": [{"kind": "doctest", "compare": "value", "source": "largest_prime_factor(13195)", "want": "29", "line": ">>> largest_prime_factor(13195)"}, {"kind": "doctest", "compare": "value", "source": "largest_prime_factor(2048)", "want": "2", "line": ">>> largest_prime_factor(2048)"}], "per_example_timeout_s": 5}

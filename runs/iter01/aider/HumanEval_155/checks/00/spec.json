@@ -1,0 +1,1 @@
+{"entry_point": "even_odd_count", "examples": [{"kind": "prosa", "compare": "value", "source": "even_odd_count(-12)", "want": "(1, 1)", "line": "even_odd_count(-12) ==> (1, 1)"}, {"kind": "prosa", "compare": "value", "source": "even_odd_count(123)", "want": "(1, 2)", "line": "even_odd_count(123) ==> (1, 2)"}], "per_example_timeout_s": 5}

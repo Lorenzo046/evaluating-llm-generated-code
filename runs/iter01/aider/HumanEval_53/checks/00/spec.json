@@ -1,0 +1,1 @@
+{"entry_point": "add", "examples": [{"kind": "doctest", "compare": "value", "source": "add(2, 3)", "want": "5", "line": ">>> add(2, 3)"}, {"kind": "doctest", "compare": "value", "source": "add(5, 7)", "want": "12", "line": ">>> add(5, 7)"}], "per_example_timeout_s": 5}

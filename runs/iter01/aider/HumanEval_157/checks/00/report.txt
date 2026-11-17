@@ -1,0 +1,1 @@
+Checked the examples in the docstring of `right_angle_triangle`: 2 of 2 passed.

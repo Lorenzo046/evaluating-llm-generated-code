@@ -1,0 +1,1 @@
+Checked the examples in the docstring of `get_closest_vowel`: 4 of 4 passed.

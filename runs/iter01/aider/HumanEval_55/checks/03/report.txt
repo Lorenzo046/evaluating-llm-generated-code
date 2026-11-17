@@ -1,0 +1,19 @@
+Checked the examples in the docstring of `fib`: 0 of 3 passed.
+
+Example 1 failed: >>> fib(10)
+Expected:
+    55
+Got:
+    34
+
+Example 2 failed: >>> fib(1)
+Expected:
+    1
+Got:
+    0
+
+Example 3 failed: >>> fib(8)
+Expected:
+    21
+Got:
+    13

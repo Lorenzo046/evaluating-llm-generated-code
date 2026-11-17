@@ -1,0 +1,13 @@
+Checked the examples in the docstring of `encode`: 0 of 2 passed.
+
+Example 1 failed: >>> encode('test')
+Expected:
+    'TGST'
+Got:
+    'TgST'
+
+Example 2 failed: >>> encode('This is a message')
+Expected:
+    'tHKS KS C MGSSCGG'
+Got:
+    'tHkS kS c MgSScGg'

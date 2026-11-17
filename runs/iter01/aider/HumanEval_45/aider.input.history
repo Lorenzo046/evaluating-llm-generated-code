@@ -1,0 +1,11 @@
+
+# 2026-11-14 21:33:22.792372
++Please provide a self-contained Python script that solves the following problem in solution.py:
++```
++def triangle_area(a, h):
++    """Given length of a side and high return area for a triangle.
++    >>> triangle_area(5, 3)
++    7.5
++    """
++```
++

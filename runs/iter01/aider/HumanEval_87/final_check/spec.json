@@ -1,0 +1,1 @@
+{"entry_point": "get_row", "examples": [{"kind": "prosa", "compare": "value", "source": "get_row([], 1)", "want": "[]", "line": "get_row([], 1) == []"}, {"kind": "prosa", "compare": "value", "source": "get_row([[], [1], [1, 2, 3]], 3)", "want": "[(2, 2)]", "line": "get_row([[], [1], [1, 2, 3]], 3) == [(2, 2)]"}], "per_example_timeout_s": 5}

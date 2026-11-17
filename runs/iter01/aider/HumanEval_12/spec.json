@@ -1,0 +1,39 @@
+{
+  "task_id": "HumanEval/12",
+  "entry_point": "longest",
+  "feedback_type": "doctest",
+  "category": "doctest",
+  "examples": [
+    {
+      "kind": "doctest",
+      "compare": "text",
+      "source": "longest([])",
+      "want": "",
+      "line": ">>> longest([])"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "longest(['a', 'b', 'c'])",
+      "want": "'a'",
+      "line": ">>> longest(['a', 'b', 'c'])"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "longest(['a', 'bb', 'ccc'])",
+      "want": "'ccc'",
+      "line": ">>> longest(['a', 'bb', 'ccc'])"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "task_id": "HumanEval/13",
+  "entry_point": "greatest_common_divisor",
+  "feedback_type": "doctest",
+  "category": "doctest",
+  "examples": [
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "greatest_common_divisor(3, 5)",
+      "want": "1",
+      "line": ">>> greatest_common_divisor(3, 5)"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "greatest_common_divisor(25, 15)",
+      "want": "5",
+      "line": ">>> greatest_common_divisor(25, 15)"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

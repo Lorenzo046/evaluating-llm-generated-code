@@ -1,0 +1,39 @@
+{
+  "task_id": "HumanEval/148",
+  "entry_point": "bf",
+  "feedback_type": "doctest",
+  "category": "prosa",
+  "examples": [
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "bf(\"Jupiter\", \"Neptune\")",
+      "want": "(\"Saturn\", \"Uranus\")",
+      "line": "bf(\"Jupiter\", \"Neptune\") ==> (\"Saturn\", \"Uranus\")"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "bf(\"Earth\", \"Mercury\")",
+      "want": "(\"Venus\")",
+      "line": "bf(\"Earth\", \"Mercury\") ==> (\"Venus\")"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "bf(\"Mercury\", \"Uranus\")",
+      "want": "(\"Venus\", \"Earth\", \"Mars\", \"Jupiter\", \"Saturn\")",
+      "line": "bf(\"Mercury\", \"Uranus\") ==> (\"Venus\", \"Earth\", \"Mars\", \"Jupiter\", \"Saturn\")"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

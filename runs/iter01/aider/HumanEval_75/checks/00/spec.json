@@ -1,0 +1,1 @@
+{"entry_point": "is_multiply_prime", "examples": [{"kind": "prosa", "compare": "value", "source": "is_multiply_prime(30)", "want": "True", "line": "is_multiply_prime(30) == True"}], "per_example_timeout_s": 5}

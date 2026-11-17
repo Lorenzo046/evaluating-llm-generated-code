@@ -1,0 +1,1 @@
+Checked the examples in the docstring of `total_match`: 5 of 5 passed.

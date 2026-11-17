@@ -1,0 +1,1 @@
+{"entry_point": "string_sequence", "examples": [{"kind": "doctest", "compare": "value", "source": "string_sequence(0)", "want": "'0'", "line": ">>> string_sequence(0)"}, {"kind": "doctest", "compare": "value", "source": "string_sequence(5)", "want": "'0 1 2 3 4 5'", "line": ">>> string_sequence(5)"}], "per_example_timeout_s": 5}

@@ -1,0 +1,1 @@
+{"round": 0, "at": "2026-11-14T23:39:26+00:00", "ok": true, "feedback_type": "doctest", "n": 3, "passed": 3, "load_error": null, "sandbox_error": null, "seconds": 1.4, "code_sha256": "949e0e316471494de014a7226e42e55985dd4d93c2fd9ec472bc350b67f6d92b", "statuses": ["pass", "pass", "pass"]}

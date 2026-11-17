@@ -1,0 +1,1 @@
+{"entry_point": "encode", "examples": [{"kind": "doctest", "compare": "value", "source": "encode('test')", "want": "'TGST'", "line": ">>> encode('test')"}, {"kind": "doctest", "compare": "value", "source": "encode('This is a message')", "want": "'tHKS KS C MGSSCGG'", "line": ">>> encode('This is a message')"}], "per_example_timeout_s": 5}

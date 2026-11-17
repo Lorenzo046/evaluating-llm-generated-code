@@ -1,0 +1,1 @@
+{"entry_point": "below_zero", "examples": [{"kind": "doctest", "compare": "value", "source": "below_zero([1, 2, 3])", "want": "False", "line": ">>> below_zero([1, 2, 3])"}, {"kind": "doctest", "compare": "value", "source": "below_zero([1, 2, -4, 5])", "want": "True", "line": ">>> below_zero([1, 2, -4, 5])"}], "per_example_timeout_s": 5}

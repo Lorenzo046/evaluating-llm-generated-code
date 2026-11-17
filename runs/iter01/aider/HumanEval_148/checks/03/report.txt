@@ -1,0 +1,7 @@
+Checked the examples in the docstring of `bf`: 2 of 3 passed.
+
+Example 2 failed: bf("Earth", "Mercury") ==> ("Venus")
+Expected:
+    ("Venus")
+Got:
+    ('Venus',)

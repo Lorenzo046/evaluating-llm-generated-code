@@ -1,0 +1,46 @@
+{
+  "task_id": "HumanEval/137",
+  "entry_point": "compare_one",
+  "feedback_type": "doctest",
+  "category": "prosa",
+  "examples": [
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "compare_one(1, 2.5)",
+      "want": "2.5",
+      "line": "compare_one(1, 2.5) ➞ 2.5"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "compare_one(1, \"2,3\")",
+      "want": "\"2,3\"",
+      "line": "compare_one(1, \"2,3\") ➞ \"2,3\""
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "compare_one(\"5,1\", \"6\")",
+      "want": "\"6\"",
+      "line": "compare_one(\"5,1\", \"6\") ➞ \"6\""
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "compare_one(\"1\", 1)",
+      "want": "None",
+      "line": "compare_one(\"1\", 1) ➞ None"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

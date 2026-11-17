@@ -1,0 +1,46 @@
+{
+  "task_id": "HumanEval/103",
+  "entry_point": "rounded_avg",
+  "feedback_type": "doctest",
+  "category": "prosa",
+  "examples": [
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "rounded_avg(1, 5)",
+      "want": "\"0b11\"",
+      "line": "rounded_avg(1, 5) => \"0b11\""
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "rounded_avg(7, 5)",
+      "want": "-1",
+      "line": "rounded_avg(7, 5) => -1"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "rounded_avg(10, 20)",
+      "want": "\"0b1111\"",
+      "line": "rounded_avg(10, 20) => \"0b1111\""
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "rounded_avg(20, 33)",
+      "want": "\"0b11010\"",
+      "line": "rounded_avg(20, 33) => \"0b11010\""
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

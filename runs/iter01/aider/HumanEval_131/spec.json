@@ -1,0 +1,39 @@
+{
+  "task_id": "HumanEval/131",
+  "entry_point": "digits",
+  "feedback_type": "doctest",
+  "category": "prosa",
+  "examples": [
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "digits(1)",
+      "want": "1",
+      "line": "digits(1)  == 1"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "digits(4)",
+      "want": "0",
+      "line": "digits(4)  == 0"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "digits(235)",
+      "want": "15",
+      "line": "digits(235) == 15"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

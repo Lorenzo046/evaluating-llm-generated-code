@@ -1,0 +1,7 @@
+Checked the examples in the docstring of `order_by_points`: 1 of 2 passed.
+
+Example 1 failed: >>> order_by_points([1, 11, -1, -11, -12]) == [-1, -11, 1, -12, 11]
+Expected:
+    True
+Got:
+    False

@@ -1,0 +1,32 @@
+{
+  "task_id": "HumanEval/113",
+  "entry_point": "odd_count",
+  "feedback_type": "doctest",
+  "category": "doctest",
+  "examples": [
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "odd_count(['1234567'])",
+      "want": "[\"the number of odd elements 4n the str4ng 4 of the 4nput.\"]",
+      "line": ">>> odd_count(['1234567'])"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "odd_count(['3',\"11111111\"])",
+      "want": "[\"the number of odd elements 1n the str1ng 1 of the 1nput.\",\n \"the number of odd elements 8n the str8ng 8 of the 8nput.\"]",
+      "line": ">>> odd_count(['3',\"11111111\"])"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

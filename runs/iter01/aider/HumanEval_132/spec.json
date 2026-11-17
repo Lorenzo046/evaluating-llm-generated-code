@@ -1,0 +1,60 @@
+{
+  "task_id": "HumanEval/132",
+  "entry_point": "is_nested",
+  "feedback_type": "doctest",
+  "category": "prosa",
+  "examples": [
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "is_nested('[[]]')",
+      "want": "True",
+      "line": "is_nested('[[]]') ➞ True"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "is_nested('[]]]]]]][[[[[]')",
+      "want": "False",
+      "line": "is_nested('[]]]]]]][[[[[]') ➞ False"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "is_nested('[][]')",
+      "want": "False",
+      "line": "is_nested('[][]') ➞ False"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "is_nested('[]')",
+      "want": "False",
+      "line": "is_nested('[]') ➞ False"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "is_nested('[[][]]')",
+      "want": "True",
+      "line": "is_nested('[[][]]') ➞ True"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "is_nested('[[]][[')",
+      "want": "True",
+      "line": "is_nested('[[]][[') ➞ True"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "task_id": "HumanEval/111",
+  "entry_point": "histogram",
+  "feedback_type": "doctest",
+  "category": "prosa",
+  "examples": [
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "histogram('a b c')",
+      "want": "{'a': 1, 'b': 1, 'c': 1}",
+      "line": "histogram('a b c') == {'a': 1, 'b': 1, 'c': 1}"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "histogram('a b b a')",
+      "want": "{'a': 2, 'b': 2}",
+      "line": "histogram('a b b a') == {'a': 2, 'b': 2}"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "histogram('a b c a b')",
+      "want": "{'a': 2, 'b': 2}",
+      "line": "histogram('a b c a b') == {'a': 2, 'b': 2}"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "histogram('b b b b a')",
+      "want": "{'b': 4}",
+      "line": "histogram('b b b b a') == {'b': 4}"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "histogram('')",
+      "want": "{}",
+      "line": "histogram('') == {}"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

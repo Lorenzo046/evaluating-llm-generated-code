@@ -1,0 +1,1 @@
+{"entry_point": "add", "examples": [{"kind": "prosa", "compare": "value", "source": "add([4, 2, 6, 7])", "want": "2", "line": "add([4, 2, 6, 7]) ==> 2"}], "per_example_timeout_s": 5}

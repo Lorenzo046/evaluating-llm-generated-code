@@ -1,0 +1,13 @@
+
+# 2026-11-14 20:58:12.861447
++Please provide a self-contained Python script that solves the following problem in solution.py:
++```
++def strlen(string: str) -> int:
++    """ Return length of given string
++    >>> strlen('')
++    0
++    >>> strlen('abc')
++    3
++    """
++```
++

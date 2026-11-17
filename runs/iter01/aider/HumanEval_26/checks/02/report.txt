@@ -1,0 +1,5 @@
+Running solution.py failed before any example could be checked:
+File "candidate.py", line 1
+    "C:\Users\loren\Desktop\pilota-tesi\.venv\Scripts\python.exe" "C:\Users\loren\Desktop\pilota-tesi\check_examples.py" check solution.py
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: (unicode error) 'unicodeescape' codec can't decode byt...<truncated>

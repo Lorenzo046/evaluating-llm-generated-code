@@ -1,0 +1,11 @@
+
+# 2026-11-14 21:09:43.826180
++Please provide a self-contained Python script that solves the following problem in solution.py:
++```
++def flip_case(string: str) -> str:
++    """ For a given string, flip lowercase characters to uppercase and uppercase to lowercase.
++    >>> flip_case('Hello')
++    'hELLO'
++    """
++```
++

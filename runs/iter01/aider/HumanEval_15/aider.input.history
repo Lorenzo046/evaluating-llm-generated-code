@@ -1,0 +1,13 @@
+
+# 2026-11-14 20:35:42.919077
++Please provide a self-contained Python script that solves the following problem in solution.py:
++```
++def string_sequence(n: int) -> str:
++    """ Return a string containing space-delimited numbers starting from 0 upto n inclusive.
++    >>> string_sequence(0)
++    '0'
++    >>> string_sequence(5)
++    '0 1 2 3 4 5'
++    """
++```
++

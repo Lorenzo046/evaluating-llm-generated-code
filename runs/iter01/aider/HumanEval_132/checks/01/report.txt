@@ -1,0 +1,7 @@
+Checked the examples in the docstring of `is_nested`: 5 of 6 passed.
+
+Example 6 failed: is_nested('[[]][[') ➞ True
+Expected:
+    True
+Got:
+    False

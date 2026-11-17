@@ -1,0 +1,39 @@
+{
+  "task_id": "HumanEval/57",
+  "entry_point": "monotonic",
+  "feedback_type": "doctest",
+  "category": "doctest",
+  "examples": [
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "monotonic([1, 2, 4, 20])",
+      "want": "True",
+      "line": ">>> monotonic([1, 2, 4, 20])"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "monotonic([1, 20, 4, 10])",
+      "want": "False",
+      "line": ">>> monotonic([1, 20, 4, 10])"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "monotonic([4, 1, 0, -10])",
+      "want": "True",
+      "line": ">>> monotonic([4, 1, 0, -10])"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

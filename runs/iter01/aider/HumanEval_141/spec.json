@@ -1,0 +1,25 @@
+{
+  "task_id": "HumanEval/141",
+  "entry_point": "file_name_check",
+  "feedback_type": "doctest",
+  "category": "prosa",
+  "examples": [
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "file_name_check(\"example.txt\")",
+      "want": "'Yes'",
+      "line": "file_name_check(\"example.txt\") # => 'Yes'"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

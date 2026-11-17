@@ -1,0 +1,1 @@
+Checked the examples in the docstring of `anti_shuffle`: 3 of 3 passed.

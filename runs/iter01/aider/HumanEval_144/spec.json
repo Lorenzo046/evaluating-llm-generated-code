@@ -1,0 +1,39 @@
+{
+  "task_id": "HumanEval/144",
+  "entry_point": "simplify",
+  "feedback_type": "doctest",
+  "category": "prosa",
+  "examples": [
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "simplify(\"1/5\", \"5/1\")",
+      "want": "True",
+      "line": "simplify(\"1/5\", \"5/1\") = True"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "simplify(\"1/6\", \"2/1\")",
+      "want": "False",
+      "line": "simplify(\"1/6\", \"2/1\") = False"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "simplify(\"7/10\", \"10/2\")",
+      "want": "False",
+      "line": "simplify(\"7/10\", \"10/2\") = False"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

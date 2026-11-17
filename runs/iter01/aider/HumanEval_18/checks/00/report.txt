@@ -1,0 +1,1 @@
+Checked the examples in the docstring of `how_many_times`: 3 of 3 passed.

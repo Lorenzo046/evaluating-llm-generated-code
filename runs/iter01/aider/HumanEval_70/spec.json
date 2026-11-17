@@ -1,0 +1,39 @@
+{
+  "task_id": "HumanEval/70",
+  "entry_point": "strange_sort_list",
+  "feedback_type": "doctest",
+  "category": "prosa",
+  "examples": [
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "strange_sort_list([1, 2, 3, 4])",
+      "want": "[1, 4, 2, 3]",
+      "line": "strange_sort_list([1, 2, 3, 4]) == [1, 4, 2, 3]"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "strange_sort_list([5, 5, 5, 5])",
+      "want": "[5, 5, 5, 5]",
+      "line": "strange_sort_list([5, 5, 5, 5]) == [5, 5, 5, 5]"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "strange_sort_list([])",
+      "want": "[]",
+      "line": "strange_sort_list([]) == []"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

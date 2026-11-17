@@ -1,0 +1,39 @@
+{
+  "task_id": "HumanEval/151",
+  "entry_point": "double_the_difference",
+  "feedback_type": "doctest",
+  "category": "prosa",
+  "examples": [
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "double_the_difference([-1, -2, 0])",
+      "want": "0",
+      "line": "double_the_difference([-1, -2, 0]) == 0"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "double_the_difference([9, -2])",
+      "want": "81",
+      "line": "double_the_difference([9, -2]) == 81"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "double_the_difference([0])",
+      "want": "0",
+      "line": "double_the_difference([0]) == 0"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

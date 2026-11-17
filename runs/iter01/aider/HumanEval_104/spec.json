@@ -1,0 +1,32 @@
+{
+  "task_id": "HumanEval/104",
+  "entry_point": "unique_digits",
+  "feedback_type": "doctest",
+  "category": "doctest",
+  "examples": [
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "unique_digits([15, 33, 1422, 1])",
+      "want": "[1, 15, 33]",
+      "line": ">>> unique_digits([15, 33, 1422, 1])"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "unique_digits([152, 323, 1422, 10])",
+      "want": "[]",
+      "line": ">>> unique_digits([152, 323, 1422, 10])"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

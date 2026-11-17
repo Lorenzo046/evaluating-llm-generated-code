@@ -1,0 +1,39 @@
+{
+  "task_id": "HumanEval/163",
+  "entry_point": "generate_integers",
+  "feedback_type": "doctest",
+  "category": "prosa",
+  "examples": [
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "generate_integers(2, 8)",
+      "want": "[2, 4, 6, 8]",
+      "line": "generate_integers(2, 8) => [2, 4, 6, 8]"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "generate_integers(8, 2)",
+      "want": "[2, 4, 6, 8]",
+      "line": "generate_integers(8, 2) => [2, 4, 6, 8]"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "generate_integers(10, 14)",
+      "want": "[]",
+      "line": "generate_integers(10, 14) => []"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

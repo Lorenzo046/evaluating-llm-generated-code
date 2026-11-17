@@ -1,0 +1,13 @@
+
+# 2026-11-14 21:36:55.900890
++Please provide a self-contained Python script that solves the following problem in solution.py:
++```
++def median(l: list):
++    """Return median of elements in the list l.
++    >>> median([3, 1, 2, 4, 5])
++    3
++    >>> median([-10, 4, 6, 1000, 10, 20])
++    15.0
++    """
++```
++

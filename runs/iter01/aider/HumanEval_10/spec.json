@@ -1,0 +1,39 @@
+{
+  "task_id": "HumanEval/10",
+  "entry_point": "make_palindrome",
+  "feedback_type": "doctest",
+  "category": "doctest",
+  "examples": [
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "make_palindrome('')",
+      "want": "''",
+      "line": ">>> make_palindrome('')"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "make_palindrome('cat')",
+      "want": "'catac'",
+      "line": ">>> make_palindrome('cat')"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "make_palindrome('cata')",
+      "want": "'catac'",
+      "line": ">>> make_palindrome('cata')"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

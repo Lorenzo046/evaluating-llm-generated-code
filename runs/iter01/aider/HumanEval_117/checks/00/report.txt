@@ -1,0 +1,1 @@
+Checked the examples in the docstring of `select_words`: 5 of 5 passed.

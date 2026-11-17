@@ -1,0 +1,39 @@
+{
+  "task_id": "HumanEval/127",
+  "entry_point": "intersection",
+  "feedback_type": "doctest",
+  "category": "prosa",
+  "examples": [
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "intersection((1, 2), (2, 3))",
+      "want": "\"NO\"",
+      "line": "intersection((1, 2), (2, 3)) ==> \"NO\""
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "intersection((-1, 1), (0, 4))",
+      "want": "\"NO\"",
+      "line": "intersection((-1, 1), (0, 4)) ==> \"NO\""
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "intersection((-3, -1), (-5, 5))",
+      "want": "\"YES\"",
+      "line": "intersection((-3, -1), (-5, 5)) ==> \"YES\""
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

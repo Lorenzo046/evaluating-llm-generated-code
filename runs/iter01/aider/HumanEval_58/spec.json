@@ -1,0 +1,32 @@
+{
+  "task_id": "HumanEval/58",
+  "entry_point": "common",
+  "feedback_type": "doctest",
+  "category": "doctest",
+  "examples": [
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "common([1, 4, 3, 34, 653, 2, 5], [5, 7, 1, 5, 9, 653, 121])",
+      "want": "[1, 5, 653]",
+      "line": ">>> common([1, 4, 3, 34, 653, 2, 5], [5, 7, 1, 5, 9, 653, 121])"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "common([5, 3, 2, 8], [3, 2])",
+      "want": "[2, 3]",
+      "line": ">>> common([5, 3, 2, 8], [3, 2])"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

@@ -1,0 +1,1 @@
+{"entry_point": "greatest_common_divisor", "examples": [{"kind": "doctest", "compare": "value", "source": "greatest_common_divisor(3, 5)", "want": "1", "line": ">>> greatest_common_divisor(3, 5)"}, {"kind": "doctest", "compare": "value", "source": "greatest_common_divisor(25, 15)", "want": "5", "line": ">>> greatest_common_divisor(25, 15)"}], "per_example_timeout_s": 5}

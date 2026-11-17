@@ -1,0 +1,1 @@
+{"entry_point": "fib", "examples": [{"kind": "doctest", "compare": "value", "source": "fib(10)", "want": "55", "line": ">>> fib(10)"}, {"kind": "doctest", "compare": "value", "source": "fib(1)", "want": "1", "line": ">>> fib(1)"}, {"kind": "doctest", "compare": "value", "source": "fib(8)", "want": "21", "line": ">>> fib(8)"}], "per_example_timeout_s": 5}

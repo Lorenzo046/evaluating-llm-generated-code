@@ -1,0 +1,1 @@
+Checked the examples in the docstring of `digitSum`: 6 of 6 passed.

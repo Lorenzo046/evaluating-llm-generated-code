@@ -1,0 +1,17 @@
+
+# 2026-11-15 02:52:21.147112
++Please provide a self-contained Python script that solves the following problem in solution.py:
++```
++def solve(s):
++    """You are given a string s.
++    if s[i] is a letter, reverse its case from lower to upper or vise versa, 
++    otherwise keep it as it is.
++    If the string contains no letters, reverse the string.
++    The function should return the resulted string.
++    Examples
++    solve("1234") = "4321"
++    solve("ab") = "AB"
++    solve("#a@C") = "#A@c"
++    """
++```
++

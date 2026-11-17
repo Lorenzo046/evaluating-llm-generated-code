@@ -1,0 +1,1 @@
+{"entry_point": "make_a_pile", "examples": [{"kind": "doctest", "compare": "value", "source": "make_a_pile(3)", "want": "[3, 5, 7]", "line": ">>> make_a_pile(3)"}], "per_example_timeout_s": 5}

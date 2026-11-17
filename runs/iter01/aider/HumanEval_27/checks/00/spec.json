@@ -1,0 +1,1 @@
+{"entry_point": "flip_case", "examples": [{"kind": "doctest", "compare": "value", "source": "flip_case('Hello')", "want": "'hELLO'", "line": ">>> flip_case('Hello')"}], "per_example_timeout_s": 5}

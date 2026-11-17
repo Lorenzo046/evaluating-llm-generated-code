@@ -1,0 +1,32 @@
+{
+  "task_id": "HumanEval/35",
+  "entry_point": "max_element",
+  "feedback_type": "doctest",
+  "category": "doctest",
+  "examples": [
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "max_element([1, 2, 3])",
+      "want": "3",
+      "line": ">>> max_element([1, 2, 3])"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "max_element([5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10])",
+      "want": "123",
+      "line": ">>> max_element([5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10])"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

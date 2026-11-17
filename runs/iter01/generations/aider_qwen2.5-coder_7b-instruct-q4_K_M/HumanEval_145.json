@@ -1,0 +1,91 @@
+{
+  "model": "aider+qwen2.5-coder:7b-instruct-q4_K_M",
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "task_id": "HumanEval/145",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in solution.py:\n```\ndef order_by_points(nums):\n    \"\"\"\n    Write a function which sorts the given list of integers\n    in ascending order according to the sum of their digits.\n    Note: if there are several items with similar sum of their digits,\n    order them based on their index in original list.\n\n    For example:\n    >>> order_by_points([1, 11, -1, -11, -12]) == [-1, -11, 1, -12, 11]\n    >>> order_by_points([]) == []\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 1536
+  },
+  "at": "2026-11-15T01:14:52+00:00",
+  "status": "ok",
+  "text": "```python\ndef order_by_points(nums):\n    \"\"\"\n    Write a function which sorts the given list of integers\n    in ascending order according to the sum of their digits.\n    Note: if there are several items with similar sum of their digits,\n    order them based on their index in original list.\n\n    For example:\n    >>> order_by_points([1, 11, -1, -11, -12]) == [-1, -11, 1, -12, 11]\n    >>> order_by_points([]) == []\n    \"\"\"\n    def sum_of_digits(n):\n        return sum(int(digit) for digit in str(abs(n)))\n    \n    return sorted(nums, key=lambda x: (sum_of_digits(x), nums.index(x)))\n\n# Example usage:\nif __name__ == '__main__':\n    print(order_by_points([1, 11, -1, -11, -12]))  # Output: [-1, -11, 1, -12, 11]\n    print(order_by_points([]))  # Output: []\n```\n",
+  "wall_seconds": 648.613,
+  "done_reason": "stop",
+  "prompt_eval_count": 8121,
+  "eval_count": 1529,
+  "error": null,
+  "iterative": {
+    "tool": "aider",
+    "feedback_type": "doctest",
+    "examples_category": "doctest",
+    "n_examples": 2,
+    "n_llm_calls": 4,
+    "n_corrections": 3,
+    "n_checks": 4,
+    "checks": [
+      {
+        "round": 0,
+        "ok": false,
+        "n": 2,
+        "passed": 1,
+        "load_error": null,
+        "sandbox_error": null
+      },
+      {
+        "round": 1,
+        "ok": false,
+        "n": 2,
+        "passed": 1,
+        "load_error": null,
+        "sandbox_error": null
+      },
+      {
+        "round": 2,
+        "ok": false,
+        "n": 2,
+        "passed": 1,
+        "load_error": null,
+        "sandbox_error": null
+      },
+      {
+        "round": 3,
+        "ok": false,
+        "n": 2,
+        "passed": 1,
+        "load_error": null,
+        "sandbox_error": null
+      }
+    ],
+    "first_check_ok": false,
+    "final_examples_ok": false,
+    "final_examples_passed": 1,
+    "stop_reason": "max_corrections",
+    "edited": true,
+    "extra_files": [],
+    "aider_exit": 0,
+    "params_verified": true,
+    "param_mismatches": [],
+    "options_seen": {
+      "temperature": 0.0,
+      "top_p": 1,
+      "num_predict": 1536,
+      "seed": 42,
+      "num_ctx": 4096
+    },
+    "reply_language": [
+      "English"
+    ],
+    "n_refused": 0,
+    "max_prompt_tokens": 3086,
+    "eval_count_per_call": [
+      391,
+      406,
+      366,
+      366
+    ]
+  }
+}

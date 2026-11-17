@@ -1,0 +1,1 @@
+{"entry_point": "separate_paren_groups", "examples": [{"kind": "doctest", "compare": "value", "source": "separate_paren_groups('( ) (( )) (( )( ))')", "want": "['()', '(())', '(()())']", "line": ">>> separate_paren_groups('( ) (( )) (( )( ))')"}], "per_example_timeout_s": 5}

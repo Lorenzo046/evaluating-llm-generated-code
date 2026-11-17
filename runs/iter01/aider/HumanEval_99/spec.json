@@ -1,0 +1,39 @@
+{
+  "task_id": "HumanEval/99",
+  "entry_point": "closest_integer",
+  "feedback_type": "doctest",
+  "category": "misto",
+  "examples": [
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "closest_integer(\"10\")",
+      "want": "10",
+      "line": ">>> closest_integer(\"10\")"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "closest_integer(\"15.3\")",
+      "want": "15",
+      "line": ">>> closest_integer(\"15.3\")"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "closest_integer(\"-14.5\")",
+      "want": "-15.",
+      "line": "return 15 and closest_integer(\"-14.5\") should return -15."
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

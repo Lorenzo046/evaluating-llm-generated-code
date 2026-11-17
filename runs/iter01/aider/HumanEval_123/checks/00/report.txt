@@ -1,0 +1,1 @@
+Checked the examples in the docstring of `get_odd_collatz`: 1 of 1 passed.

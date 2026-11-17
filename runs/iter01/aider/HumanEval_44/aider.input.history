@@ -1,0 +1,17 @@
+
+# 2026-11-14 21:31:57.692577
++Please provide a self-contained Python script that solves the following problem in solution.py:
++```
++def change_base(x: int, base: int):
++    """Change numerical base of input number x to base.
++    return string representation after the conversion.
++    base numbers are less than 10.
++    >>> change_base(8, 3)
++    '22'
++    >>> change_base(8, 2)
++    '1000'
++    >>> change_base(7, 2)
++    '111'
++    """
++```
++

@@ -1,0 +1,13 @@
+
+# 2026-11-14 21:51:22.936160
++Please provide a self-contained Python script that solves the following problem in solution.py:
++```
++def add(x: int, y: int):
++    """Add two numbers x and y
++    >>> add(2, 3)
++    5
++    >>> add(5, 7)
++    12
++    """
++```
++

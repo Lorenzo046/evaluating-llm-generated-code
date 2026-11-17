@@ -1,0 +1,1 @@
+{"entry_point": "match_parens", "examples": [{"kind": "prosa", "compare": "value", "source": "match_parens(['()(', ')'])", "want": "'Yes'", "line": "match_parens(['()(', ')']) == 'Yes'"}, {"kind": "prosa", "compare": "value", "source": "match_parens([')', ')'])", "want": "'No'", "line": "match_parens([')', ')']) == 'No'"}], "per_example_timeout_s": 5}

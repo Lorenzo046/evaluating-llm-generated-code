@@ -1,0 +1,1 @@
+{"entry_point": "circular_shift", "examples": [{"kind": "doctest", "compare": "value", "source": "circular_shift(12, 1)", "want": "\"21\"", "line": ">>> circular_shift(12, 1)"}, {"kind": "doctest", "compare": "value", "source": "circular_shift(12, 2)", "want": "\"12\"", "line": ">>> circular_shift(12, 2)"}], "per_example_timeout_s": 5}

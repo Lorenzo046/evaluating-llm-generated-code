@@ -1,0 +1,1 @@
+{"entry_point": "derivative", "examples": [{"kind": "doctest", "compare": "value", "source": "derivative([3, 1, 2, 4, 5])", "want": "[1, 4, 12, 20]", "line": ">>> derivative([3, 1, 2, 4, 5])"}, {"kind": "doctest", "compare": "value", "source": "derivative([1, 2, 3])", "want": "[2, 6]", "line": ">>> derivative([1, 2, 3])"}], "per_example_timeout_s": 5}

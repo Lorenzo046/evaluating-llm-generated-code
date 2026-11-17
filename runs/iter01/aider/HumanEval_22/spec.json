@@ -1,0 +1,32 @@
+{
+  "task_id": "HumanEval/22",
+  "entry_point": "filter_integers",
+  "feedback_type": "doctest",
+  "category": "doctest",
+  "examples": [
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "filter_integers(['a', 3.14, 5])",
+      "want": "[5]",
+      "line": ">>> filter_integers(['a', 3.14, 5])"
+    },
+    {
+      "kind": "doctest",
+      "compare": "value",
+      "source": "filter_integers([1, 2, 3, 'abc', {}, []])",
+      "want": "[1, 2, 3]",
+      "line": ">>> filter_integers([1, 2, 3, 'abc', {}, []])"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

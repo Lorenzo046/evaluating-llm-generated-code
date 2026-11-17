@@ -1,0 +1,46 @@
+{
+  "task_id": "HumanEval/97",
+  "entry_point": "multiply",
+  "feedback_type": "doctest",
+  "category": "prosa",
+  "examples": [
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "multiply(148, 412)",
+      "want": "16.",
+      "line": "multiply(148, 412) should return 16."
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "multiply(19, 28)",
+      "want": "72.",
+      "line": "multiply(19, 28) should return 72."
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "multiply(2020, 1851)",
+      "want": "0.",
+      "line": "multiply(2020, 1851) should return 0."
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "multiply(14,-15)",
+      "want": "20.",
+      "line": "multiply(14,-15) should return 20."
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

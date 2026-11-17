@@ -1,0 +1,1 @@
+Checked the examples in the docstring of `correct_bracketing`: 4 of 4 passed.

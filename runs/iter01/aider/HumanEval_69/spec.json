@@ -1,0 +1,39 @@
+{
+  "task_id": "HumanEval/69",
+  "entry_point": "search",
+  "feedback_type": "doctest",
+  "category": "prosa",
+  "examples": [
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "search([4, 1, 2, 2, 3, 1])",
+      "want": "2",
+      "line": "search([4, 1, 2, 2, 3, 1]) == 2"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "search([1, 2, 2, 3, 3, 3, 4, 4, 4])",
+      "want": "3",
+      "line": "search([1, 2, 2, 3, 3, 3, 4, 4, 4]) == 3"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "search([5, 5, 4, 4, 4])",
+      "want": "-1",
+      "line": "search([5, 5, 4, 4, 4]) == -1"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

@@ -1,0 +1,19 @@
+
+# 2026-11-14 22:00:55.691508
++Please provide a self-contained Python script that solves the following problem in solution.py:
++```
++def correct_bracketing(brackets: str):
++    """ brackets is a string of "<" and ">".
++    return True if every opening bracket has a corresponding closing bracket.
++
++    >>> correct_bracketing("<")
++    False
++    >>> correct_bracketing("<>")
++    True
++    >>> correct_bracketing("<<><>>")
++    True
++    >>> correct_bracketing("><<>")
++    False
++    """
++```
++

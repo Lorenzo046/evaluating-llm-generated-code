@@ -1,0 +1,7 @@
+Checked the examples in the docstring of `sort_numbers`: 0 of 1 passed.
+
+Example 1 failed: >>> sort_numbers('three one five')
+Expected:
+    'one three five'
+Raised:
+    KeyError: 'one'

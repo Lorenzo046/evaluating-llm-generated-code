@@ -1,0 +1,32 @@
+{
+  "task_id": "HumanEval/101",
+  "entry_point": "words_string",
+  "feedback_type": "doctest",
+  "category": "prosa",
+  "examples": [
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "words_string(\"Hi, my name is John\")",
+      "want": "[\"Hi\", \"my\", \"name\", \"is\", \"John\"]",
+      "line": "words_string(\"Hi, my name is John\") == [\"Hi\", \"my\", \"name\", \"is\", \"John\"]"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "words_string(\"One, two, three, four, five, six\")",
+      "want": "[\"One\", \"two\", \"three\", \"four\", \"five\", \"six\"]",
+      "line": "words_string(\"One, two, three, four, five, six\") == [\"One\", \"two\", \"three\", \"four\", \"five\", \"six\"]"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "model": "aider+qwen2.5-coder:7b-instruct-q4_K_M",
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "task_id": "HumanEval/47",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in solution.py:\n```\ndef median(l: list):\n    \"\"\"Return median of elements in the list l.\n    >>> median([3, 1, 2, 4, 5])\n    3\n    >>> median([-10, 4, 6, 1000, 10, 20])\n    15.0\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 1536
+  },
+  "at": "2026-11-14T20:45:29+00:00",
+  "status": "ok",
+  "text": "```python\ndef median(l: list):\n    \"\"\"Return median of elements in the list l.\n    >>> median([3, 1, 2, 4, 5])\n    3\n    >>> median([-10, 4, 6, 1000, 10, 20])\n    15.0\n    \"\"\"\n    if not l:\n        raise ValueError(\"List is empty\")\n    \n    sorted_l = sorted(l)\n    n = len(sorted_l)\n    \n    if n % 2 == 1:\n        return sorted_l[n // 2]\n    else:\n        return (sorted_l[n // 2 - 1] + sorted_l[n // 2]) / 2\n```\n",
+  "wall_seconds": 517.672,
+  "done_reason": "stop",
+  "prompt_eval_count": 7128,
+  "eval_count": 1175,
+  "error": null,
+  "iterative": {
+    "tool": "aider",
+    "feedback_type": "doctest",
+    "examples_category": "doctest",
+    "n_examples": 2,
+    "n_llm_calls": 4,
+    "n_corrections": 3,
+    "n_checks": 4,
+    "checks": [
+      {
+        "round": 0,
+        "ok": false,
+        "n": 2,
+        "passed": 1,
+        "load_error": null,
+        "sandbox_error": null
+      },
+      {
+        "round": 1,
+        "ok": false,
+        "n": 2,
+        "passed": 1,
+        "load_error": null,
+        "sandbox_error": null
+      },
+      {
+        "round": 2,
+        "ok": false,
+        "n": 2,
+        "passed": 1,
+        "load_error": null,
+        "sandbox_error": null
+      },
+      {
+        "round": 3,
+        "ok": false,
+        "n": 2,
+        "passed": 1,
+        "load_error": null,
+        "sandbox_error": null
+      }
+    ],
+    "first_check_ok": false,
+    "final_examples_ok": false,
+    "final_examples_passed": 1,
+    "stop_reason": "max_corrections",
+    "edited": true,
+    "extra_files": [],
+    "aider_exit": 0,
+    "params_verified": true,
+    "param_mismatches": [],
+    "options_seen": {
+      "temperature": 0.0,
+      "top_p": 1,
+      "num_predict": 1536,
+      "seed": 42,
+      "num_ctx": 4096
+    },
+    "reply_language": [
+      "English"
+    ],
+    "n_refused": 0,
+    "max_prompt_tokens": 2686,
+    "eval_count_per_call": [
+      276,
+      423,
+      238,
+      238
+    ]
+  }
+}

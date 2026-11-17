@@ -1,0 +1,1 @@
+Checked the examples in the docstring of `same_chars`: 6 of 6 passed.

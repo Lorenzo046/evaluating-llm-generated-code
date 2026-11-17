@@ -1,0 +1,1 @@
+{"entry_point": "sum_product", "examples": [{"kind": "doctest", "compare": "value", "source": "sum_product([])", "want": "(0, 1)", "line": ">>> sum_product([])"}, {"kind": "doctest", "compare": "value", "source": "sum_product([1, 2, 3, 4])", "want": "(10, 24)", "line": ">>> sum_product([1, 2, 3, 4])"}], "per_example_timeout_s": 5}

@@ -1,0 +1,1 @@
+{"entry_point": "special_factorial", "examples": [{"kind": "doctest", "compare": "value", "source": "special_factorial(4)", "want": "288", "line": ">>> special_factorial(4)"}], "per_example_timeout_s": 5}

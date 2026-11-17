@@ -1,0 +1,32 @@
+{
+  "task_id": "HumanEval/109",
+  "entry_point": "move_one_ball",
+  "feedback_type": "doctest",
+  "category": "prosa",
+  "examples": [
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "move_one_ball([3, 4, 5, 1, 2])",
+      "want": "True",
+      "line": "move_one_ball([3, 4, 5, 1, 2])==>True"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "move_one_ball([3, 5, 4, 1, 2])",
+      "want": "False",
+      "line": "move_one_ball([3, 5, 4, 1, 2])==>False"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-sandbox:py3.14",
+    "memory": "1536m",
+    "cpus": 1,
+    "per_input_timeout_s": 2.0,
+    "load_timeout_s": 10.0,
+    "task_timeout_s": 120
+  }
+}

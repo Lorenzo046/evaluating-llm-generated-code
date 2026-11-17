@@ -1,0 +1,1 @@
+Checked the examples in the docstring of `fib4`: 7 of 7 passed.

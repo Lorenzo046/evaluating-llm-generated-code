@@ -1,0 +1,13 @@
+
+# 2026-11-14 21:19:02.388437
++Please provide a self-contained Python script that solves the following problem in solution.py:
++```
++def max_element(l: list):
++    """Return maximum element in the list.
++    >>> max_element([1, 2, 3])
++    3
++    >>> max_element([5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10])
++    123
++    """
++```
++

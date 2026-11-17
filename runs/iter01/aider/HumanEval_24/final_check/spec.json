@@ -1,0 +1,1 @@
+{"entry_point": "largest_divisor", "examples": [{"kind": "doctest", "compare": "value", "source": "largest_divisor(15)", "want": "5", "line": ">>> largest_divisor(15)"}], "per_example_timeout_s": 5}

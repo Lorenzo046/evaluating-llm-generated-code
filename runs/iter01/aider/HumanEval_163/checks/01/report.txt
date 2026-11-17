@@ -1,0 +1,7 @@
+Checked the examples in the docstring of `generate_integers`: 2 of 3 passed.
+
+Example 3 failed: generate_integers(10, 14) => []
+Expected:
+    []
+Got:
+    [10, 12, 14]

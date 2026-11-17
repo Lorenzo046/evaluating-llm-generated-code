@@ -1,0 +1,1 @@
+{"entry_point": "sort_even", "examples": [{"kind": "doctest", "compare": "value", "source": "sort_even([1, 2, 3])", "want": "[1, 2, 3]", "line": ">>> sort_even([1, 2, 3])"}, {"kind": "doctest", "compare": "value", "source": "sort_even([5, 6, 3, 4])", "want": "[3, 6, 5, 4]", "line": ">>> sort_even([5, 6, 3, 4])"}], "per_example_timeout_s": 5}

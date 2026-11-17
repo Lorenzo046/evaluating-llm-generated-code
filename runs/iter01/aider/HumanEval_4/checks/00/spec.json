@@ -1,0 +1,1 @@
+{"entry_point": "mean_absolute_deviation", "examples": [{"kind": "doctest", "compare": "value", "source": "mean_absolute_deviation([1.0, 2.0, 3.0, 4.0])", "want": "1.0", "line": ">>> mean_absolute_deviation([1.0, 2.0, 3.0, 4.0])"}], "per_example_timeout_s": 5}
