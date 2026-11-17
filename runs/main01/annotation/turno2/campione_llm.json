@@ -1,0 +1,27 @@
+{
+  "turno": 2,
+  "quota": 0.1,
+  "seme": 2027,
+  "n_fallimenti": 173,
+  "esclusi_turni_precedenti": 18,
+  "campione": [
+    "codellama:7b-instruct-q4_K_M|HumanEval/100",
+    "codellama:7b-instruct-q4_K_M|HumanEval/110",
+    "codellama:7b-instruct-q4_K_M|HumanEval/142",
+    "codellama:7b-instruct-q4_K_M|HumanEval/146",
+    "codellama:7b-instruct-q4_K_M|HumanEval/2",
+    "codellama:7b-instruct-q4_K_M|HumanEval/22",
+    "codellama:7b-instruct-q4_K_M|HumanEval/36",
+    "codellama:7b-instruct-q4_K_M|HumanEval/62",
+    "codellama:7b-instruct-q4_K_M|HumanEval/89",
+    "codellama:7b-instruct-q4_K_M|HumanEval/92",
+    "deepseek-coder:6.7b-instruct-q4_K_M|HumanEval/160",
+    "deepseek-coder:6.7b-instruct-q4_K_M|HumanEval/163",
+    "deepseek-coder:6.7b-instruct-q4_K_M|HumanEval/67",
+    "deepseek-coder:6.7b-instruct-q4_K_M|HumanEval/84",
+    "deepseek-coder:6.7b-instruct-q4_K_M|HumanEval/91",
+    "qwen2.5-coder:7b-instruct|HumanEval/160",
+    "qwen2.5-coder:7b-instruct|HumanEval/163",
+    "qwen2.5-coder:7b-instruct|HumanEval/39"
+  ]
+}

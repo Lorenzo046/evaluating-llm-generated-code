@@ -1,0 +1,19 @@
+chiave,modello,task,etichetta principale,etichetta secondaria,ambiguità requisito,nota
+codellama:7b-instruct-q4_K_M|HumanEval/111,codellama:7b-instruct-q4_K_M,HumanEval/111,FRA,,,
+codellama:7b-instruct-q4_K_M|HumanEval/113,codellama:7b-instruct-q4_K_M,HumanEval/113,TIP,,,
+codellama:7b-instruct-q4_K_M|HumanEval/120,codellama:7b-instruct-q4_K_M,HumanEval/120,FRA,,,
+codellama:7b-instruct-q4_K_M|HumanEval/126,codellama:7b-instruct-q4_K_M,HumanEval/126,FRA,,,
+codellama:7b-instruct-q4_K_M|HumanEval/129,codellama:7b-instruct-q4_K_M,HumanEval/129,FRA,,,
+codellama:7b-instruct-q4_K_M|HumanEval/132,codellama:7b-instruct-q4_K_M,HumanEval/132,FRA,,,
+codellama:7b-instruct-q4_K_M|HumanEval/33,codellama:7b-instruct-q4_K_M,HumanEval/33,TIP,,,
+codellama:7b-instruct-q4_K_M|HumanEval/37,codellama:7b-instruct-q4_K_M,HumanEval/37,BAN,,,
+codellama:7b-instruct-q4_K_M|HumanEval/65,codellama:7b-instruct-q4_K_M,HumanEval/65,TIP,,,
+codellama:7b-instruct-q4_K_M|HumanEval/83,codellama:7b-instruct-q4_K_M,HumanEval/83,EFF,,,
+deepseek-coder:6.7b-instruct-q4_K_M|HumanEval/124,deepseek-coder:6.7b-instruct-q4_K_M,HumanEval/124,ALT,,,requisito errato
+deepseek-coder:6.7b-instruct-q4_K_M|HumanEval/129,deepseek-coder:6.7b-instruct-q4_K_M,HumanEval/129,BAN,,,
+deepseek-coder:6.7b-instruct-q4_K_M|HumanEval/133,deepseek-coder:6.7b-instruct-q4_K_M,HumanEval/133,FRA,,,
+deepseek-coder:6.7b-instruct-q4_K_M|HumanEval/137,deepseek-coder:6.7b-instruct-q4_K_M,HumanEval/137,ALT,,,"coidce giusto errata la , invece del . (formato dell'output)"
+deepseek-coder:6.7b-instruct-q4_K_M|HumanEval/138,deepseek-coder:6.7b-instruct-q4_K_M,HumanEval/138,LIM,,,
+qwen2.5-coder:7b-instruct|HumanEval/10,qwen2.5-coder:7b-instruct,HumanEval/10,FRA,,,
+qwen2.5-coder:7b-instruct|HumanEval/124,qwen2.5-coder:7b-instruct,HumanEval/124,BAN,,,
+qwen2.5-coder:7b-instruct|HumanEval/77,qwen2.5-coder:7b-instruct,HumanEval/77,NRI,,,
