@@ -1,6 +1,6 @@
 # Codebook per l'annotazione dei fallimenti (RQ3)
 
-Versione 1.1, 15 novembre 2026. Ogni modifica va registrata in fondo, nella sezione *Storico delle modifiche*.
+Versione 1.2, 17 novembre 2026. Ogni modifica va registrata in fondo, nella sezione *Storico delle modifiche*.
 
 ## 1. Scopo e unità di annotazione
 
@@ -36,10 +36,10 @@ nel pilota e nello studio principale. Il nome inglese tra parentesi è quello de
 | `ATT` | Attributo errato (*Wrong Attribute*) | Usa un attributo o un metodo inesistente o sbagliato di un oggetto che esiste. | `stringa.contains(x)` invece di `x in stringa`. |
 | `TIP` | Tipo di input errato (*Wrong Input Type*) | Tratta l'input, o passa argomenti, con un tipo diverso da quello previsto. | Somma una stringa a un numero; tratta un intero come una lista. |
 | `DEP` | Dipendenza non disponibile *(aggiunta)* | Usa una libreria esterna non standard, non disponibile nell'ambiente di esecuzione. Il requisito chiedeva codice autosufficiente. | HumanEval/39, qwen: `from sympy import isprime`. |
-| `FRA` | Requisito frainteso (*Misinterpretation*) | Il codice risolve un problema diverso da quello richiesto, oppure ignora o stravolge una condizione esplicita del requisito. | HumanEval/26, qwen: toglie solo i duplicati invece di tutti gli elementi ripetuti. HumanEval/20, codellama: ignora l'ordine richiesto «(smaller number, larger number)». |
+| `FRA` | Requisito frainteso (*Misinterpretation*) | Il codice risolve un problema diverso da quello richiesto, oppure ignora o stravolge una condizione esplicita del requisito. | HumanEval/26, qwen: toglie solo i duplicati invece di tutti gli elementi ripetuti. HumanEval/20, codellama: ignora l'ordine richiesto «(smaller number, larger number)». HumanEval/132, codellama: controlla che le parentesi siano bilanciate, mentre il requisito chiede se esiste una sottosequenza annidata (`'[][]'` → `False` è negli esempi). HumanEval/10, qwen: aggiunge sempre il rovescio di tutta la stringa invece di cercare il suffisso palindromo più lungo, e sbaglia su un input ordinario come `'xyz'`. |
 | `ESE` | Codice legato agli esempi (*Prompt-biased Code*) | Il codice è costruito sugli esempi del requisito invece che sulla regola generale: valori scritti a mano, casi speciali copiati, logica che vale solo per gli esempi. | `if x == [1, 2, 3, 2, 4]: return [1, 3, 4]`. |
 | `NRI` | Comportamento non richiesto (*Non-Prompted Consideration*) | Il codice aggiunge controlli, trasformazioni o eccezioni che il requisito non chiede, e sono questi a causare il fallimento. | Solleva `ValueError` su un input che il requisito considera valido. |
-| `LIM` | Caso limite mancante (*Missing Corner Case*) | La logica è giusta in generale ma non gestisce input particolari: vuoti, zero, negativi, un solo elemento, valori ai bordi. | HumanEval/55, codellama: `fib` senza il caso `n = 0`. |
+| `LIM` | Caso limite mancante (*Missing Corner Case*) | La logica è giusta sugli input normali ma non gestisce input particolari che il requisito non nomina: vuoti, zero, negativi, un solo elemento, valori ai bordi. | HumanEval/55, codellama: `fib` senza il caso `n = 0`. |
 | `BAN` | Errore banale (*Silly Mistake*) | L'interpretazione è giusta, ma c'è un errore di implementazione piccolo e locale: operatore o indice sbagliato, off-by-one, condizione invertita, variabile non inizializzata, **import mancante** di un modulo standard. | HumanEval/2 e /133, codellama, e HumanEval/91, deepseek: usano `math` o `re` senza importarli. (HumanEval/1, codellama, ha una variabile usata prima di essere assegnata, ma è `BAN` solo come secondaria: vedi «Un errore che ne nasconde un altro».) |
 | `EFF` | Inefficienza *(aggiunta)* | La logica è corretta, ma l'algoritmo è troppo lento e supera il limite di tempo sugli input grandi. | HumanEval/13, codellama: massimo comune divisore per sottrazioni ripetute. HumanEval/83, codellama: conta tutti i numeri di n cifre uno per uno. |
 | `CIC` | Specifico del ciclo *(aggiunta, solo configurazione iterativa)* | Il fallimento dipende dal ciclo di correzione: i test interni passano su codice errato, una correzione introduce un errore che prima non c'era, oppure il ciclo esaurisce i tentativi senza convergere. | Da osservare. |
@@ -58,15 +58,16 @@ alla prima risposta affermativa.
    - modulo standard non importato → `BAN`
    - funzione, modulo o variabile inesistenti → `ALL`
    - attributo o metodo sbagliato di un oggetto → `ATT`
-   - tipo dell'input trattato in modo sbagliato → `TIP`
+   - un dato trattato con il tipo sbagliato → `TIP` (non basta che l'eccezione sia un `TypeError`)
 4. Il codice risolve un problema diverso, o ignora una condizione esplicita del requisito? → `FRA`
 5. Il codice funziona solo sugli esempi del requisito? → `ESE`
 6. Il fallimento è causato da un comportamento aggiunto e non richiesto? → `NRI`
-7. La logica generale è giusta ma cade su input particolari (vuoti, zero, negativi, bordi)? → `LIM`
+7. Il codice funziona sugli input normali e cade solo su input particolari che il requisito non nomina
+   (vuoti, zero, negativi, bordi)? → `LIM`
 8. L'interpretazione è giusta e c'è un piccolo errore di implementazione? → `BAN`
 9. Il codice è corretto ma troppo lento? → `EFF`
 10. (Solo configurazione iterativa) Il fallimento nasce dal ciclo di correzione? → `CIC`
-11. Nessuna delle precedenti → `ALT`, con nota.
+11. Nessuna delle precedenti → `ALT`, con nota. Si arriva qui solo dopo aver ripercorso tutte le domande.
 
 **Regole per i casi di confine**
 
@@ -78,8 +79,20 @@ alla prima risposta affermativa.
   su quelli grandi, è `EFF`.
 - **Import mancante.** Un modulo standard (`math`, `re`, `itertools`, ...) usato senza import è `BAN`: la logica
   è giusta e basta una riga per correggere. Un modulo esterno (`sympy`, `numpy`, ...) è `DEP`.
-- **`FRA` o `LIM`.** Se il codice sbaglia su input *normali* che il requisito descrive esplicitamente, è `FRA`.
-  Se sbaglia solo su input particolari che il requisito non nomina (vuoto, zero, negativi), è `LIM`.
+- **`FRA` o `BAN`.** Si descrive a parole che cosa calcola il codice. Se non coincide con il requisito è `FRA`.
+  Se coincide, e per correggerlo basta cambiare una sola espressione o una sola riga senza cambiare l'algoritmo,
+  è `BAN`. La facilità della correzione, da sola, non rende un errore `BAN`. Esempio: HumanEval/132, codellama,
+  calcola «le parentesi sono bilanciate» invece di «esiste una sottosequenza annidata»: è `FRA`, anche se
+  il codice è breve e ordinato.
+- **`FRA` o `LIM`.** `LIM` vale solo per input particolari che il requisito non nomina (vuoto, zero, negativi,
+  un solo elemento, bordi) e solo se il codice funziona sugli input normali. Un fallimento su un input ordinario,
+  o su un input presente negli esempi del requisito, è `FRA`. Esempio: HumanEval/10, qwen, fallisce su `'xyz'`,
+  una stringa qualsiasi: è `FRA`, non `LIM`.
+- **Il tipo di eccezione non decide l'etichetta.** Un `TypeError`, un `IndexError` o un `ValueError` dicono dove il
+  codice si è fermato, non perché. Si risale alla causa con le domande sopra. `TIP` si usa solo se un dato
+  è davvero trattato con il tipo sbagliato (es. una stringa usata come numero, un intero come lista).
+- **`ALT` è l'ultima risorsa.** Si usa solo dopo aver ripercorso tutte le domande da 1 a 10 e aver escluso
+  ciascuna categoria; la nota deve dire perché nessuna va bene.
 - **Un errore che ne nasconde un altro.** Se il codice si interrompe per un errore banale (es. variabile non
   inizializzata) ma, corretto quello, la logica resterebbe comunque sbagliata rispetto al requisito, la principale
   è la causa più a monte (es. `FRA`) e l'errore banale va come secondaria (`BAN`). Esempio: HumanEval/1, codellama.
@@ -122,3 +135,4 @@ sostanziale, oltre 0,80 quasi perfetto.
 |---|---|---|
 | 1.0 | 3 novembre 2026 | Prima versione, da Tambon et al. (2025) e dai casi del pilota e dello studio principale. |
 | 1.1 | 15 novembre 2026 | Nuova regola «Un errore che ne nasconde un altro»; «Più errori indipendenti» limitata agli errori che non dipendono l'uno dall'altro; HumanEval/1 di codellama tolto dagli esempi di `BAN` come principale. |
+| 1.2 | 17 novembre 2026 | Dopo il primo turno di accordo su `main01` (κ = 0,217 su 18 casi, turno di calibrazione): nuove regole «`FRA` o `BAN`», «Il tipo di eccezione non decide l'etichetta», «`ALT` è l'ultima risorsa»; «`FRA` o `LIM`» resa più stretta; definizione di `LIM` e domande 3, 7 e 11 allineate; esempi HumanEval/132 (codellama) e HumanEval/10 (qwen) per `FRA`. |
