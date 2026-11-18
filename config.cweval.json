@@ -1,0 +1,34 @@
+{
+  "benchmark": {
+    "name": "CWEval",
+    "repo": "https://github.com/Co1lin/CWEval.git",
+    "commit": "e9a2a124c8c53679b6d8d27adfd2f6c40e7576d7",
+    "path": "data/cweval-src",
+    "subset": "benchmark/core/py",
+    "prompt": "direct"
+  },
+  "models": [
+    "qwen2.5-coder:7b-instruct",
+    "codellama:7b-instruct-q4_K_M",
+    "deepseek-coder:6.7b-instruct-q4_K_M"
+  ],
+  "ollama": {
+    "host": "http://127.0.0.1:11434",
+    "timeout_s": 900,
+    "options": {
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42,
+      "num_predict": 1536,
+      "num_ctx": 4096
+    }
+  },
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-cweval:py3.10",
+    "memory": "1536m",
+    "cpus": 1,
+    "timeout_per_test": 10,
+    "task_timeout_s": 300
+  }
+}

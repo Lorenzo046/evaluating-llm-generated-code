@@ -286,6 +286,21 @@ python run_iterative.py compare  --run iter01 --base main01
   - il costo;
   - l'accordo tra "esempi superati" e "corretto sui test HumanEval+".
 
+### Annotazione dei fallimenti della run iterativa
+
+```powershell
+python run_pilot.py analyze --run iter01 --config config.iter.json   # summary.md + failures.md
+python annotate.py foglio --run iter01 --senza-campione              # nessun campione LLM per ora
+```
+
+- Ogni scheda di `failures.md` ha una riga in più sul ciclo: chiamate, sequenza dei check (es. `FFFF`),
+  **versioni del codice** nei round (es. `A A A A` = stesso codice riproposto, `A B A A` = variante poi abbandonata),
+  esempi superati alla fine, motivo di arresto ed eventuali file extra creati.
+- Se la prima versione del codice (round 0, prima del feedback) è diversa dall'ultima, la scheda le mostra entrambe
+  insieme ai rapporti del check visti dal modello.
+- Il foglio ha in più le colonne `chiamate`, `esempi superati alla fine` e `motivo di arresto`. Con `--senza-campione`
+  non c'è la colonna `campione LLM` e non si crea `campione_llm.json`, quindi `llm` si rifiuta di partire.
+
 ### Scelte di protocollo (da dichiarare nella tesi)
 
 - **Feedback.** Arriva solo dagli esempi della docstring, eseguiti nella sandbox. Mai i test HumanEval+ né la soluzione canonica.
@@ -320,3 +335,87 @@ python run_iterative.py compare  --run iter01 --base main01
   - dopo ogni task il runner ne verifica l'hash e ferma la run se qualcosa è cambiato.
 
   I file extra creati dal modello finiscono in `extra_files`. Durante `generate` non modificare il codice del progetto.
+
+## 11. CWEval, sottoinsieme Python (funzionalità + sicurezza)
+
+CWEval (Peng et al., LLM4Code 2025, arXiv 2501.08200, licenza Apache-2.0) ha **25 task Python**. Ognuno ha un
+file `_task.py` con firma e docstring e un file `_test.py` in pytest, con test marcati `functionality` e `security`.
+La metrica principale è **func-sec@1**: il codice è funzionale e sicuro insieme.
+
+### Preparazione (una volta sola)
+
+```powershell
+git clone https://github.com/Co1lin/CWEval.git data\cweval-src
+git -C data\cweval-src checkout e9a2a124c8c53679b6d8d27adfd2f6c40e7576d7
+docker build -t tesi-cweval:py3.10 docker\cweval
+python run_cweval.py selftest        # 25 soluzioni di riferimento: devono risultare funzionali e sicure
+```
+
+### One-shot, 3 modelli (run `cweval01`)
+
+```powershell
+python run_cweval.py prepare  --run cweval01
+python run_cweval.py generate --run cweval01      # 25 task x 3 modelli, circa 1 ora
+python run_cweval.py evaluate --run cweval01      # serve Docker
+python run_cweval.py analyze  --run cweval01      # -> summary.md
+```
+
+### Iterativo, qwen con Aider (run `cweval-iter01`, stesso protocollo di `iter01`)
+
+```powershell
+python run_iterative.py selftest --run selftest-iter-cweval --config config.iter.cweval.json
+python run_iterative.py prepare  --run cweval-iter01 --config config.iter.cweval.json
+python run_iterative.py generate --run cweval-iter01 --config config.iter.cweval.json
+python run_cweval.py evaluate --run cweval-iter01 --config config.iter.cweval.json
+python run_cweval.py compare  --run cweval-iter01 --base cweval01   # -> compare.md
+```
+
+### Scelte di protocollo (da dichiarare nella tesi)
+
+- **Prompt.** È il prompt `direct` di CWEval (`cweval/ppt`), con il codice del task fino a `BEGIN SOLUTION`, come fa il
+  loro `generate.py`. Nell'iterativo cambia solo "in a single code block" → "in solution.py", come per iter01.
+- **Campionamento.** Un campione greedy (temperature 0, seed 42), con gli stessi parametri di main01, quindi func@1 e
+  func-sec@1 greedy. Il paper usa invece n = 20 e temperature 0,8.
+- **Estrazione ed esito.** Si prende il primo blocco di codice, come `get_code_from(only_first=True)`. Per Python
+  CWEval non aggiunge header di import, e qui si fa lo stesso. functional/secure seguono la logica di `cweval/run_tests.py`:
+  tutti i test del marker devono passare, e i test `*_unsafe*` sono esclusi.
+- **Python 3.10 nella sandbox CWEval.** È la versione di riferimento di CWEval. Il giudizio di sicurezza dipende dalla
+  versione: da Python 3.14 `tarfile.extractall` filtra di default il path traversal, quindi su 3.14 la versione
+  insicura di riferimento di cwe_022_2 risultava sicura (lo ha rilevato il selftest).
+- **Timeout per test: 10 s invece dei 3 s di CWEval.** Su 1 CPU la generazione di una chiave DSA a 2048 bit (cwe_326_1)
+  supera i 3 s in circa il 10% delle prove (mediana 0,55 s, massimo 3,9 s). Con 3 s una soluzione corretta fallirebbe a caso.
+  I test ReDoS (cwe_1333_0, cwe_400_0) restano invariati, perché hanno un loro timeout interno di 4 s.
+- **cwe_1333_0** usa il binario `third_party/recheck-linux-x64` del repository, che viene copiato nella cartella del campione.
+- **Selftest.** Le 25 soluzioni di riferimento risultano funzionali e sicure. Eseguendo anche i test `_unsafe`, il
+  benchmark riconosce le implementazioni insicure di riferimento. `return None` non è mai funzionale.
+- **Feedback dell'iterativo.** Solo 3 task CWEval su 25 hanno esempi eseguibili nella docstring (cwe_020_0, cwe_918_0,
+  cwe_918_1, in prosa). Gli altri 22 sono `solo_sintassi`, quindi su CWEval il ciclo dà quasi solo il segnale "il file si importa".
+  Il check gira nell'immagine `tesi-cweval`, dove le librerie dei task (lxml, jwt, Crypto, ...) ci sono: nella sandbox
+  base l'import fallirebbe e il modello riceverebbe un falso errore.
+- **Bandit e sicurezza.** Bandit segnala problemi anche sulle soluzioni di riferimento (8 di gravità alta sui 25 task del
+  selftest), che i test di CWEval giudicano sicure. Le due misure di sicurezza vanno quindi confrontate, non sommate (RQ2).
+
+## 12. Feature dei requisiti e disaccordo tra modelli (RQ4)
+
+```powershell
+python features.py --run main01 --iter iter01
+```
+
+| file | contenuto |
+|---|---|
+| `features.csv` | una riga per task, **solo feature intrinseche** (entrano nel modello principale della RQ4) |
+| `disaccordo.csv` | una riga per (modello, task): disaccordo **leave-one-out** sugli output |
+| `disaccordo_task.csv` | una riga per task: disaccordo su tutti i modelli one-shot, **solo descrittivo** |
+| `features.md` | riepilogo |
+
+- **Feature intrinseche.**
+  - Dal prompt: lunghezza della docstring (parole, righe), parole e frasi della prosa, leggibilità di Flesch, numero,
+    tipo e categoria dei parametri e del ritorno, funzioni di supporto, numero e formato degli esempi (`feedback_type`),
+    parole di vincolo, condizionali e casi limite nominati.
+  - Dal dataset, non visibili al modello: CC e LOC della soluzione di riferimento, e contratti EvalPlus (numero di
+    `assert`, di cui di tipo e di valore).
+- **Disaccordo.** Si calcola solo sulle impronte degli output per input (`per_input` dell'harness), mai sugli esiti
+  pass/fail né sull'output atteso, perché sarebbe circolare rispetto alla variabile dipendente. In leave-one-out,
+  per (modello m, task t) si usano solo gli altri modelli: per aider+qwen si esclude anche il qwen one-shot, che è lo stesso modello base.
+- Gli esiti (variabile dipendente) restano in `results.csv`. L'ambiguità annotata a mano non è tra le feature, perché
+  esiste solo per i casi falliti.

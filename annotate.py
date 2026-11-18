@@ -19,6 +19,7 @@ solo sul campione di quel turno.
 
 Esempi:
   python annotate.py foglio --run main01
+  python annotate.py foglio --run iter01 --senza-campione   # run iterativa: colonne del ciclo, nessun campione
   python annotate.py llm --run main01 --model gemma3:12b
   python annotate.py kappa --run main01
   python annotate.py stato --run main01
@@ -67,6 +68,8 @@ COLUMNS = [
     ("etichetta principale", 18), ("etichetta secondaria", 18), ("ambiguità requisito", 18), ("nota", 50),
 ]
 EDITABLE = {"etichetta principale", "etichetta secondaria", "ambiguità requisito", "nota"}
+# Colonne in più per le run della configurazione iterativa (run_iterative.py), da iterative.csv.
+ITER_COLUMNS = [("chiamate", 10), ("esempi superati alla fine", 16), ("motivo di arresto", 17)]
 
 LLM_OPTIONS = {"temperature": 0, "top_p": 1, "seed": 42, "num_predict": 400, "num_ctx": 8192}
 
@@ -85,6 +88,15 @@ def failures(run: str) -> list[dict]:
     for i, r in enumerate(rows, 1):
         r["n"] = i
     return rows
+
+
+def iterative_info(run: str) -> dict[str, dict] | None:
+    """Dati del ciclo per task, se la run è della configurazione iterativa (ha iterative.csv)."""
+    path = ROOT / "runs" / run / "iterative.csv"
+    if not path.exists():
+        return None
+    with open(path, encoding="utf-8") as f:
+        return {r["task_id"]: r for r in csv.DictReader(f)}
 
 
 def key(r: dict) -> str:
@@ -245,45 +257,62 @@ def cmd_foglio(args) -> None:
         print(f"Versione precedente salvata come {backup.name}")
 
     rows = failures(args.run)
-    chosen = sample(rows)
-    (d / "campione_llm.json").write_text(json.dumps({
-        "quota": SAMPLE_SHARE, "seme": SAMPLE_SEED, "n_fallimenti": len(rows),
-        "campione": sorted(chosen),
-    }, indent=2, ensure_ascii=False), encoding="utf-8")
+    it = iterative_info(args.run)
+    if args.senza_campione:
+        # nessun campione LLM finché non si decide come proseguire con l'accordo
+        chosen = set()
+    else:
+        chosen = sample(rows)
+        (d / "campione_llm.json").write_text(json.dumps({
+            "quota": SAMPLE_SHARE, "seme": SAMPLE_SEED, "n_fallimenti": len(rows),
+            "campione": sorted(chosen),
+        }, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    # le colonne del ciclo iterativo vanno dopo quelle dell'esito; "campione LLM" solo se c'è un campione
+    cols = (COLUMNS[:10] + (ITER_COLUMNS if it else [])
+            + ([] if args.senza_campione else [("campione LLM", 12)]) + COLUMNS[11:])
+    names = [c for c, _ in cols]
 
     wb = Workbook()
     ws = wb.active
     ws.title = "Annotazione"
-    ws.append([c for c, _ in COLUMNS])
+    ws.append(names)
     for r in rows:
-        ws.append([
-            r["n"], r["model"], r["task_id"], r["outcome"], r["failure_kind"],
-            f"{r['total_passed']}/{r['n_total']}", "sì" if r["done_reason"] == "length" else "",
-            short(r["first_fail_input"]), short(r["first_fail_expected"]), short(r["first_fail_got"]),
-            "sì" if key(r) in chosen else "", "", "", "", "",
-        ])
+        vals = {
+            "n": r["n"], "modello": r["model"], "task": r["task_id"], "esito": r["outcome"],
+            "tipo automatico": r["failure_kind"], "test superati": f"{r['total_passed']}/{r['n_total']}",
+            "troncata": "sì" if r["done_reason"] == "length" else "",
+            "primo input fallito": short(r["first_fail_input"]), "atteso": short(r["first_fail_expected"]),
+            "ottenuto / errore": short(r["first_fail_got"]), "campione LLM": "sì" if key(r) in chosen else "",
+        }
+        if it:
+            g = it.get(r["task_id"], {})
+            ok = {"True": "sì", "False": "no"}.get(g.get("final_examples_ok"), "")
+            if ok and g.get("feedback_type") == "solo_sintassi":
+                ok += " (solo sintassi)"
+            vals.update({"chiamate": int(g["n_llm_calls"]) if g.get("n_llm_calls") else "",
+                         "esempi superati alla fine": ok, "motivo di arresto": g.get("stop_reason", "")})
+        ws.append([vals.get(n, "") for n in names])
 
     # aspetto: intestazione in grassetto, colonne da compilare evidenziate, riquadri bloccati
     edit_fill = PatternFill("solid", fgColor="FFF2CC")
     llm_fill = PatternFill("solid", fgColor="DDEBF7")
-    for j, (name, width) in enumerate(COLUMNS, 1):
+    wrap = {"primo input fallito", "atteso", "ottenuto / errore", "nota"}
+    for j, (name, width) in enumerate(cols, 1):
         col = ws.cell(row=1, column=j).column_letter
         ws.column_dimensions[col].width = width
         ws.cell(row=1, column=j).font = Font(bold=True)
-        if name in EDITABLE:
-            for i in range(2, len(rows) + 2):
-                ws.cell(row=i, column=j).fill = edit_fill
-    sample_col = [c for c, _ in COLUMNS].index("campione LLM") + 1
-    for i in range(2, len(rows) + 2):
-        if ws.cell(row=i, column=sample_col).value:
-            ws.cell(row=i, column=sample_col).fill = llm_fill
-        for j in range(1, len(COLUMNS) + 1):
-            ws.cell(row=i, column=j).alignment = Alignment(vertical="top", wrap_text=j in (8, 9, 10, 15))
+        for i in range(2, len(rows) + 2):
+            c = ws.cell(row=i, column=j)
+            c.alignment = Alignment(vertical="top", wrap_text=name in wrap)
+            if name in EDITABLE:
+                c.fill = edit_fill
+            elif name == "campione LLM" and c.value:
+                c.fill = llm_fill
     ws.freeze_panes = "D2"
     ws.auto_filter.ref = ws.dimensions
 
     # menu a tendina
-    names = [c for c, _ in COLUMNS]
     last = len(rows) + 1
     for colname, values in (("etichetta principale", LABELS), ("etichetta secondaria", LABELS),
                             ("ambiguità requisito", AMBIGUITY)):
@@ -298,7 +327,10 @@ def cmd_foglio(args) -> None:
     wb.save(out)
     by_model = Counter(r["model"] for r in rows)
     print(f"{out}\n  {len(rows)} fallimenti da annotare: " + ", ".join(f"{m} {n}" for m, n in sorted(by_model.items())))
-    print(f"  campione per l'annotatore LLM: {len(chosen)} righe (colonna 'campione LLM' = sì)")
+    if args.senza_campione:
+        print("  nessun campione LLM (--senza-campione)")
+    else:
+        print(f"  campione per l'annotatore LLM: {len(chosen)} righe (colonna 'campione LLM' = sì)")
 
 
 def read_human(run: str) -> dict[str, dict]:
@@ -616,6 +648,8 @@ def main() -> None:
     ap.add_argument("--turno", type=int, help="turno di accordo (default 1: i file in annotation/)")
     ap.add_argument("--congelate", action="store_true", help="kappa: usa le etichette umane congelate del turno")
     ap.add_argument("--mostra", action="store_true", help="disaccordo: rende visibile la colonna")
+    ap.add_argument("--senza-campione", action="store_true",
+                    help="foglio: nessun campione per l'annotatore LLM (es. iter01, in attesa del relatore)")
     args = ap.parse_args()
     {"foglio": cmd_foglio, "llm": cmd_llm, "kappa": cmd_kappa, "stato": cmd_stato,
      "congela": cmd_congela, "campione": cmd_campione, "disaccordo": cmd_disaccordo}[args.comando](args)

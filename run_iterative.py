@@ -18,6 +18,12 @@ Esempi:
   python run_iterative.py generate --run iter-pilot01
   python run_pilot.py evaluate --run iter-pilot01 --config config.iter.json
   python run_iterative.py compare  --run iter-pilot01 --base main01
+
+CWEval (config con sezione `benchmark`): stesso protocollo, valutazione con run_cweval.py:
+  python run_iterative.py prepare  --run cweval-iter01 --config config.iter.cweval.json
+  python run_iterative.py generate --run cweval-iter01 --config config.iter.cweval.json
+  python run_cweval.py evaluate --run cweval-iter01 --config config.iter.cweval.json
+  python run_cweval.py compare  --run cweval-iter01 --base cweval01
 """
 from __future__ import annotations
 
@@ -51,7 +57,8 @@ AIDER_STOP_WARNING = "reflections allowed, stopping"
 # Il comando di test che il modello vede contiene il percorso assoluto del checker e, con --yes-always,
 # Aider accetterebbe di modificare anche un file indicato con un percorso assoluto: nel selftest il
 # modello ha davvero provato a "sistemare" check_examples.py invece della soluzione.
-PROTECTED = ["check_examples.py", "run_iterative.py", "run_pilot.py", "pilot/examples.py",
+PROTECTED = ["check_examples.py", "run_iterative.py", "run_pilot.py", "run_cweval.py", "pilot/cweval.py",
+             "pilot/cweval_harness.py", "pilot/examples.py",
              "pilot/examples_harness.py", "pilot/sandbox.py", "pilot/harness.py", "pilot/manifest.py",
              "pilot/dataset.py", "pilot/extract.py"]
 AIDER_FILES = {".aider.tags.cache.v4", ".aider.tags.cache.v3"}
@@ -148,6 +155,44 @@ class OllamaProxy:
             h.wfile.write(data)
 
 
+# --------------------------------------------------------------------------- benchmark
+def is_cweval(cfg: dict) -> bool:
+    """Config CWEval (sezione `benchmark`) invece di HumanEval+ (sezione `dataset`)."""
+    return "benchmark" in cfg
+
+
+def all_tasks(cfg: dict) -> dict[str, dict]:
+    if is_cweval(cfg):
+        from pilot import cweval
+        return cweval.load_tasks(cfg["benchmark"], ROOT)
+    return dataset.load(dataset.download(cfg["dataset"], ROOT / "data"))
+
+
+def load_tasks(cfg: dict, rd: Path) -> tuple[dict, list[str]]:
+    """Task e selezione della run (tasks.json). Per CWEval: tutti i task del sottoinsieme."""
+    if not is_cweval(cfg):
+        return get_tasks(cfg, rd)
+    tasks = all_tasks(cfg)
+    sel = rd / "tasks.json"
+    if sel.exists():
+        ids = json.loads(sel.read_text(encoding="utf-8"))
+    else:
+        ids = list(tasks)
+        sel.write_text(json.dumps(ids, indent=2), encoding="utf-8")
+    return tasks, ids
+
+
+def task_key(tid: str):
+    """Ordinamento dei task: numerico per HumanEval/N, alfabetico per CWEval/py/cwe_XXX_N."""
+    tail = tid.rsplit("/", 1)[-1]
+    return (0, int(tail), "") if tail.isdigit() else (1, 0, tail)
+
+
+def reference_code(task: dict) -> str:
+    """Soluzione di riferimento (solo per l'autoverifica del checker, mai nel feedback)."""
+    return task["reference"] if "reference" in task else task["prompt"] + task["canonical_solution"]
+
+
 # --------------------------------------------------------------------------- configurazione
 def it_cfg(cfg: dict) -> dict:
     return cfg["iterative"]
@@ -205,15 +250,19 @@ def cmd_prepare(cfg, args):
     rd = run_dir(args)
     if args.tasks_from and not (rd / "tasks.json").exists():
         shutil.copy(ROOT / "runs" / args.tasks_from / "tasks.json", rd / "tasks.json")
-    tasks, ids = get_tasks(cfg, rd)
+    tasks, ids = load_tasks(cfg, rd)
     shutil.copy(args.config, rd / "config.used.json")
     manifest.update(rd, "environment", manifest.env_snapshot(rd))
-    path = dataset.download(cfg["dataset"], ROOT / "data")
-    manifest.update(rd, "dataset", {
-        **{k: cfg["dataset"][k] for k in ("name", "version", "url", "seed", "n_tasks", "exclude")},
-        "sha256_verified": dataset.sha256_file(path), "n_available": len(tasks),
-        "tasks_from": args.tasks_from, "selected": ids,
-    })
+    if is_cweval(cfg):
+        manifest.update(rd, "benchmark", {**cfg["benchmark"], "n_tasks": len(ids), "selected": ids,
+                                          "tasks_sha256": {t: tasks[t]["sha256"] for t in ids}})
+    else:
+        path = dataset.download(cfg["dataset"], ROOT / "data")
+        manifest.update(rd, "dataset", {
+            **{k: cfg["dataset"][k] for k in ("name", "version", "url", "seed", "n_tasks", "exclude")},
+            "sha256_verified": dataset.sha256_file(path), "n_available": len(tasks),
+            "tasks_from": args.tasks_from, "selected": ids,
+        })
 
     py = str(aider_python(cfg))
     if not Path(py).exists():
@@ -412,7 +461,7 @@ def write_iter_csv(rd: Path, label: str) -> Path:
                      "prompt_eval_count": g["prompt_eval_count"], "eval_count": g["eval_count"],
                      "checks_ok_seq": "".join("P" if c["ok"] else "F" for c in it["checks"]),
                      **{k: it.get(k) for k in ITER_FIELDS if k in it}})
-    rows.sort(key=lambda r: int(r["task_id"].split("/")[1]))
+    rows.sort(key=lambda r: task_key(r["task_id"]))
     out = rd / "iterative.csv"
     with open(out, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=ITER_FIELDS)
@@ -425,7 +474,7 @@ def cmd_generate(cfg, args):
     rd = run_dir(args)
     if not (rd / "manifest.json").exists() or "iterative" not in manifest.read(rd):
         sys.exit(f"Prima esegui: python run_iterative.py prepare --run {args.run}")
-    tasks, ids = get_tasks(cfg, rd)
+    tasks, ids = load_tasks(cfg, rd)
     if args.limit:
         ids = ids[:args.limit]
     model = cfg["models"][0]
@@ -508,7 +557,7 @@ def cmd_compare(cfg, args):
     for p in (rd / "generations" / slug(label)).glob("*.json"):
         g = json.loads(p.read_text(encoding="utf-8"))
         gens[g["task_id"]] = g
-    ids = [t for t in sorted(it_rows, key=lambda t: int(t.split("/")[1])) if t in base_rows]
+    ids = [t for t in sorted(it_rows, key=task_key) if t in base_rows]
     missing = sorted(set(it_rows) - set(base_rows))
 
     def ok(r):
@@ -585,7 +634,7 @@ def cmd_selftest(cfg, args):
     import run_pilot
 
     ic = it_cfg(cfg)
-    tasks = dataset.load(dataset.download(cfg["dataset"], ROOT / "data"))
+    tasks = all_tasks(cfg)
     pick = args.tasks or ic["selftest_tasks"]
     rd = run_dir(args)
     problems = []
@@ -594,7 +643,7 @@ def cmd_selftest(cfg, args):
         t = tasks[tid]
         spec = check_examples.build_spec(t, cfg["sandbox"], ic["per_example_timeout_s"])
         for name, code, want_ok in [
-            ("riferimento", t["prompt"] + t["canonical_solution"], True),
+            ("riferimento", reference_code(t), True),
             ("return None", t["prompt"] + "    return None\n", spec["feedback_type"] == "solo_sintassi"),
             ("sintassi", t["prompt"] + "    return (\n", False),
         ]:
@@ -637,11 +686,19 @@ def cmd_selftest(cfg, args):
         if g["status"] != "ok":
             problems.append(f"{tid}: generazione in errore: {g.get('error')}")
     args.models, args.unsafe_local = [label], False
-    run_pilot.cmd_evaluate(cfg, args)
-    with open(rd / "results.csv", encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            if r["outcome"] == "invalid" or r["extract_status"] != "ok":
-                problems.append(f"{r['task_id']}: evaluate -> {r['outcome']} / {r['extract_status']}")
+    if is_cweval(cfg):
+        import run_cweval
+        run_cweval.cmd_evaluate(cfg, args)
+        with open(rd / "results.csv", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if not r["n_functionality"] or not r["extract_method"]:
+                    problems.append(f"{r['task_id']}: evaluate CWEval non valido: {r['first_error']}")
+    else:
+        run_pilot.cmd_evaluate(cfg, args)
+        with open(rd / "results.csv", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r["outcome"] == "invalid" or r["extract_status"] != "ok":
+                    problems.append(f"{r['task_id']}: evaluate -> {r['outcome']} / {r['extract_status']}")
     if problems:
         print("\nAUTOVERIFICA ITERATIVA FALLITA:\n  " + "\n  ".join(problems))
         sys.exit(1)

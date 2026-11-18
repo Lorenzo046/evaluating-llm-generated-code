@@ -1,0 +1,11 @@
+# Pacchetti necessari ai test Python di CWEval (da requirements/core.txt del repository, commit e9a2a12),
+# senza quelli che servono solo alla loro pipeline (fire, natsort, docker, numpy, p_tqdm, pytest-xdist).
+pytest
+pytest-timeout
+wrapt_timeout_decorator
+requests
+lxml
+pyyaml
+PyJWT
+argon2-cffi
+pycryptodome

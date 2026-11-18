@@ -357,6 +357,9 @@ def cmd_analyze(cfg, args):
         sdir = rd / "eval" / slug(r["model"]) / slug(r["task_id"])
         code_p = sdir / "candidate.py"
         req = tasks[r["task_id"]]["prompt"].strip()
+        extra = iterative_card(rd, r)
+        code_title = ("Ultima versione del codice (valutata)" if any("Prima versione" in x for x in extra)
+                      else "Codice generato")
         fl += [f"## {r['task_id']} — {r['model']} — {r['outcome']} ({r['failure_kind']})", "",
                f"- test superati: {r['total_passed']}/{r['n_total']} "
                f"(base {r['base_passed']}/{r['n_base']}, plus {r['plus_passed']}/{r['n_plus']})",
@@ -366,12 +369,51 @@ def cmd_analyze(cfg, args):
                if r["first_fail_input"] else f"- errore: `{r['first_fail_got']}`",
                f"- note: `[ ]` causa: ______  (requisito ambiguo / caso limite / logica / formato / altro)",
                "", "<details><summary>Requisito</summary>\n", "```python", req, "```", "</details>", "",
-               "<details><summary>Codice generato</summary>\n", "```python",
+               *extra,
+               f"<details><summary>{code_title}</summary>\n", "```python",
                code_p.read_text(encoding="utf-8").strip() if code_p.exists() else "(nessun codice)",
                "```", "</details>", ""]
     (rd / "failures.md").write_text("\n".join(fl), encoding="utf-8")
     print("\n".join(lines))
     print(f"\n-> {rd / 'summary.md'}\n-> {rd / 'failures.md'}")
+
+
+def iterative_card(rd: Path, r: dict) -> list[str]:
+    """Righe in più della scheda per la configurazione iterativa (run_iterative.py): dati del ciclo e,
+    se diversa dall'ultima, la prima versione del codice scritta dal modello (round 0, prima di ogni
+    feedback). Per le run one-shot non aggiunge niente."""
+    gen_p = rd / "generations" / slug(r["model"]) / f"{slug(r['task_id'])}.json"
+    if not gen_p.exists():
+        return []
+    it = json.loads(gen_p.read_text(encoding="utf-8")).get("iterative")
+    if not it:
+        return []
+    seq = "".join("P" if c["ok"] else "F" for c in it["checks"]) or "–"
+    final_ok = "sì" if it["final_examples_ok"] else "no"
+    if it["feedback_type"] == "solo_sintassi":
+        final_ok += " (solo sintassi: nessun esempio eseguibile)"
+    tdir = rd / "aider" / slug(r["task_id"])
+    # versioni del codice nei round, in lettere: "A A A A" = il modello ripropone sempre lo stesso codice
+    versions = ""
+    checks_p = tdir / "checks.jsonl"
+    if checks_p.exists():
+        shas = [json.loads(l)["code_sha256"] for l in checks_p.read_text(encoding="utf-8").splitlines() if l.strip()]
+        letters = {h: chr(65 + i) for i, h in enumerate(dict.fromkeys(shas))}
+        versions = f", versioni del codice `{' '.join(letters[h] for h in shas)}` ({len(letters)} distinte)"
+    out = [f"- ciclo: {it['n_llm_calls']} chiamate ({it['n_corrections']} correzioni), check `{seq}`{versions}, "
+           f"esempi superati alla fine: {final_ok}, motivo di arresto: `{it['stop_reason']}`"
+           + (f", file extra creati: {', '.join(it['extra_files'])}" if it.get("extra_files") else ""), ""]
+    first_p, last_p = tdir / "checks" / "00" / "candidate.py", tdir / "work" / "solution.py"
+    if first_p.exists() and last_p.exists():
+        first = first_p.read_text(encoding="utf-8").strip()
+        if first != last_p.read_text(encoding="utf-8").strip():
+            out += ["<details><summary>Prima versione del codice (round 0, prima del feedback)</summary>\n",
+                    "```python", first, "```", "</details>", "",
+                    "<details><summary>Rapporti del check mostrati al modello</summary>\n", "```"]
+            for rep in sorted((tdir / "checks").glob("[0-9][0-9]/report.txt")):
+                out += [f"# round {rep.parent.name}", rep.read_text(encoding="utf-8").strip(), ""]
+            out += ["```", "</details>", ""]
+    return out
 
 
 def cmd_selftest(cfg, args):
