@@ -48,7 +48,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
 import check_examples  # noqa: E402
-from pilot import dataset, manifest  # noqa: E402
+from pilot import dataset, manifest, sandbox  # noqa: E402
 from pilot.llm import Ollama, OllamaError  # noqa: E402
 from run_pilot import get_tasks, load_config, run_dir, slug  # noqa: E402
 
@@ -474,6 +474,8 @@ def cmd_generate(cfg, args):
     rd = run_dir(args)
     if not (rd / "manifest.json").exists() or "iterative" not in manifest.read(rd):
         sys.exit(f"Prima esegui: python run_iterative.py prepare --run {args.run}")
+    # il feedback degli esempi gira nella sandbox: senza Docker il ciclo non darebbe nessun feedback
+    sandbox.require_docker(cfg["sandbox"]["image"])
     tasks, ids = load_tasks(cfg, rd)
     if args.limit:
         ids = ids[:args.limit]

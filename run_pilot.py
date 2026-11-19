@@ -184,6 +184,7 @@ def cmd_evaluate(cfg, args):
         sb["backend"] = "local"
         print("ATTENZIONE: sandbox locale NON isolata. Usala solo per il debug con __canonical__/__null__.")
     if sb["backend"] == "docker":
+        sandbox.require_docker(sb["image"])  # prima di toccare qualsiasi campione
         manifest.update(rd, "sandbox", {**sb, **sandbox.docker_info(sb["image"])})
     else:
         manifest.update(rd, "sandbox", sb)

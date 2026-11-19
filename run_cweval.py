@@ -180,6 +180,7 @@ def cmd_evaluate(cfg, args):
     tasks = tasks_of(cfg)
     ids = json.loads((rd / "tasks.json").read_text(encoding="utf-8"))
     sb = dict(cfg["sandbox"])
+    sandbox.require_docker(sb["image"])  # prima di toccare qualsiasi campione
     manifest.update(rd, "sandbox", {**sb, **sandbox.docker_info(sb["image"])})
     manifest.update(rd, "evaluation", {
         "harness_sha256": manifest.file_sha(HARNESS),

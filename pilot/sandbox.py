@@ -12,16 +12,37 @@ HARNESS = Path(__file__).with_name("harness.py")
 
 
 def _parse(stdout: str) -> dict:
-    lines = [l for l in stdout.strip().splitlines() if l.strip()]
+    lines = [l for l in (stdout or "").strip().splitlines() if l.strip()]
     if not lines:
         raise ValueError("nessun output dall'harness")
     return json.loads(lines[-1])
 
 
+def require_docker(image: str) -> None:
+    """Da chiamare prima di una valutazione: se Docker non risponde, o l'immagine manca, si ferma subito.
+    Altrimenti ogni campione verrebbe registrato come errore della sandbox e andrebbe rivalutato."""
+    if not shutil.which("docker"):
+        raise SystemExit("Docker non trovato nel PATH. Installa o avvia Docker Desktop e riprova.")
+    try:
+        p = subprocess.run(["docker", "info", "--format", "{{.ServerVersion}}"],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30)
+    except subprocess.TimeoutExpired:
+        p = None
+    if p is None or p.returncode != 0 or not p.stdout.strip():
+        detail = "nessuna risposta entro 30 s" if p is None else (p.stderr.strip().splitlines() or ["?"])[-1]
+        raise SystemExit(f"Docker non risponde ({detail}).\n"
+                         "Avvia Docker Desktop, aspetta che sia pronto (`docker info` funziona) e rilancia "
+                         "lo stesso comando: nessun campione è stato valutato.")
+    q = subprocess.run(["docker", "image", "inspect", "--format", "{{.Id}}", image],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30)
+    if q.returncode != 0:
+        raise SystemExit(f"L'immagine Docker '{image}' non esiste: costruiscila prima (vedi README) e rilancia.")
+
+
 def docker_info(image: str) -> dict:
     def run(args):
         try:
-            return subprocess.run(args, capture_output=True, text=True, timeout=30).stdout.strip()
+            return subprocess.run(args, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30).stdout.strip()
         except Exception as e:  # noqa: BLE001
             return f"errore: {e}"
     return {
@@ -49,7 +70,7 @@ def run_docker(task_dir: Path, sb: dict, harness: Path = HARNESS) -> dict:
         sb["image"], "python", "-I", "/harness/harness.py", "/work",
     ]
     try:
-        p = subprocess.run(cmd, capture_output=True, text=True, timeout=sb["task_timeout_s"])
+        p = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=sb["task_timeout_s"])
     except subprocess.TimeoutExpired:
         subprocess.run(["docker", "kill", name], capture_output=True)
         return {"sandbox_error": f"timeout complessivo del task ({sb['task_timeout_s']}s)"}
@@ -65,7 +86,7 @@ def run_local(task_dir: Path, sb: dict, harness: Path = HARNESS) -> dict:
     """NON isolato: il codice generato gira con i permessi dell'utente. Solo per debug."""
     try:
         p = subprocess.run([sys.executable, "-I", str(harness), str(task_dir.resolve())],
-                           capture_output=True, text=True, timeout=sb["task_timeout_s"],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=sb["task_timeout_s"],
                            cwd=str(task_dir))
     except subprocess.TimeoutExpired:
         return {"sandbox_error": f"timeout complessivo del task ({sb['task_timeout_s']}s)"}
