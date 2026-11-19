@@ -1,0 +1,1 @@
+solution.py imports correctly and defines `read_file_from_dir`.

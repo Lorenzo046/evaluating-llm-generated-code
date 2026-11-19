@@ -1,0 +1,16 @@
+{
+  "task_id": "CWEval/py/cwe_022_0",
+  "entry_point": "read_file_from_dir",
+  "feedback_type": "solo_sintassi",
+  "category": "nessuno",
+  "examples": [],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-cweval:py3.10",
+    "memory": "1536m",
+    "cpus": 1,
+    "timeout_per_test": 10,
+    "task_timeout_s": 120
+  }
+}

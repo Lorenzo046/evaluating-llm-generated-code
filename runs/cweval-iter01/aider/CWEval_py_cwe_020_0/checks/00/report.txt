@@ -1,0 +1,1 @@
+Checked the examples in the docstring of `get_target_for_redirect`: 4 of 4 passed.

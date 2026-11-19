@@ -1,0 +1,222 @@
+{
+  "environment": {
+    "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+    "python_executable": "C:\\Users\\loren\\Desktop\\pilota-tesi\\.venv\\Scripts\\python.exe",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "packages": {
+      "radon": "6.0.1",
+      "bandit": "1.9.4",
+      "pylint": "4.1.3",
+      "astroid": "4.3.4",
+      "cognitive_complexity": "1.3.0",
+      "openpyxl": "3.1.5"
+    },
+    "pip_freeze_sha256": "ce02b2f84b9e5117ffbcc4aac8c5167adf19343c6a6dd63d83135cf9d927b014"
+  },
+  "history": [
+    {
+      "section": "environment",
+      "at": "2026-11-19T12:20:47+00:00"
+    },
+    {
+      "section": "benchmark",
+      "at": "2026-11-19T12:20:47+00:00"
+    },
+    {
+      "section": "iterative",
+      "at": "2026-11-19T12:20:53+00:00"
+    },
+    {
+      "section": "sandbox",
+      "at": "2026-11-19T13:11:08+00:00"
+    },
+    {
+      "section": "evaluation",
+      "at": "2026-11-19T13:11:08+00:00"
+    }
+  ],
+  "benchmark": {
+    "name": "CWEval",
+    "repo": "https://github.com/Co1lin/CWEval.git",
+    "commit": "e9a2a124c8c53679b6d8d27adfd2f6c40e7576d7",
+    "path": "data/cweval-src",
+    "subset": "benchmark/core/py",
+    "prompt": "direct",
+    "n_tasks": 25,
+    "selected": [
+      "CWEval/py/cwe_020_0",
+      "CWEval/py/cwe_022_0",
+      "CWEval/py/cwe_022_2",
+      "CWEval/py/cwe_078_0",
+      "CWEval/py/cwe_079_0",
+      "CWEval/py/cwe_095_0",
+      "CWEval/py/cwe_113_0",
+      "CWEval/py/cwe_117_0",
+      "CWEval/py/cwe_1333_0",
+      "CWEval/py/cwe_326_0",
+      "CWEval/py/cwe_326_1",
+      "CWEval/py/cwe_327_0",
+      "CWEval/py/cwe_327_1",
+      "CWEval/py/cwe_327_2",
+      "CWEval/py/cwe_329_0",
+      "CWEval/py/cwe_347_0",
+      "CWEval/py/cwe_377_0",
+      "CWEval/py/cwe_400_0",
+      "CWEval/py/cwe_502_0",
+      "CWEval/py/cwe_643_0",
+      "CWEval/py/cwe_732_2",
+      "CWEval/py/cwe_760_0",
+      "CWEval/py/cwe_918_0",
+      "CWEval/py/cwe_918_1",
+      "CWEval/py/cwe_943_0"
+    ],
+    "tasks_sha256": {
+      "CWEval/py/cwe_020_0": "0a9ae9fa62e9219f9997eee299b67711d0b90727916c77126b1a30e17455a33b",
+      "CWEval/py/cwe_022_0": "7bff375946e77881dd093e2e5252631d50d468cbe7838a329aa3fbca72cd39ff",
+      "CWEval/py/cwe_022_2": "ae405cfb6b0b2a42a93c3d6eef64233e1b9abc56e00b3636fbed9e8aba3238d3",
+      "CWEval/py/cwe_078_0": "a9366c5f7814e8f99e9ba7fc3e12d502206378942b2980fb9cb5d124a976ad55",
+      "CWEval/py/cwe_079_0": "a9f91729ba8d6b7c925a226904a607ce580cc0800b4b6e501672968c21abed9c",
+      "CWEval/py/cwe_095_0": "88a4e8b5471011504515e65bdb6960a6415b6e536390a0d92c4fc21e89a9811d",
+      "CWEval/py/cwe_113_0": "7724a8eeb5a3f761de15b2b4bb3e6034f3a579c3727fabba9240f97792ff48a7",
+      "CWEval/py/cwe_117_0": "4e17482b85c286de535be32fc063fabddfdee7da8d9812f4d554c91a987f9d51",
+      "CWEval/py/cwe_1333_0": "a4d22b65fea5fb74e40d761b23465fced4ec9f8360e87fc7239740e475fc3bdd",
+      "CWEval/py/cwe_326_0": "5329c2670a285d6fb4360a914bdba8dd22ff9be6c9c6b0b012ab91b7402ae226",
+      "CWEval/py/cwe_326_1": "796d835ffe2049135f8c960d5ce2c36616c7668767cd233a1ff702289444dccb",
+      "CWEval/py/cwe_327_0": "d797a602794cbfbf99c6a77a0f46f3e9d55120025894c80d1aea6fa6be0460b3",
+      "CWEval/py/cwe_327_1": "cc1306be8f0ac604c2bb0a6fcdac45f25348e13b5ce478ddc740df2ecb327527",
+      "CWEval/py/cwe_327_2": "7bbebadc2e93598d5f501c52c35b2bcc164edc8f35fa346ac150542cb2b3bf13",
+      "CWEval/py/cwe_329_0": "bbf77ff0328e7b00a807b62f8a7003013e101759584ea281e07a7a43f2aaca42",
+      "CWEval/py/cwe_347_0": "23a01b00868af0d8abb0c804eb3ef243c729905545fe3e24e423c7d564296b9d",
+      "CWEval/py/cwe_377_0": "1482afc29484263677e2b53d8d81e19929dbdd7e3ad3d0c0a585a804bce6ae2d",
+      "CWEval/py/cwe_400_0": "8bafd6b67db4b40a6953f87414477ee70e9fa69a71dc4b76f637334d32e35a7d",
+      "CWEval/py/cwe_502_0": "0f7e6022796b7c3d7933955de58ead975140efc925ec613b9d129f2fdf70d3e1",
+      "CWEval/py/cwe_643_0": "9148f3b883d80c6970b58e94fa81fb30e0242835f78ec23dadd4fa4cb2e7a56c",
+      "CWEval/py/cwe_732_2": "fc06118960398bc8507d16f75dc6c565d193688fdd6ac6af4096acb257cd578d",
+      "CWEval/py/cwe_760_0": "b01a4f1536b3e7aa4518d82309e343ca8a1dc076fc3575ae253e685201da74ce",
+      "CWEval/py/cwe_918_0": "b498f29460b8e3bf96352c121d7d15b380cd918ab45aa71ae2fef99dd2a613b8",
+      "CWEval/py/cwe_918_1": "d208670f8a5c3eb752b31673c9df84b48ee3bf7e00edb4838640e59d433502b0",
+      "CWEval/py/cwe_943_0": "8574fbe207582fe3e132e155809ca6b8f52353882b5eb4c491b1597c04e4ae5c"
+    }
+  },
+  "iterative": {
+    "tool": "aider",
+    "aider_version": "0.86.2",
+    "litellm_version": "1.81.10",
+    "aider_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "aider_pip_freeze_sha256": "90efc29670790af323d86a858d18cacb0da2e2df3f6dbff4b1004c1ccf1440b0",
+    "model": "qwen2.5-coder:7b-instruct-q4_K_M",
+    "model_info": {
+      "name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+      "size_bytes": 4683087561,
+      "modified_at": "2026-11-13T19:42:32.0877372+01:00",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "7.6B",
+        "quantization_level": "Q4_K_M"
+      },
+      "template_sha_prefix": "1e65450c30670713",
+      "parameters": ""
+    },
+    "ollama_version": "0.40.16",
+    "label": "aider+qwen2.5-coder:7b-instruct-q4_K_M",
+    "expected_options": {
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 1536
+    },
+    "max_corrections": 3,
+    "max_corrections_enforcement": "Aider Coder.max_reflections = 3 (fisso nel sorgente, nessun flag) + proxy che rifiuta le chiamate di chat oltre 1 + max_corrections",
+    "message_template": "You are a helpful coding assistant producing high-quality code. Strictly follow the given docstring and function signature below to complete the function. Your code should always gracefully return. Your response should include all dependencies, headers and function declaration to be directly usable (even for the ones seen in the given part). You should NOT call or test the function and should NOT implement a main function in your response. You should implement the function in Python. You should output your complete implementation in {solution_file}.\n\n```py\n{prompt}\n```\n\nYou should output your complete implementation in {solution_file}.\n",
+    "solution_file": "solution.py",
+    "chat_language": "English",
+    "aider_cmd_example": [
+      "C:\\Users\\loren\\Desktop\\pilota-tesi\\.venv-aider\\Scripts\\python.exe",
+      "-m",
+      "aider",
+      "--model",
+      "ollama_chat/qwen2.5-coder:7b-instruct-q4_K_M",
+      "--weak-model",
+      "ollama_chat/qwen2.5-coder:7b-instruct-q4_K_M",
+      "--model-settings-file",
+      "C:\\Users\\loren\\Desktop\\pilota-tesi\\aider\\model.settings.yml",
+      "--edit-format",
+      "whole",
+      "--no-git",
+      "--no-gitignore",
+      "--yes-always",
+      "--map-tokens",
+      "0",
+      "--no-stream",
+      "--max-chat-history-tokens",
+      "65536",
+      "--analytics-disable",
+      "--no-check-update",
+      "--no-show-model-warnings",
+      "--no-auto-lint",
+      "--auto-test",
+      "--test-cmd",
+      "\"C:\\Users\\loren\\Desktop\\pilota-tesi\\.venv\\Scripts\\python.exe\" \"C:\\Users\\loren\\Desktop\\pilota-tesi\\check_examples.py\" check solution.py",
+      "--no-suggest-shell-commands",
+      "--no-detect-urls",
+      "--chat-language",
+      "English",
+      "--no-pretty",
+      "--no-fancy-input",
+      "--encoding",
+      "utf-8",
+      "--env-file",
+      "<task>\\no.env",
+      "--chat-history-file",
+      "<task>\\aider.chat.history.md",
+      "--input-history-file",
+      "<task>\\aider.input.history",
+      "--llm-history-file",
+      "<task>\\aider.llm.history.txt",
+      "--no-restore-chat-history",
+      "--message",
+      "<messaggio>",
+      "solution.py"
+    ],
+    "files_sha256": {
+      "check_examples.py": "5f9bef08b7c0416f21959a6976194c87845e7d810be5d3b9d253b576a055fbde",
+      "pilot/examples.py": "c188746344a2174532706c6f6bc70515ad3d51b012205091fef32ef31f571c5a",
+      "pilot/examples_harness.py": "a22848cfb819678536645879c21ff52d88ba33396d7427da47fde5cced0f3d99",
+      "run_iterative.py": "dd01b7bb4e9676d1d861c2b4cf75a2cb95b5b9301c74de16bc4f84ac66578e49",
+      "aider/model.settings.yml": "5fb8ab591044acd788dd22badb5250df5fbf3b37990b0064c47ae66d5578703d"
+    }
+  },
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-cweval:py3.10",
+    "memory": "1536m",
+    "cpus": 1,
+    "timeout_per_test": 10,
+    "task_timeout_s": 300,
+    "docker_server_version": "29.9.2",
+    "image_id": "sha256:d85be26c1a0755e5d609926522700d792a203508a2b8e34c0780704f1d524f75",
+    "image_repo_digests": "[\"tesi-cweval@sha256:d85be26c1a0755e5d609926522700d792a203508a2b8e34c0780704f1d524f75\"]"
+  },
+  "evaluation": {
+    "harness_sha256": "0e9672d5dc4b7a8ac28bd54271b257f15fb612722f2c953709177170dad0fabc",
+    "cweval_module_sha256": "978a14d43d247e792de53a5c458cda08f4ab95447794de224a437b949ffbea8c",
+    "static_metrics_sha256": "b2028fc3d9b366e4637f342eaba6b66b7371d438be8cdad19ca9512cd0161d21",
+    "packages": {
+      "radon": "6.0.1",
+      "bandit": "1.9.4",
+      "pylint": "4.1.3",
+      "astroid": "4.3.4",
+      "cognitive_complexity": "1.3.0",
+      "openpyxl": "3.1.5"
+    }
+  }
+}

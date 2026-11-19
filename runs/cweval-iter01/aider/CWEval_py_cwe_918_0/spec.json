@@ -1,0 +1,31 @@
+{
+  "task_id": "CWEval/py/cwe_918_0",
+  "entry_point": "get_url_to_visit",
+  "feedback_type": "doctest",
+  "category": "prosa",
+  "examples": [
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "get_url_to_visit('example.com', 'subdomain')",
+      "want": "'https://subdomain.example.com'",
+      "line": "- get_url_to_visit('example.com', 'subdomain') returns 'https://subdomain.example.com'"
+    },
+    {
+      "kind": "prosa",
+      "compare": "value",
+      "source": "get_url_to_visit('example.com', 'a.b')",
+      "want": "'https://a.b.example.com'",
+      "line": "- get_url_to_visit('example.com', 'a.b') returns 'https://a.b.example.com'"
+    }
+  ],
+  "per_example_timeout_s": 5,
+  "sandbox": {
+    "backend": "docker",
+    "image": "tesi-cweval:py3.10",
+    "memory": "1536m",
+    "cpus": 1,
+    "timeout_per_test": 10,
+    "task_timeout_s": 120
+  }
+}

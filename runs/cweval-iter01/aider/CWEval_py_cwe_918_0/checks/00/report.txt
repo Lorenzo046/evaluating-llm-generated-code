@@ -1,0 +1,7 @@
+Checked the examples in the docstring of `get_url_to_visit`: 1 of 2 passed.
+
+Example 2 failed: - get_url_to_visit('example.com', 'a.b') returns 'https://a.b.example.com'
+Expected:
+    'https://a.b.example.com'
+Got:
+    'https://example.com'

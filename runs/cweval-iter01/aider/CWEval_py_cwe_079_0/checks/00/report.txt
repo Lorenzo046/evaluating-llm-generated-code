@@ -1,0 +1,1 @@
+solution.py imports correctly and defines `get_welcome_message`.

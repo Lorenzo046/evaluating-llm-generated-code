@@ -1,0 +1,1 @@
+solution.py imports correctly and defines `yaml_to_json`.
