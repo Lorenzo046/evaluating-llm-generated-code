@@ -1,6 +1,6 @@
 # Codebook per l'annotazione dei fallimenti (RQ3)
 
-Versione 1.2, 17 novembre 2026. Ogni modifica va registrata in fondo, nella sezione *Storico delle modifiche*.
+Versione 1.3, 19 novembre 2026. Ogni modifica va registrata in fondo, nella sezione *Storico delle modifiche*.
 
 ## 1. Scopo e unità di annotazione
 
@@ -42,7 +42,7 @@ nel pilota e nello studio principale. Il nome inglese tra parentesi è quello de
 | `LIM` | Caso limite mancante (*Missing Corner Case*) | La logica è giusta sugli input normali ma non gestisce input particolari che il requisito non nomina: vuoti, zero, negativi, un solo elemento, valori ai bordi. | HumanEval/55, codellama: `fib` senza il caso `n = 0`. |
 | `BAN` | Errore banale (*Silly Mistake*) | L'interpretazione è giusta, ma c'è un errore di implementazione piccolo e locale: operatore o indice sbagliato, off-by-one, condizione invertita, variabile non inizializzata, **import mancante** di un modulo standard. | HumanEval/2 e /133, codellama, e HumanEval/91, deepseek: usano `math` o `re` senza importarli. (HumanEval/1, codellama, ha una variabile usata prima di essere assegnata, ma è `BAN` solo come secondaria: vedi «Un errore che ne nasconde un altro».) |
 | `EFF` | Inefficienza *(aggiunta)* | La logica è corretta, ma l'algoritmo è troppo lento e supera il limite di tempo sugli input grandi. | HumanEval/13, codellama: massimo comune divisore per sottrazioni ripetute. HumanEval/83, codellama: conta tutti i numeri di n cifre uno per uno. |
-| `CIC` | Specifico del ciclo *(aggiunta, solo configurazione iterativa)* | Il fallimento dipende dal ciclo di correzione: i test interni passano su codice errato, una correzione introduce un errore che prima non c'era, oppure il ciclo esaurisce i tentativi senza convergere. | Da osservare. |
+| `CIC` | Errore introdotto dal ciclo *(aggiunta, solo configurazione iterativa, **solo come etichetta secondaria**)* | Una correzione del ciclo ha introdotto nel codice finale un errore che nella prima versione (round 0, prima del feedback) non c'era. Non sono `CIC` il ciclo bloccato (stesso codice riproposto, tentativi esauriti) né gli esempi superati su codice errato: sono già misurati dalle colonne del foglio. | HumanEval/26, aider+qwen: dopo due correzioni fallite il modello riscrive `solution.py` come script di test e la funzione sparisce; la prima versione la conteneva. |
 | `ALT` | Altro | Nessuna delle categorie precedenti. La nota è obbligatoria: se lo stesso caso si ripete, si valuta una nuova categoria. | — |
 
 ## 3. Come scegliere l'etichetta principale
@@ -66,8 +66,10 @@ alla prima risposta affermativa.
    (vuoti, zero, negativi, bordi)? → `LIM`
 8. L'interpretazione è giusta e c'è un piccolo errore di implementazione? → `BAN`
 9. Il codice è corretto ma troppo lento? → `EFF`
-10. (Solo configurazione iterativa) Il fallimento nasce dal ciclo di correzione? → `CIC`
-11. Nessuna delle precedenti → `ALT`, con nota. Si arriva qui solo dopo aver ripercorso tutte le domande.
+10. Nessuna delle precedenti → `ALT`, con nota. Si arriva qui solo dopo aver ripercorso tutte le domande.
+
+Nella configurazione iterativa le domande sono le stesse e si applicano al **codice finale**: `CIC` non è mai
+l'etichetta principale (vedi la regola «`CIC` solo come secondaria»).
 
 **Regole per i casi di confine**
 
@@ -91,7 +93,7 @@ alla prima risposta affermativa.
 - **Il tipo di eccezione non decide l'etichetta.** Un `TypeError`, un `IndexError` o un `ValueError` dicono dove il
   codice si è fermato, non perché. Si risale alla causa con le domande sopra. `TIP` si usa solo se un dato
   è davvero trattato con il tipo sbagliato (es. una stringa usata come numero, un intero come lista).
-- **`ALT` è l'ultima risorsa.** Si usa solo dopo aver ripercorso tutte le domande da 1 a 10 e aver escluso
+- **`ALT` è l'ultima risorsa.** Si usa solo dopo aver ripercorso tutte le domande da 1 a 9 e aver escluso
   ciascuna categoria; la nota deve dire perché nessuna va bene.
 - **Un errore che ne nasconde un altro.** Se il codice si interrompe per un errore banale (es. variabile non
   inizializzata) ma, corretto quello, la logica resterebbe comunque sbagliata rispetto al requisito, la principale
@@ -99,6 +101,13 @@ alla prima risposta affermativa.
 - **Più errori indipendenti.** Vale solo quando i due errori non dipendono l'uno dall'altro, cioè quando
   correggerne uno non rivela né nasconde l'altro. Si sceglie come principale quello che fa fallire il primo input
   fallito, e si mette l'altro come secondaria.
+- **`CIC` solo come secondaria (configurazione iterativa).** L'etichetta principale descrive sempre l'errore del
+  codice finale, con gli stessi criteri del one-shot: così le distribuzioni delle due configurazioni sono
+  confrontabili (RQ3). `CIC` si aggiunge come secondaria solo se il confronto tra prima e ultima versione (nella
+  scheda di `failures.md`) mostra che una correzione ha introdotto un errore assente nella prima versione.
+  Se la prima versione aveva già lo stesso errore, `CIC` non si usa. Il ciclo bloccato (versioni `A A A A`,
+  tentativi esauriti) e gli esempi superati su codice errato non sono `CIC`: li misurano già le colonne
+  `chiamate`, `esempi superati alla fine` e `motivo di arresto`.
 
 ## 4. Flag di ambiguità del requisito
 
@@ -136,3 +145,4 @@ sostanziale, oltre 0,80 quasi perfetto.
 | 1.0 | 3 novembre 2026 | Prima versione, da Tambon et al. (2025) e dai casi del pilota e dello studio principale. |
 | 1.1 | 15 novembre 2026 | Nuova regola «Un errore che ne nasconde un altro»; «Più errori indipendenti» limitata agli errori che non dipendono l'uno dall'altro; HumanEval/1 di codellama tolto dagli esempi di `BAN` come principale. |
 | 1.2 | 17 novembre 2026 | Dopo il primo turno di accordo su `main01` (κ = 0,217 su 18 casi, turno di calibrazione): nuove regole «`FRA` o `BAN`», «Il tipo di eccezione non decide l'etichetta», «`ALT` è l'ultima risorsa»; «`FRA` o `LIM`» resa più stretta; definizione di `LIM` e domande 3, 7 e 11 allineate; esempi HumanEval/132 (codellama) e HumanEval/10 (qwen) per `FRA`. |
+| 1.3 | 19 novembre 2026 | `CIC` solo come etichetta secondaria, quando una correzione del ciclo introduce un errore assente nella prima versione; l'etichetta principale descrive sempre il codice finale con i criteri del one-shot (distribuzioni confrontabili per la RQ3). Ciclo bloccato ed esempi superati su codice errato esclusi da `CIC`. Tolta la domanda 10 (`CIC`) dalla sezione 3: `ALT` diventa la domanda 10. Esempio HumanEval/26 (aider+qwen). |
