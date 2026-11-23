@@ -4,9 +4,11 @@ Il codice viene solo analizzato, mai eseguito: è sicuro farlo fuori dalla sandb
 from __future__ import annotations
 
 import ast
+import io
 import json
 import subprocess
 import sys
+import tokenize
 from collections import Counter
 from pathlib import Path
 
@@ -28,6 +30,66 @@ EMPTY = {"loc": None, "sloc": None, "lloc": None, "comments": None,
          "pylint_error": None, "pylint_symbols": None, "pylint_error_msg": None,
          "bandit_high": None, "bandit_medium": None, "bandit_low": None,
          "bandit_ids": None, "bandit_error": None}
+
+
+def _without_docstrings(tree: ast.AST) -> ast.AST:
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and node.body:
+            first = node.body[0]
+            if isinstance(first, ast.Expr) and isinstance(first.value, ast.Constant) and isinstance(first.value.value, str):
+                node.body = node.body[1:] or [ast.Pass()]
+    return tree
+
+
+def strip_docstrings_comments(code: str) -> tuple[str, str]:
+    """Il codice senza docstring e commenti, con la formattazione del resto invariata.
+
+    MI di radon (mi_visit con multi=True) conta docstring e commenti nella quota di commenti e LOC/LLOC le
+    contano come righe: per confrontare codice con e senza docstring copiata dal prompt si normalizza.
+    Si lavora per righe: si tolgono le righe occupate solo da una docstring (primo statement stringa di
+    modulo, classe o funzione) o solo da un commento, e si taglia il commento in fondo alle righe di
+    codice; le righe vuote originali restano. Una docstring che è l'unico statement del corpo diventa
+    `pass`. Verifica: l'AST del risultato deve coincidere con l'AST originale privato delle docstring;
+    altrimenti si ripiega su ast.unparse dello stesso AST (che perde la formattazione).
+    Ritorna (codice, metodo)."""
+    tree = ast.parse(code)
+    docs = []  # (riga inizio, riga fine, colonna, unico statement del corpo)
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and node.body:
+            first = node.body[0]
+            if isinstance(first, ast.Expr) and isinstance(first.value, ast.Constant) and isinstance(first.value.value, str):
+                docs.append((first.lineno, first.end_lineno, first.col_offset, len(node.body) == 1))
+    target = ast.dump(_without_docstrings(ast.parse(code)))
+    lines = code.splitlines()
+    drop, cut, replace = set(), {}, {}
+    try:
+        for tok in tokenize.generate_tokens(io.StringIO(code).readline):
+            if tok.type == tokenize.COMMENT:
+                row, col = tok.start
+                if lines[row - 1][:col].strip():
+                    cut[row] = min(col, cut.get(row, col))
+                else:
+                    drop.add(row)
+        for start, end, col, only in docs:
+            rows = set(range(start, end + 1))
+            if only:
+                replace[start] = " " * col + "pass"
+                rows.discard(start)
+            drop |= rows
+        new = []
+        for i, line in enumerate(lines, 1):
+            if i in replace:
+                new.append(replace[i])
+            elif i in drop:
+                continue
+            else:
+                new.append(line[:cut[i]].rstrip() if i in cut else line)
+        text = "\n".join(new) + "\n"
+        if ast.dump(ast.parse(text)) == target:
+            return text, "righe"
+    except (tokenize.TokenError, SyntaxError, ValueError, IndexError):
+        pass
+    return ast.unparse(_without_docstrings(ast.parse(code))) + "\n", "unparse"
 
 
 def radon_metrics(code: str) -> dict:
