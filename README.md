@@ -419,3 +419,57 @@ python features.py --run main01 --iter iter01
   per (modello m, task t) si usano solo gli altri modelli: per aider+qwen si esclude anche il qwen one-shot, che è lo stesso modello base.
 - Gli esiti (variabile dipendente) restano in `results.csv`. L'ambiguità annotata a mano non è tra le feature, perché
   esiste solo per i casi falliti.
+
+## 13. Perturbazione dei requisiti (RQ4)
+
+```powershell
+python run_perturb.py all        # Ollama e Docker attivi; circa 3-4 ore; riprende se interrotto
+```
+
+- **Selezione** (`runs/perturb01/selezione.json`): 30 task di main01, con seme 2026, 10 per strato di difficoltà.
+  - Criterio: CC della soluzione di riferimento (bassa = 1, media 2-3, alta ≥ 4). È una proprietà intrinseca del
+    problema, quindi la selezione non dipende dagli esiti dei modelli.
+  - Ammessi solo i task con esempi eseguibili, per cui entrambe le varianti si costruiscono e si verificano: 130 su 161.
+- **Varianti** (`pilot/perturb.py`, una run ciascuna):
+  - `perturb01-senza_esempi`: docstring senza esempi. Il resto del prompt resta identico riga per riga.
+  - `perturb01-nome_neutro`: funzione rinominata `func` nel prompt e nella soluzione di riferimento. I nomi con `_`
+    si sostituiscono ovunque; quelli di una sola parola solo davanti a `(`.
+
+  Prima della run, la soluzione di riferimento risulta corretta 30/30 e `return None` sbagliata 30/30 in entrambe.
+- **Confronto** (`runs/perturb01/compare.md`, `mcnemar.csv`): appaiato con main01 sugli stessi (modello, task),
+  con stessi modelli (digest controllati prima di partire), parametri e seed. McNemar esatto per variante e modello,
+  con Holm sui 6 test. L'originale non si rigenera.
+
+## 14. Analisi per il capitolo 4
+
+```powershell
+python analyze.py                # -> analysis\risultati.md, analysis\tabelle\*.md, analysis\figure\*.pdf
+```
+
+Legge le run (main01, iter01, cweval01, cweval-iter01, perturb01 se presente), `features.csv`, `disaccordo.csv` e le
+**etichette finali** dei fogli di annotazione, ma non modifica nessun file. Riporta solo numeri: statistica, p-value,
+correzione di Holm dove ci sono confronti multipli, ed effetto. Scelte da dichiarare:
+
+- **RQ1.** Cochran Q (effetto η²_Q) e McNemar esatto a coppie (Holm su 6). Effetto: Δ pass@1 e OR dei discordanti,
+  con +0,5 se uno è 0.
+- **RQ2.**
+  - Friedman (W di Kendall, Holm sulle metriche) e Wilcoxon a coppie (r rank-biserial, Holm sui 6 confronti di ogni
+    metrica), sui task con codice valido in tutte le configurazioni.
+  - Corrette contro sbagliate: Mann-Whitney con δ di Cliff, sia insieme sia per configurazione.
+  - Le metriche radon (MI, LOC, LLOC, SLOC, Halstead, CC) e la complessità cognitiva si calcolano sul codice
+    **senza docstring e commenti** (`static_metrics.strip_docstrings_comments`, verificata confrontando l'AST).
+    Il motivo: l'MI di radon conta docstring e commenti come commenti, e con il formato `whole` di Aider
+    l'iterativo riscrive la docstring del prompt. Le metriche originali restano in `analysis/metriche_normalizzate.csv`
+    e nella tabella RQ2.0. pylint e Bandit restano sul codice originale.
+- **RQ3.**
+  - Chi-quadro se tutte le frequenze attese sono ≥ 5, altrimenti Fisher-Freeman-Halton via Monte Carlo
+    (100.000 permutazioni, seme 2026); V di Cramér.
+  - L'accordo usa le etichette congelate dei turni. Il κ dopo la riconciliazione è solo descrittivo.
+- **RQ4.**
+  - Regressione logistica su (modello, task) delle 3 configurazioni one-shot, con feature standardizzate e il modello
+    come fattore (riferimento qwen).
+  - Errori standard robusti raggruppati per task. Holm sui coefficienti delle feature.
+  - Collinearità: rimozione iterativa con VIF > 5, ma `doc_parole` (la lunghezza usata in letteratura, Wang et al.) non
+    si toglie mai: se supera la soglia si toglie la feature più correlata con lei. È stata rimossa `prosa_frasi`
+    (r = 0,84). Le correlazioni sono nella tabella RQ4.1b.
+  - Analisi secondaria con il disaccordo leave-one-out.
