@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct-q4_K_M",
+  "model_digest": "dfd9bbf35961b4480dc476bb9a32730c3ede03b18a52f1b0901e74d43d338667",
+  "task_id": "HumanEval/29",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\nfrom typing import List\n\n\ndef func(strings: List[str], prefix: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that start with a given prefix.\n    >>> func([], 'a')\n    []\n    >>> func(['abc', 'bcd', 'cde', 'array'], 'a')\n    ['abc', 'array']\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-11-21T03:10:22+00:00",
+  "status": "ok",
+  "text": "\nHere is a self-contained Python script that solves the problem:\n```\nfrom typing import List\n\ndef func(strings: List[str], prefix: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that start with a given prefix.\n    >>> func([], 'a')\n    []\n    >>> func(['abc', 'bcd', 'cde', 'array'], 'a')\n    ['abc', 'array']\n    \"\"\"\n    return [s for s in strings if s.startswith(prefix)]\n```\nExplanation:\n\n* The `from typing import List` statement imports the `List` type from the `typing` module.\n* The `def func(strings: List[str], prefix: str) -> List[str]:` line defines a function named `func` that takes two arguments: a list of strings (`strings`) and a string (`prefix`). The function returns a list of strings.\n* The `>>>` lines are used for testing the function.\n* The `return [s for s in strings if s.startswith(prefix)]` line uses a list comprehension to filter the input list of strings (`strings`) for those that start with the given prefix (`prefix`). The resulting list is returned by the function.\n\nNote: The `typing` module is not required for the function to work, but it is used to provide type hints for the function's arguments and return value.",
+  "wall_seconds": 60.002,
+  "done_reason": "stop",
+  "prompt_eval_count": 135,
+  "eval_count": 319,
+  "eval_duration_ns": 54296778000,
+  "load_duration_ns": 17924900
+}

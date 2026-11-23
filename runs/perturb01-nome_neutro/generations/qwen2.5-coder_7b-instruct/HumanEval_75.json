@@ -1,0 +1,22 @@
+{
+  "model": "qwen2.5-coder:7b-instruct",
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "task_id": "HumanEval/75",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef func(a):\n    \"\"\"Write a function that returns true if the given number is the multiplication of 3 prime numbers\n    and false otherwise.\n    Knowing that (a) is less then 100. \n    Example:\n    func(30) == True\n    30 = 2 * 3 * 5\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-11-21T03:05:37+00:00",
+  "status": "ok",
+  "text": "```\npython\ndef is_prime(n):\n    \"\"\"Helper function to check if a number is prime.\"\"\"\n    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef func(a):\n    \"\"\"Function to check if the given number is the multiplication of 3 prime numbers.\"\"\"\n    if a >= 100:\n        return False\n    prime_factors = 0\n    for i in range(2, a + 1):\n        if a % i == 0 and is_prime(i):\n            prime_factors += 1\n            while a % i == 0:\n                a //= i\n    return prime_factors == 3\n\n# Example usage:\nprint(func(30))  # Output: True\n```",
+  "wall_seconds": 36.682,
+  "done_reason": "stop",
+  "prompt_eval_count": 124,
+  "eval_count": 183,
+  "eval_duration_ns": 31841116000,
+  "load_duration_ns": 17017500
+}

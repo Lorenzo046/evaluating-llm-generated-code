@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct-q4_K_M",
+  "model_digest": "dfd9bbf35961b4480dc476bb9a32730c3ede03b18a52f1b0901e74d43d338667",
+  "task_id": "HumanEval/87",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef get_row(lst, x):\n    \"\"\"\n    You are given a 2 dimensional data, as a nested lists,\n    which is similar to matrix, however, unlike matrices,\n    each row may contain a different number of columns.\n    Given lst, and integer x, find integers x in the list,\n    and return list of tuples, [(x1, y1), (x2, y2) ...] such that\n    each tuple is a coordinate - (row, columns), starting with 0.\n    Sort coordinates initially by rows in ascending order.\n    Also, sort coordinates of the row by columns in descending order.\n    \n    get_row([\n      [1,2,3,4,5,6],\n      [1,2,3,4,1,6],\n      [1,2,3,4,5,1]\n    ], 1) == [(0, 0), (1, 4), (1, 0), (2, 5), (2, 0)]\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-11-21T02:15:22+00:00",
+  "status": "ok",
+  "text": "\nHere is a self-contained Python script that solves the problem:\n```\ndef get_row(lst, x):\n    \"\"\"\n    You are given a 2 dimensional data, as a nested lists,\n    which is similar to matrix, however, unlike matrices,\n    each row may contain a different number of columns.\n    Given lst, and integer x, find integers x in the list,\n    and return list of tuples, [(x1, y1), (x2, y2) ...] such that\n    each tuple is a coordinate - (row, columns), starting with 0.\n    Sort coordinates initially by rows in ascending order.\n    Also, sort coordinates of the row by columns in descending order.\n    \n    get_row([\n      [1,2,3,4,5,6],\n      [1,2,3,4,1,6],\n      [1,2,3,4,5,1]\n    ], 1) == [(0, 0), (1, 4), (1, 0), (2, 5), (2, 0)]\n    \"\"\"\n    # Initialize an empty list to store the coordinates\n    coordinates = []\n    \n    # Iterate over the rows of the list\n    for i, row in enumerate(lst):\n        # Find the index of the first occurrence of x in the row\n        index = row.index(x)\n        \n        # Add the coordinate (i, index) to the list of coordinates\n        coordinates.append((i, index))\n    \n    # Sort the coordinates initially by rows in ascending order\n    coordinates.sort(key=lambda x: x[0])\n    \n    # Sort the coordinates of each row by columns in descending order\n    for i in range(len(coordinates)):\n        coordinates[i] = (coordinates[i][0], len(lst[coordinates[i][0]]) - coordinates[i][1] - 1)\n    \n    return coordinates\n```\nThis script first initializes an empty list to store the coordinates. It then iterates over the rows of the list using a for loop, and for each row, it finds the index of the first occurrence of x using the index() method. It then adds the coordinate (i, index) to the list of coordinates.\n\nAfter adding all the coordinates, the script sorts the coordinates initially by rows in ascending order using the sort() method and the key=lambda x: x[0] argument. It then sorts the coordinates of each row by columns in descending order using a nested for loop, and the coordinates[i] = (coordinates[i][0], len(lst[coordinates[i][0]]) - coordinates[i][1] - 1) expression.\n\nFinally, the script returns the list of coordinates.",
+  "wall_seconds": 128.418,
+  "done_reason": "stop",
+  "prompt_eval_count": 282,
+  "eval_count": 627,
+  "eval_duration_ns": 114323897000,
+  "load_duration_ns": 15207700
+}

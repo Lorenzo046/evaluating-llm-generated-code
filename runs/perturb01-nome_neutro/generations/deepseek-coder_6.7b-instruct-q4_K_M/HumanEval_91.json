@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/91",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef func(S):\n    \"\"\"\n    You'll be given a string of words, and your task is to count the number\n    of boredoms. A boredom is a sentence that starts with the word \"I\".\n    Sentences are delimited by '.', '?' or '!'.\n   \n    For example:\n    >>> func(\"Hello world\")\n    0\n    >>> func(\"The sky is blue. The sun is shining. I love this weather\")\n    1\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-11-21T03:58:34+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef func(S):\n    # Split the string into sentences\n    sentences = [sentence.strip() for sentence in re.split(\"[.!?]\", S) if sentence]\n\n    # Count the number of sentences that start with \"I\"\n    boredom_count = sum(1 for sentence in sentences if sentence.startswith(\"I\"))\n\n    return boredom_count\n\nimport re\n\n# Test the function\nprint(func(\"Hello world\"))  # Output: 0\nprint(func(\"The sky is blue. The sun is shining. I love this weather\"))  # Output: 1\n```\n\nThis script first splits the input string `S` into sentences using the `re.split` function. It then counts the number of sentences that start with the word \"I\" using a generator expression. The function `startswith` is used to check if each sentence starts with \"I\". The count is returned as the result.\n",
+  "wall_seconds": 46.401,
+  "done_reason": "stop",
+  "prompt_eval_count": 212,
+  "eval_count": 229,
+  "eval_duration_ns": 39289292000,
+  "load_duration_ns": 17148600
+}

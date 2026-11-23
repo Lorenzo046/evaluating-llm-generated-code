@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct-q4_K_M",
+  "model_digest": "dfd9bbf35961b4480dc476bb9a32730c3ede03b18a52f1b0901e74d43d338667",
+  "task_id": "HumanEval/87",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef func(lst, x):\n    \"\"\"\n    You are given a 2 dimensional data, as a nested lists,\n    which is similar to matrix, however, unlike matrices,\n    each row may contain a different number of columns.\n    Given lst, and integer x, find integers x in the list,\n    and return list of tuples, [(x1, y1), (x2, y2) ...] such that\n    each tuple is a coordinate - (row, columns), starting with 0.\n    Sort coordinates initially by rows in ascending order.\n    Also, sort coordinates of the row by columns in descending order.\n    \n    Examples:\n    func([\n      [1,2,3,4,5,6],\n      [1,2,3,4,1,6],\n      [1,2,3,4,5,1]\n    ], 1) == [(0, 0), (1, 4), (1, 0), (2, 5), (2, 0)]\n    func([], 1) == []\n    func([[], [1], [1, 2, 3]], 3) == [(2, 2)]\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-11-21T03:39:32+00:00",
+  "status": "ok",
+  "text": "\nHere is a self-contained Python script that solves the problem:\n```\ndef func(lst, x):\n    \"\"\"\n    Given a 2D list, find all occurrences of the integer x and return a list of tuples,\n    where each tuple is a coordinate (row, column) starting with 0.\n    Sort the coordinates initially by rows in ascending order, and then sort the coordinates\n    of the same row by columns in descending order.\n    \"\"\"\n    result = []\n    for i, row in enumerate(lst):\n        for j, col in enumerate(row):\n            if col == x:\n                result.append((i, j))\n    result.sort(key=lambda tup: (tup[0], -tup[1]))\n    return result\n```\nHere is an explanation of the script:\n\n1. The script defines a function `func` that takes two arguments: `lst` (the 2D list), and `x` (the integer to find).\n2. The function first initializes an empty list `result` to store the coordinates of the occurrences of `x`.\n3. The function then iterates over the rows of the 2D list using a nested loop. For each row, it iterates over the columns using another nested loop.\n4. For each column that contains the integer `x`, the function appends a tuple of the form `(i, j)` to the `result` list, where `i` is the row index and `j` is the column index.\n5. The function then sorts the `result` list using the `sort` method, with the `key` argument set to a lambda function that takes a tuple of the form `(i, j)` and returns a tuple of the form `(i, -j)`. This sorts the coordinates initially by rows in ascending order, and then sorts the coordinates of the same row by columns in descending order.\n6. Finally, the function returns the sorted `result` list.\n\nHere is an example usage of the script:\n```\nlst = [\n  [1,2,3,4,5,6],\n  [1,2,3,4,1,6],\n  [1,2,3,4,5,1]\n]\nx = 1\nprint(func(lst, x)) # [(0, 0), (1, 4), (1, 0), (2, 5), (2, 0)]\n```\nThis script should produce the expected output for the given input.",
+  "wall_seconds": 117.736,
+  "done_reason": "stop",
+  "prompt_eval_count": 321,
+  "eval_count": 562,
+  "eval_duration_ns": 101845755000,
+  "load_duration_ns": 17166500
+}

@@ -1,0 +1,22 @@
+{
+  "model": "qwen2.5-coder:7b-instruct",
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "task_id": "HumanEval/57",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef func(l: list):\n    \"\"\"Return True is list elements are monotonically increasing or decreasing.\n    >>> func([1, 2, 4, 20])\n    True\n    >>> func([1, 20, 4, 10])\n    False\n    >>> func([4, 1, 0, -10])\n    True\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-11-21T03:04:48+00:00",
+  "status": "ok",
+  "text": "```\npython\ndef func(l: list) -> bool:\n    \"\"\"Return True if list elements are monotonically increasing or decreasing.\n    >>> func([1, 2, 4, 20])\n    True\n    >>> func([1, 20, 4, 10])\n    False\n    >>> func([4, 1, 0, -10])\n    True\n    \"\"\"\n    if not l:  # If the list is empty, it is considered monotonically increasing/decreasing\n        return True\n    \n    increasing = decreasing = True\n    \n    for i in range(1, len(l)):\n        if l[i] > l[i - 1]:\n            decreasing = False\n        elif l[i] < l[i - 1]:\n            increasing = False\n    \n    return increasing or decreasing\n\n# Test cases\nprint(func([1, 2, 4, 20]))  # Expected output: True\nprint(func([1, 20, 4, 10]))  # Expected output: False\nprint(func([4, 1, 0, -10]))  # Expected output: True\n```",
+  "wall_seconds": 48.468,
+  "done_reason": "stop",
+  "prompt_eval_count": 132,
+  "eval_count": 246,
+  "eval_duration_ns": 43294625000,
+  "load_duration_ns": 14377500
+}

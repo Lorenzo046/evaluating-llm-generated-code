@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct-q4_K_M",
+  "model_digest": "dfd9bbf35961b4480dc476bb9a32730c3ede03b18a52f1b0901e74d43d338667",
+  "task_id": "HumanEval/60",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef func(n: int):\n    \"\"\"func is a function that sums numbers from 1 to n.\n    >>> func(30)\n    465\n    >>> func(100)\n    5050\n    >>> func(5)\n    15\n    >>> func(10)\n    55\n    >>> func(1)\n    1\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-11-21T03:13:16+00:00",
+  "status": "ok",
+  "text": "\nHere is a self-contained Python script that solves the problem:\n```\ndef func(n: int):\n    \"\"\"func is a function that sums numbers from 1 to n.\n    >>> func(30)\n    465\n    >>> func(100)\n    5050\n    >>> func(5)\n    15\n    >>> func(10)\n    55\n    >>> func(1)\n    1\n    \"\"\"\n    return sum(range(1, n+1))\n```\nThis script defines a function `func` that takes an integer `n` as input and returns the sum of the numbers from 1 to `n`. The function uses the built-in `sum` function to calculate the sum of the range of numbers from 1 to `n`.\n\nThe script also includes some test cases to demonstrate the correctness of the function. The test cases are written in the form of doctests, which are a way to write automated tests for Python code. The `>>>` symbols indicate that the following lines are test cases, and the `...` symbols indicate that the output of the function should be compared to the expected output.\n\nTo run the script, you can simply copy and paste it into a Python interpreter or a Python file, and then call the `func` function with the desired input. For example, to calculate the sum of the numbers from 1 to 30, you can call the function like this:\n```\n>>> func(30)\n465\n```\nThis will return the correct sum of the numbers from 1 to 30.",
+  "wall_seconds": 66.106,
+  "done_reason": "stop",
+  "prompt_eval_count": 134,
+  "eval_count": 355,
+  "eval_duration_ns": 60434573000,
+  "load_duration_ns": 15333700
+}

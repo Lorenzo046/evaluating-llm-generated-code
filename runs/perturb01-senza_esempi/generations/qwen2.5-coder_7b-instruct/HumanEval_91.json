@@ -1,0 +1,22 @@
+{
+  "model": "qwen2.5-coder:7b-instruct",
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "task_id": "HumanEval/91",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef is_bored(S):\n    \"\"\"\n    You'll be given a string of words, and your task is to count the number\n    of boredoms. A boredom is a sentence that starts with the word \"I\".\n    Sentences are delimited by '.', '?' or '!'.\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-11-21T01:36:55+00:00",
+  "status": "ok",
+  "text": "```\npython\ndef is_bored(S):\n    \"\"\"\n    You'll be given a string of words, and your task is to count the number\n    of boredoms. A boredom is a sentence that starts with the word \"I\".\n    Sentences are delimited by '.', '?' or '!'.\n    \"\"\"\n    import re\n    # Split the string into sentences using regex to match '.', '?' or '!'\n    sentences = re.split(r'[.?!]\\s*', S)\n    # Count sentences that start with 'I '\n    boredom_count = sum(sentence.startswith('I ') for sentence in sentences)\n    return boredom_count\n\n# Example usage:\nS = \"I am feeling bored. Are you? I think so. What about you?\"\nprint(is_bored(S))  # Output should be 2\n```",
+  "wall_seconds": 32.803,
+  "done_reason": "stop",
+  "prompt_eval_count": 109,
+  "eval_count": 165,
+  "eval_duration_ns": 29047069000,
+  "load_duration_ns": 14612100
+}

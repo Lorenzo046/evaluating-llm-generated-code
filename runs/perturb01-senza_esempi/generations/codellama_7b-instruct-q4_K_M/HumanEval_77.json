@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct-q4_K_M",
+  "model_digest": "dfd9bbf35961b4480dc476bb9a32730c3ede03b18a52f1b0901e74d43d338667",
+  "task_id": "HumanEval/77",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef iscube(a):\n    '''\n    Write a function that takes an integer a and returns True \n    if this ingeger is a cube of some integer number.\n    Note: you may assume the input is always valid.\n    '''\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-11-21T01:50:40+00:00",
+  "status": "ok",
+  "text": "\nHere is a self-contained Python script that solves the problem:\n```\ndef iscube(a):\n    \"\"\"\n    Write a function that takes an integer a and returns True \n    if this ingeger is a cube of some integer number.\n    Note: you may assume the input is always valid.\n    \"\"\"\n    for i in range(1, a+1):\n        if i**3 == a:\n            return True\n    return False\n```\nExplanation:\n\nThe function `iscube` takes an integer `a` as input and returns `True` if `a` is a cube of some integer number, and `False` otherwise.\n\nThe function works by iterating over the range of integers from 1 to `a+1` and checking if each integer is a cube of `a`. If a cube is found, the function returns `True`. If no cube is found, the function returns `False`.\n\nNote that the function assumes that the input is always valid, meaning that it is an integer. If the input is not an integer, the function will raise a `TypeError`.",
+  "wall_seconds": 46.746,
+  "done_reason": "stop",
+  "prompt_eval_count": 102,
+  "eval_count": 246,
+  "eval_duration_ns": 42159376000,
+  "load_duration_ns": 16510100
+}

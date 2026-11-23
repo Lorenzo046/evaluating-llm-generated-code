@@ -1,0 +1,22 @@
+{
+  "model": "qwen2.5-coder:7b-instruct",
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "task_id": "HumanEval/93",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef func(message):\n    \"\"\"\n    Write a function that takes a message, and encodes in such a \n    way that it swaps case of all letters, replaces all vowels in \n    the message with the letter that appears 2 places ahead of that \n    vowel in the english alphabet. \n    Assume only letters. \n    \n    Examples:\n    >>> func('test')\n    'TGST'\n    >>> func('This is a message')\n    'tHKS KS C MGSSCGG'\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-11-21T02:52:01+00:00",
+  "status": "ok",
+  "text": "```\npython\ndef func(message):\n    \"\"\"\n    Write a function that takes a message, and encodes in such a \n    way that it swaps case of all letters, replaces all vowels in \n    the message with the letter that appears 2 places ahead of that \n    vowel in the english alphabet. \n    Assume only letters. \n    \n    Examples:\n    >>> func('test')\n    'TGST'\n    >>> func('This is a message')\n    'tHKS KS C MGSSCGG'\n    \"\"\"\n    # Define the mapping for vowel replacement\n    vowel_map = {'a': 'c', 'e': 'g', 'i': 'k', 'o': 'q', 'u': 'w', \n                 'A': 'C', 'E': 'G', 'I': 'K', 'O': 'Q', 'U': 'W'}\n    \n    # Initialize the encoded message\n    encoded_message = ''\n    \n    # Iterate through each character in the message\n    for char in message:\n        # Swap the case of the character\n        swapped_char = char.swapcase()\n        \n        # Replace the vowel if it exists in the vowel_map\n        if swapped_char in vowel_map:\n            encoded_message += vowel_map[swapped_char]\n        else:\n            encoded_message += swapped_char\n    \n    return encoded_message\n\n# Test cases\nprint(func('test'))  # Output: 'TGST'\nprint(func('This is a message'))  # Output: 'tHKS KS C MGSSCGG'\n```",
+  "wall_seconds": 62.91,
+  "done_reason": "stop",
+  "prompt_eval_count": 154,
+  "eval_count": 319,
+  "eval_duration_ns": 56441609000,
+  "load_duration_ns": 14320400
+}

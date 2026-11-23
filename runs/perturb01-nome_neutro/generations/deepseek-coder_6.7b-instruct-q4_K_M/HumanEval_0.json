@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/0",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\nfrom typing import List\n\n\ndef func(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> func([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> func([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-11-21T03:54:28+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\nfrom typing import List\n\ndef func(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> func([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> func([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n    numbers.sort()\n    for i in range(1, len(numbers)):\n        if numbers[i] - numbers[i-1] < threshold:\n            return True\n    return False\n\n# Test cases\nprint(func([1.0, 2.0, 3.0], 0.5))  # False\nprint(func([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3))  # True\n```\n\nThis script first sorts the list of numbers. Then it iterates over the sorted list and checks if the difference between the current number and the previous number is less than the threshold. If it is, the function returns True. If no such pair is found after checking all pairs, the function returns False.\n",
+  "wall_seconds": 64.011,
+  "done_reason": "stop",
+  "prompt_eval_count": 220,
+  "eval_count": 324,
+  "eval_duration_ns": 56207880000,
+  "load_duration_ns": 13275500
+}

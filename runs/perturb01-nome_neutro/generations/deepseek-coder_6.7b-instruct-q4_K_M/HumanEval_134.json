@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/134",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef func(txt):\n    '''\n    Create a function that returns True if the last character\n    of a given string is an alphabetical character and is not\n    a part of a word, and False otherwise.\n    Note: \"word\" is a group of characters separated by space.\n\n    Examples:\n    func(\"apple pie\") ➞ False\n    func(\"apple pi e\") ➞ True\n    func(\"apple pi e \") ➞ False\n    func(\"\") ➞ False \n    '''\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-11-21T04:13:26+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef func(txt):\n    if not txt:\n        return False\n    last_char = txt[-1]\n    if last_char.isalpha():\n        if len(txt) == 1:\n            return True\n        elif txt[-2] == ' ':\n            return True\n    return False\n\n# Test cases\nprint(func(\"apple pie\"))  # ➞ False\nprint(func(\"apple pi e\"))  # ➞ True\nprint(func(\"apple pi e \"))  # ➞ False\nprint(func(\"\"))  # ➞ False\n```\n\nThis script works by checking if the last character of the string is an alphabetical character. If it is, it then checks if the string is of length 1 or if the second to last character is a space, indicating that the last character is not part of a word. If both conditions are met, the function returns True; otherwise, it returns False.\n",
+  "wall_seconds": 47.817,
+  "done_reason": "stop",
+  "prompt_eval_count": 221,
+  "eval_count": 229,
+  "eval_duration_ns": 39720745000,
+  "load_duration_ns": 15254800
+}

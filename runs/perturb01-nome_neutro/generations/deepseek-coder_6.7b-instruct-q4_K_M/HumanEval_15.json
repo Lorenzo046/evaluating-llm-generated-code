@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/15",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef func(n: int) -> str:\n    \"\"\" Return a string containing space-delimited numbers starting from 0 upto n inclusive.\n    >>> func(0)\n    '0'\n    >>> func(5)\n    '0 1 2 3 4 5'\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-11-21T03:45:12+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef func(n: int) -> str:\n    \"\"\" Return a string containing space-delimited numbers starting from 0 upto n inclusive.\n    >>> func(0)\n    '0'\n    >>> func(5)\n    '0 1 2 3 4 5'\n    \"\"\"\n    return ' '.join(str(i) for i in range(n+1))\n\n# Test cases\nprint(func(0))  # Output: '0'\nprint(func(5))  # Output: '0 1 2 3 4 5'\n```\n\nThis script defines a function `func` that takes an integer `n` as input and returns a string of space-separated numbers from 0 to `n` inclusive. The function uses a generator expression to create a sequence of numbers from 0 to `n` (inclusive), converts each number to a string using the `str` function, and then joins these strings together with spaces using the `join` method.\n\nThe test cases at the end of the script demonstrate that the function works as expected.\n",
+  "wall_seconds": 63.748,
+  "done_reason": "stop",
+  "prompt_eval_count": 168,
+  "eval_count": 262,
+  "eval_duration_ns": 44684226000,
+  "load_duration_ns": 9033627900
+}

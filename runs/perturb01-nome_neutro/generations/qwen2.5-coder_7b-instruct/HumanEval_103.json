@@ -1,0 +1,22 @@
+{
+  "model": "qwen2.5-coder:7b-instruct",
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "task_id": "HumanEval/103",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef func(n, m):\n    \"\"\"You are given two positive integers n and m, and your task is to compute the\n    average of the integers from n through m (including n and m). \n    Round the answer to the nearest integer and convert that to binary.\n    If n is greater than m, return -1.\n    Example:\n    func(1, 5) => \"0b11\"\n    func(7, 5) => -1\n    func(10, 20) => \"0b1111\"\n    func(20, 33) => \"0b11010\"\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-11-21T02:57:32+00:00",
+  "status": "ok",
+  "text": "```\npython\ndef func(n, m):\n    if n > m:\n        return -1\n    total = sum(range(n, m + 1))\n    average = round(total / (m - n + 1))\n    return bin(average)\n```",
+  "wall_seconds": 17.795,
+  "done_reason": "stop",
+  "prompt_eval_count": 190,
+  "eval_count": 55,
+  "eval_duration_ns": 9387192000,
+  "load_duration_ns": 13476600
+}

@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/150",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef x_or_y(n, x, y):\n    \"\"\"A simple program which should return the value of x if n is \n    a prime number and should return the value of y otherwise.\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-11-21T02:36:39+00:00",
+  "status": "ok",
+  "text": "Sure, here is a Python script that solves the problem:\n\n```python\ndef is_prime(n):\n    \"\"\"Check if a number is prime.\"\"\"\n    if n <= 1:\n        return False\n    if n <= 3:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += 6\n    return True\n\ndef x_or_y(n, x, y):\n    \"\"\"A simple program which should return the value of x if n is \n    a prime number and should return the value of y otherwise.\n    \"\"\"\n    if is_prime(n):\n        return x\n    else:\n        return y\n```\n\nIn this script, the `is_prime` function checks if a number is prime. The `x_or_y` function uses this to return `x` if `n` is prime and `y` otherwise.\n",
+  "wall_seconds": 45.775,
+  "done_reason": "stop",
+  "prompt_eval_count": 144,
+  "eval_count": 246,
+  "eval_duration_ns": 41831319000,
+  "load_duration_ns": 14449200
+}

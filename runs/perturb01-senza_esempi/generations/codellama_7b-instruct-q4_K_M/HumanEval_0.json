@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct-q4_K_M",
+  "model_digest": "dfd9bbf35961b4480dc476bb9a32730c3ede03b18a52f1b0901e74d43d338667",
+  "task_id": "HumanEval/0",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\nfrom typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-11-21T01:55:55+00:00",
+  "status": "ok",
+  "text": "\nHere is a self-contained Python script that solves the problem:\n```\nfrom typing import List\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    \"\"\"\n    for i in range(len(numbers) - 1):\n        for j in range(i + 1, len(numbers)):\n            if abs(numbers[i] - numbers[j]) < threshold:\n                return True\n    return False\n```\nThis script defines a function `has_close_elements` that takes two arguments: a list of floating-point numbers `numbers` and a threshold value `threshold`. The function checks if any two numbers in the list are closer to each other than the given threshold.\n\nThe function uses two nested loops to iterate over the elements of the list. The outer loop iterates over the elements of the list, and the inner loop iterates over the remaining elements of the list starting from the element that the outer loop is currently on. The function uses the `abs` function to calculate the absolute difference between the current element and the element in the inner loop, and checks if the absolute difference is less than the threshold. If such a pair of elements is found, the function returns `True`. Otherwise, the function returns `False`.\n\nHere is an example usage of the function:\n```\nnumbers = [1.0, 2.0, 3.0, 4.0, 5.0]\nthreshold = 1.5\n\nprint(has_close_elements(numbers, threshold))  # Output: True\n```\nIn this example, the function checks if there are any two numbers in the list `numbers` that are closer to each other than the threshold value `threshold`. The function returns `True` because the numbers 2.0 and 3.0 are closer to each other than the threshold.",
+  "wall_seconds": 77.612,
+  "done_reason": "stop",
+  "prompt_eval_count": 102,
+  "eval_count": 432,
+  "eval_duration_ns": 73521828000,
+  "load_duration_ns": 15967200
+}

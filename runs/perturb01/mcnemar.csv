@@ -1,0 +1,7 @@
+variante,modello,n,pass_originale,pass_variante,persi,guadagnati,p,p_holm
+senza_esempi,qwen2.5-coder:7b-instruct,30,24,24,2,2,1.0,1.0
+senza_esempi,codellama:7b-instruct-q4_K_M,30,12,11,1,0,1.0,1.0
+senza_esempi,deepseek-coder:6.7b-instruct-q4_K_M,30,24,19,5,0,0.0625,0.375
+nome_neutro,qwen2.5-coder:7b-instruct,30,24,26,0,2,0.5,1.0
+nome_neutro,codellama:7b-instruct-q4_K_M,30,12,11,1,0,1.0,1.0
+nome_neutro,deepseek-coder:6.7b-instruct-q4_K_M,30,24,23,2,1,1.0,1.0

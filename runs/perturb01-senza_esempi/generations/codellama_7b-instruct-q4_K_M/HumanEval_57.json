@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct-q4_K_M",
+  "model_digest": "dfd9bbf35961b4480dc476bb9a32730c3ede03b18a52f1b0901e74d43d338667",
+  "task_id": "HumanEval/57",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef monotonic(l: list):\n    \"\"\"Return True is list elements are monotonically increasing or decreasing.\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-11-21T02:13:19+00:00",
+  "status": "ok",
+  "text": "\nHere is a self-contained Python script that solves the problem:\n```\ndef monotonic(l: list):\n    \"\"\"Return True is list elements are monotonically increasing or decreasing.\n    \"\"\"\n    if len(l) < 2:\n        return True\n    for i in range(1, len(l)):\n        if l[i] < l[i-1]:\n            return False\n    return True\n```\nExplanation:\n\nThe function `monotonic` takes a list `l` as input and returns `True` if the elements of the list are monotonically increasing or decreasing.\n\nThe function first checks if the length of the list is less than or equal to 1. If it is, then the list is trivially monotonic, so the function returns `True`.\n\nOtherwise, the function iterates over the list using a for loop, starting from the second element. For each element `i` in the list, the function checks if `l[i]` is less than `l[i-1]`. If this is the case, then the list is not monotonic, so the function returns `False`.\n\nIf the loop completes without returning `False`, then the list is monotonic, so the function returns `True`.\n\nNote that this function assumes that the list is a sequence of numbers. If the list contains other types of elements, such as strings or dictionaries, then the function may not work correctly.",
+  "wall_seconds": 59.742,
+  "done_reason": "stop",
+  "prompt_eval_count": 75,
+  "eval_count": 321,
+  "eval_duration_ns": 56304476000,
+  "load_duration_ns": 21163800
+}

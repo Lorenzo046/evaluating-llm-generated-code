@@ -1,0 +1,22 @@
+{
+  "model": "qwen2.5-coder:7b-instruct",
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "task_id": "HumanEval/134",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef func(txt):\n    '''\n    Create a function that returns True if the last character\n    of a given string is an alphabetical character and is not\n    a part of a word, and False otherwise.\n    Note: \"word\" is a group of characters separated by space.\n\n    Examples:\n    func(\"apple pie\") ➞ False\n    func(\"apple pi e\") ➞ True\n    func(\"apple pi e \") ➞ False\n    func(\"\") ➞ False \n    '''\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-11-21T03:08:32+00:00",
+  "status": "ok",
+  "text": "```\npython\ndef func(txt):\n    # Check if the string is empty or ends with a space\n    if not txt or txt.endswith(' '):\n        return False\n    \n    # Split the string into words\n    words = txt.split()\n    \n    # Get the last word\n    last_word = words[-1]\n    \n    # Check if the last character is an alphabetical character and not part of a word\n    if last_word.isalpha() and len(last_word) == 1:\n        return True\n    \n    return False\n```",
+  "wall_seconds": 25.493,
+  "done_reason": "stop",
+  "prompt_eval_count": 152,
+  "eval_count": 111,
+  "eval_duration_ns": 19127571000,
+  "load_duration_ns": 13523300
+}

@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct-q4_K_M",
+  "model_digest": "dfd9bbf35961b4480dc476bb9a32730c3ede03b18a52f1b0901e74d43d338667",
+  "task_id": "HumanEval/31",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef is_prime(n):\n    \"\"\"Return true if a given number is prime, and false otherwise.\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-11-21T02:10:13+00:00",
+  "status": "ok",
+  "text": "\nHere is a self-contained Python script that solves the problem:\n```\ndef is_prime(n):\n    \"\"\"Return true if a given number is prime, and false otherwise.\n    \"\"\"\n    if n < 2:\n        return False\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n```\nExplanation:\n\nThe function `is_prime` takes a single argument `n`, which is the number to be tested for primality.\n\nThe function first checks if `n` is less than 2, and if so, returns `False`. This is because 0 and 1 are not prime numbers.\n\nNext, the function uses a loop to iterate over the numbers from 2 to the square root of `n`, inclusive. For each number `i` in the loop, the function checks if `n` is divisible by `i`. If `n` is divisible by `i`, then it is not prime, and the function returns `False`.\n\nIf the loop completes without finding any divisors, then `n` is prime, and the function returns `True`.\n\nNote that the function uses the `**` operator to calculate the square root of `n`, and the `range` function to generate the sequence of numbers from 2 to the square root of `n`.",
+  "wall_seconds": 56.42,
+  "done_reason": "stop",
+  "prompt_eval_count": 73,
+  "eval_count": 315,
+  "eval_duration_ns": 53505404000,
+  "load_duration_ns": 18736400
+}

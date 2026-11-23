@@ -1,0 +1,22 @@
+{
+  "model": "qwen2.5-coder:7b-instruct",
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "task_id": "HumanEval/93",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef encode(message):\n    \"\"\"\n    Write a function that takes a message, and encodes in such a \n    way that it swaps case of all letters, replaces all vowels in \n    the message with the letter that appears 2 places ahead of that \n    vowel in the english alphabet. \n    Assume only letters. \n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-11-21T01:32:53+00:00",
+  "status": "ok",
+  "text": "```\npython\ndef encode(message):\n    \"\"\"\n    Write a function that takes a message, and encodes in such a \n    way that it swaps case of all letters, replaces all vowels in \n    the message with the letter that appears 2 places ahead of that \n    vowel in the english alphabet. \n    Assume only letters. \n    \"\"\"\n    # Define the vowels and their corresponding encoded vowels\n    vowels = 'aeiou'\n    encoded_vowels = 'cgikm'\n    \n    # Initialize an empty string to store the encoded message\n    encoded_message = ''\n    \n    # Iterate over each character in the message\n    for char in message:\n        # Check if the character is a vowel\n        if char.lower() in vowels:\n            # Find the index of the vowel in the vowels string\n            index = vowels.index(char.lower())\n            # Append the corresponding encoded vowel to the encoded message\n            # Swap case based on the original character\n            if char.islower():\n                encoded_message += encoded_vowels[index].upper()\n            else:\n                encoded_message += encoded_vowels[index].lower()\n        else:\n            # If the character is not a vowel, swap its case\n            if char.islower():\n                encoded_message += char.upper()\n            else:\n                encoded_message += char.lower()\n    \n    # Return the encoded message\n    return encoded_message\n```",
+  "wall_seconds": 57.329,
+  "done_reason": "stop",
+  "prompt_eval_count": 119,
+  "eval_count": 285,
+  "eval_duration_ns": 52655670000,
+  "load_duration_ns": 19766400
+}

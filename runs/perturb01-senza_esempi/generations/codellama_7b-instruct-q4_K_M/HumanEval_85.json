@@ -1,0 +1,22 @@
+{
+  "model": "codellama:7b-instruct-q4_K_M",
+  "model_digest": "dfd9bbf35961b4480dc476bb9a32730c3ede03b18a52f1b0901e74d43d338667",
+  "task_id": "HumanEval/85",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef add(lst):\n    \"\"\"Given a non-empty list of integers lst. add the even elements that are at odd indices..\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-11-21T02:00:04+00:00",
+  "status": "ok",
+  "text": "\nHere is a self-contained Python script that solves the problem you described:\n```\ndef add(lst):\n    \"\"\"Given a non-empty list of integers lst. add the even elements that are at odd indices..\n    \"\"\"\n    result = 0\n    for i in range(len(lst)):\n        if i % 2 == 0:\n            result += lst[i]\n    return result\n```\nHere is a markdown code block that demonstrates the script:\n```\n# Test the function\nlst = [1, 2, 3, 4, 5, 6]\nprint(add(lst)) # Output: 9\n```\nNote that the script assumes that the input list is non-empty and consists only of integers. If the input list is empty or contains non-integer elements, the script will raise a `ValueError`.",
+  "wall_seconds": 35.377,
+  "done_reason": "stop",
+  "prompt_eval_count": 79,
+  "eval_count": 193,
+  "eval_duration_ns": 32229839000,
+  "load_duration_ns": 13444700
+}

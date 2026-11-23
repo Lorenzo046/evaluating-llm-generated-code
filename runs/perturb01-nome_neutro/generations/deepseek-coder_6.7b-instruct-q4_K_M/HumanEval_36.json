@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/36",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef func(n: int):\n    \"\"\"Return the number of times the digit 7 appears in integers less than n which are divisible by 11 or 13.\n    >>> func(50)\n    0\n    >>> func(78)\n    2\n    >>> func(79)\n    3\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-11-21T04:07:23+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef func(n: int):\n    count = 0\n    for i in range(1, n):\n        if i % 11 == 0 or i % 13 == 0:\n            count += str(i).count('7')\n    return count\n\n# Test cases\nprint(func(50))  # Output: 0\nprint(func(78))  # Output: 2\nprint(func(79))  # Output: 3\n```\n\nThis script defines a function `func` that takes an integer `n` as input. It then iterates over all integers less than `n`. If the current integer is divisible by 11 or 13, it converts the integer to a string and counts the number of times the digit '7' appears in the string. The total count is then returned.\n\nThe test cases are provided at the end of the script.\n",
+  "wall_seconds": 44.397,
+  "done_reason": "stop",
+  "prompt_eval_count": 174,
+  "eval_count": 219,
+  "eval_duration_ns": 38107099000,
+  "load_duration_ns": 15192000
+}

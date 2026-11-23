@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/75",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef is_multiply_prime(a):\n    \"\"\"Write a function that returns true if the given number is the multiplication of 3 prime numbers\n    and false otherwise.\n    Knowing that (a) is less then 100. \n    30 = 2 * 3 * 5\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-11-21T02:43:36+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef is_prime(n):\n    if n <= 1:\n        return False\n    if n <= 3:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += 6\n    return True\n\ndef is_multiply_prime(a):\n    if a <= 1:\n        return False\n    prime_factors = []\n    for i in range(2, a+1):\n        if a % i == 0 and is_prime(i):\n            prime_factors.append(i)\n            a = a // i\n            if len(prime_factors) > 3:\n                return False\n    if len(prime_factors) != 3:\n        return False\n    return True\n\n# Test cases\nprint(is_multiply_prime(30))  # True\nprint(is_multiply_prime(10))  # False\nprint(is_multiply_prime(15))  # False\nprint(is_multiply_prime(35))  # True\nprint(is_multiply_prime(120))  # False\n```\n\nThis script first defines a helper function `is_prime(n)` that checks if a number `n` is prime. Then it defines the main function `is_multiply_prime(a)`. This function first checks if `a` is less than or equal to 1, in which case it returns `False`. Then it finds all prime factors of `a` and stores them in the list `prime_factors`. If `a` has more than 3 prime factors, it returns `False`. Finally, it checks if `a` has exactly 3 prime factors. If so, it returns `True`; otherwise, it returns `False`.\n",
+  "wall_seconds": 86.932,
+  "done_reason": "stop",
+  "prompt_eval_count": 173,
+  "eval_count": 470,
+  "eval_duration_ns": 81792477000,
+  "load_duration_ns": 18056300
+}

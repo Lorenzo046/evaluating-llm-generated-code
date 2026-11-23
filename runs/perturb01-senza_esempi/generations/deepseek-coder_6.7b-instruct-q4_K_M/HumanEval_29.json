@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/29",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\nfrom typing import List\n\n\ndef filter_by_prefix(strings: List[str], prefix: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that start with a given prefix.\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-11-21T02:21:54+00:00",
+  "status": "ok",
+  "text": "Sure, here is a Python script that solves the problem:\n\n```python\nfrom typing import List\n\ndef filter_by_prefix(strings: List[str], prefix: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that start with a given prefix.\n    \"\"\"\n    return [s for s in strings if s.startswith(prefix)]\n\n# Test the function\nstrings = [\"apple\", \"banana\", \"cherry\", \"date\", \"appletree\"]\nprefix = \"app\"\nprint(filter_by_prefix(strings, prefix))  # Output: ['apple', 'appletree']\n```\n\nThis script defines a function `filter_by_prefix` that takes a list of strings and a prefix as input, and returns a new list that only includes the strings that start with the given prefix. The function uses a list comprehension to achieve this. The `startswith` method is used to check if each string starts with the given prefix.\n",
+  "wall_seconds": 41.269,
+  "done_reason": "stop",
+  "prompt_eval_count": 150,
+  "eval_count": 222,
+  "eval_duration_ns": 37256604000,
+  "load_duration_ns": 16634100
+}

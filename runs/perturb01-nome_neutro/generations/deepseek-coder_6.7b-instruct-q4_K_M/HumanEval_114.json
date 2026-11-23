@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/114",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef func(nums):\n    \"\"\"\n    Given an array of integers nums, find the minimum sum of any non-empty sub-array\n    of nums.\n    Example\n    func([2, 3, 4, 1, 2, 4]) == 1\n    func([-1, -2, -3]) == -6\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-11-21T04:11:43+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef func(nums):\n    \"\"\"\n    Given an array of integers nums, find the minimum sum of any non-empty sub-array\n    of nums.\n    Example\n    func([2, 3, 4, 1, 2, 4]) == 1\n    func([-1, -2, -3]) == -6\n    \"\"\"\n    if not nums:\n        return 0\n    \n    min_sum = float('inf')\n    cur_sum = 0\n    \n    for num in nums:\n        cur_sum += num\n        min_sum = min(min_sum, cur_sum)\n        cur_sum = min(cur_sum, 0)\n        \n    return min_sum\n\n# Test cases\nprint(func([2, 3, 4, 1, 2, 4]))  # Output: 1\nprint(func([-1, -2, -3]))  # Output: -6\n```\n\nThis script uses Kadane's algorithm to solve the problem. The algorithm maintains a running sum of the array elements and updates the minimum sum whenever the running sum becomes less than the current minimum sum. The running sum is reset to 0 whenever it becomes negative.\n",
+  "wall_seconds": 57.562,
+  "done_reason": "stop",
+  "prompt_eval_count": 185,
+  "eval_count": 298,
+  "eval_duration_ns": 51820792000,
+  "load_duration_ns": 13144200
+}

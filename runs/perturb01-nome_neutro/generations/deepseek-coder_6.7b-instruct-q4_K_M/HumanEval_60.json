@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/60",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef func(n: int):\n    \"\"\"func is a function that sums numbers from 1 to n.\n    >>> func(30)\n    465\n    >>> func(100)\n    5050\n    >>> func(5)\n    15\n    >>> func(10)\n    55\n    >>> func(1)\n    1\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-11-21T03:49:00+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef func(n: int):\n    \"\"\"func is a function that sums numbers from 1 to n.\n    >>> func(30)\n    465\n    >>> func(100)\n    5050\n    >>> func(5)\n    15\n    >>> func(10)\n    55\n    >>> func(1)\n    1\n    \"\"\"\n    return sum(range(1, n+1))\n\n# Test cases\nprint(func(30))\nprint(func(100))\nprint(func(5))\nprint(func(10))\nprint(func(1))\n```\n\nThis script defines a function `func` that takes an integer `n` as input and returns the sum of all numbers from 1 to `n`. The function uses the built-in `sum` function combined with `range` to generate the numbers from 1 to `n` and then sums them. The test cases at the end of the script are used to verify that the function works as expected.\n",
+  "wall_seconds": 49.209,
+  "done_reason": "stop",
+  "prompt_eval_count": 189,
+  "eval_count": 250,
+  "eval_duration_ns": 43322940000,
+  "load_duration_ns": 19023200
+}

@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/57",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef monotonic(l: list):\n    \"\"\"Return True is list elements are monotonically increasing or decreasing.\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-11-21T02:42:39+00:00",
+  "status": "ok",
+  "text": "Sure, here is a Python script that solves the problem:\n\n```python\ndef monotonic(l: list):\n    \"\"\"Return True is list elements are monotonically increasing or decreasing.\n    \"\"\"\n    if len(l) < 2:\n        return True\n    else:\n        return all(l[i] <= l[i + 1] for i in range(len(l) - 1)) or all(l[i] >= l[i + 1] for i in range(len(l) - 1))\n\n# Test cases\nprint(monotonic([1, 2, 3, 4, 5]))  # True\nprint(monotonic([5, 4, 3, 2, 1]))  # True\nprint(monotonic([1, 2, 3, 2, 1]))  # False\nprint(monotonic([1]))  # True\nprint(monotonic([]))  # True\n```\n\nThis script defines a function `monotonic` that takes a list `l` as input. If the list is empty or has only one element, it returns `True` because a list with one or no elements is considered monotonically increasing or decreasing. If the list has more than one element, it checks if all elements in the list are either monotonically increasing or decreasing. If so, it returns `True`, otherwise it returns `False`.\n",
+  "wall_seconds": 56.764,
+  "done_reason": "stop",
+  "prompt_eval_count": 124,
+  "eval_count": 321,
+  "eval_duration_ns": 54217924000,
+  "load_duration_ns": 15002300
+}

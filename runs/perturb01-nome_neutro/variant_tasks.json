@@ -1,0 +1,152 @@
+{
+  "HumanEval/15": {
+    "prompt": "\n\ndef func(n: int) -> str:\n    \"\"\" Return a string containing space-delimited numbers starting from 0 upto n inclusive.\n    >>> func(0)\n    '0'\n    >>> func(5)\n    '0 1 2 3 4 5'\n    \"\"\"\n",
+    "entry_point": "func",
+    "canonical_solution": "\n\n    return \" \".join(map(str, range(n + 1)))\n\n"
+  },
+  "HumanEval/23": {
+    "prompt": "\n\ndef func(string: str) -> int:\n    \"\"\" Return length of given string\n    >>> func('')\n    0\n    >>> func('abc')\n    3\n    \"\"\"\n",
+    "entry_point": "func",
+    "canonical_solution": "\n    return len(string)\n\n"
+  },
+  "HumanEval/29": {
+    "prompt": "from typing import List\n\n\ndef func(strings: List[str], prefix: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that start with a given prefix.\n    >>> func([], 'a')\n    []\n    >>> func(['abc', 'bcd', 'cde', 'array'], 'a')\n    ['abc', 'array']\n    \"\"\"\n",
+    "entry_point": "func",
+    "canonical_solution": "\n    return list(filter(lambda x: x.startswith(prefix), strings))\n\n"
+  },
+  "HumanEval/53": {
+    "prompt": "\n\ndef func(x: int, y: int):\n    \"\"\"Add two numbers x and y\n    >>> func(2, 3)\n    5\n    >>> func(5, 7)\n    12\n    \"\"\"\n",
+    "entry_point": "func",
+    "canonical_solution": "\n    return x + y\n\n"
+  },
+  "HumanEval/54": {
+    "prompt": "\n\ndef func(s0: str, s1: str):\n    \"\"\"\n    Check if two words have the same characters.\n    >>> func('eabcdzzzz', 'dddzzzzzzzddeddabc')\n    True\n    >>> func('abcd', 'dddddddabc')\n    True\n    >>> func('dddddddabc', 'abcd')\n    True\n    >>> func('eabcd', 'dddddddabc')\n    False\n    >>> func('abcd', 'dddddddabce')\n    False\n    >>> func('eabcdzzzz', 'dddzzzzzzzddddabc')\n    False\n    \"\"\"\n",
+    "entry_point": "func",
+    "canonical_solution": "\n    return set(s0) == set(s1)\n\n"
+  },
+  "HumanEval/60": {
+    "prompt": "\n\ndef func(n: int):\n    \"\"\"func is a function that sums numbers from 1 to n.\n    >>> func(30)\n    465\n    >>> func(100)\n    5050\n    >>> func(5)\n    15\n    >>> func(10)\n    55\n    >>> func(1)\n    1\n    \"\"\"\n",
+    "entry_point": "func",
+    "canonical_solution": "\n\n    return (n + 1) * n // 2\n\n"
+  },
+  "HumanEval/77": {
+    "prompt": "\ndef func(a):\n    '''\n    Write a function that takes an integer a and returns True \n    if this ingeger is a cube of some integer number.\n    Note: you may assume the input is always valid.\n    Examples:\n    func(1) ==> True\n    func(2) ==> False\n    func(-1) ==> True\n    func(64) ==> True\n    func(0) ==> True\n    func(180) ==> False\n    '''\n",
+    "entry_point": "func",
+    "canonical_solution": "\n    a = abs(a)\n    return int(round(a ** (1. / 3))) ** 3 == a\n\n"
+  },
+  "HumanEval/93": {
+    "prompt": "\ndef func(message):\n    \"\"\"\n    Write a function that takes a message, and encodes in such a \n    way that it swaps case of all letters, replaces all vowels in \n    the message with the letter that appears 2 places ahead of that \n    vowel in the english alphabet. \n    Assume only letters. \n    \n    Examples:\n    >>> func('test')\n    'TGST'\n    >>> func('This is a message')\n    'tHKS KS C MGSSCGG'\n    \"\"\"\n",
+    "entry_point": "func",
+    "canonical_solution": "\n\n    def switch_case(ch):\n        if ord(\"A\") <= ord(ch) <= ord(\"Z\"):\n            return chr(ord(ch) + 32)\n        elif ord(\"a\") <= ord(ch) <= ord(\"z\"):\n            return chr(ord(ch) - 32)\n        else:\n            return ch\n    \n    def vowel_change(ch):\n        return ch if ch not in \"aeiouAEIOU\" else chr(ord(ch) + 2)\n    \n    m = \"\".join(map(switch_case, message))\n    return \"\".join(map(vowel_change, m))\n\n"
+  },
+  "HumanEval/144": {
+    "prompt": "\ndef func(x, n):\n    \"\"\"Your task is to implement a function that will simplify the expression\n    x * n. The function returns True if x * n evaluates to a whole number and False\n    otherwise. Both x and n, are string representation of a fraction, and have the following format,\n    <numerator>/<denominator> where both numerator and denominator are positive whole numbers.\n\n    You can assume that x, and n are valid fractions, and do not have zero as denominator.\n\n    func(\"1/5\", \"5/1\") = True\n    func(\"1/6\", \"2/1\") = False\n    func(\"7/10\", \"10/2\") = False\n    \"\"\"\n",
+    "entry_point": "func",
+    "canonical_solution": "\n\n    x1, x2 = map(int, x.split(\"/\"))\n    n1, n2 = map(int, n.split(\"/\"))\n    return (x1 * n1) % (x2 * n2) == 0\n\n"
+  },
+  "HumanEval/156": {
+    "prompt": "\ndef func(number):\n    \"\"\"\n    Given a positive integer, obtain its roman numeral equivalent as a string,\n    and return it in lowercase.\n    Restrictions: 1 <= num <= 1000\n\n    Examples:\n    >>> func(19) == 'xix'\n    >>> func(152) == 'clii'\n    >>> func(426) == 'cdxxvi'\n    \"\"\"\n",
+    "entry_point": "func",
+    "canonical_solution": "\n\n    m = [\"\", \"m\"]\n    c = [\"\", \"c\", \"cc\", \"ccc\", \"cd\", \"d\", \"dc\", \"dcc\", \"dccc\", \"cm\"]\n    x = [\"\", \"x\", \"xx\", \"xxx\", \"xl\", \"l\", \"lx\", \"lxx\", \"lxxx\", \"xc\"]\n    i = [\"\", \"i\", \"ii\", \"iii\", \"iv\", \"v\", \"vi\", \"vii\", \"viii\", \"ix\"]\n    thousands = m[number // 1000]\n    hundreds = c[(number % 1000) // 100]\n    tens = x[(number % 100) // 10]\n    ones = i[number % 10]\n    return thousands + hundreds + tens + ones\n\n"
+  },
+  "HumanEval/0": {
+    "prompt": "from typing import List\n\n\ndef func(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> func([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> func([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n",
+    "entry_point": "func",
+    "canonical_solution": "\n\n    sorted_numbers = sorted(numbers)\n    for i in range(len(sorted_numbers) - 1):\n        if sorted_numbers[i + 1] - sorted_numbers[i] < threshold:\n            return True\n    return False\n\n"
+  },
+  "HumanEval/42": {
+    "prompt": "\n\ndef func(l: list):\n    \"\"\"Return list with elements incremented by 1.\n    >>> func([1, 2, 3])\n    [2, 3, 4]\n    >>> func([5, 3, 5, 2, 3, 3, 9, 0, 123])\n    [6, 4, 6, 3, 4, 4, 10, 1, 124]\n    \"\"\"\n",
+    "entry_point": "func",
+    "canonical_solution": "\n    return [x + 1 for x in l]\n\n"
+  },
+  "HumanEval/73": {
+    "prompt": "\ndef func(arr):\n    \"\"\"\n    Given an array arr of integers, find the minimum number of elements that\n    need to be changed to make the array palindromic. A palindromic array is an array that\n    is read the same backwards and forwards. In one change, you can change one element to any other element.\n\n    For example:\n    func([1,2,3,5,4,7,9,6]) == 4\n    func([1, 2, 3, 4, 3, 2, 2]) == 1\n    func([1, 2, 3, 2, 1]) == 0\n    \"\"\"\n",
+    "entry_point": "func",
+    "canonical_solution": "\n    arr_reversed, cnt = arr[::-1], 0\n    for i in range(len(arr) // 2):\n        if arr[i] != arr_reversed[i]:\n            cnt += 1\n    return cnt\n\n"
+  },
+  "HumanEval/85": {
+    "prompt": "\ndef func(lst):\n    \"\"\"Given a non-empty list of integers lst. add the even elements that are at odd indices..\n\n\n    Examples:\n        func([4, 2, 6, 7]) ==> 2 \n    \"\"\"\n",
+    "entry_point": "func",
+    "canonical_solution": "\n\n    s = 0\n    for i in range(1, len(lst), 2):\n        if lst[i] % 2 == 0:\n            s += lst[i]\n    return s\n\n"
+  },
+  "HumanEval/91": {
+    "prompt": "\ndef func(S):\n    \"\"\"\n    You'll be given a string of words, and your task is to count the number\n    of boredoms. A boredom is a sentence that starts with the word \"I\".\n    Sentences are delimited by '.', '?' or '!'.\n   \n    For example:\n    >>> func(\"Hello world\")\n    0\n    >>> func(\"The sky is blue. The sun is shining. I love this weather\")\n    1\n    \"\"\"\n",
+    "entry_point": "func",
+    "canonical_solution": "\n    sentences = map(lambda x: x.strip(), ((S.replace(\"?\", \".\")).replace(\"!\", \".\")).split(\".\"))\n    return len([s for s in sentences if s.startswith(\"I \")])\n\n"
+  },
+  "HumanEval/103": {
+    "prompt": "\ndef func(n, m):\n    \"\"\"You are given two positive integers n and m, and your task is to compute the\n    average of the integers from n through m (including n and m). \n    Round the answer to the nearest integer and convert that to binary.\n    If n is greater than m, return -1.\n    Example:\n    func(1, 5) => \"0b11\"\n    func(7, 5) => -1\n    func(10, 20) => \"0b1111\"\n    func(20, 33) => \"0b11010\"\n    \"\"\"\n",
+    "entry_point": "func",
+    "canonical_solution": "\n\n    if n > m: return -1\n    avg = round((n + m) / 2)\n    return bin(avg)\n\n"
+  },
+  "HumanEval/110": {
+    "prompt": "\ndef func(lst1, lst2):\n    \"\"\"In this problem, you will implement a function that takes two lists of numbers,\n    and determines whether it is possible to perform an exchange of elements\n    between them to make lst1 a list of only even numbers.\n    There is no limit on the number of exchanged elements between lst1 and lst2.\n    If it is possible to exchange elements between the lst1 and lst2 to make\n    all the elements of lst1 to be even, return \"YES\".\n    Otherwise, return \"NO\".\n    For example:\n    func([1, 2, 3, 4], [1, 2, 3, 4]) => \"YES\"\n    func([1, 2, 3, 4], [1, 5, 3, 4]) => \"NO\"\n    It is assumed that the input lists will be non-empty.\n    \"\"\"\n",
+    "entry_point": "func",
+    "canonical_solution": "\n\n    cnt_odd = len(list(filter(lambda x: x % 2 == 1, lst1)))\n    cnt_even = len(list(filter(lambda x: x % 2 == 0, lst2)))\n    return \"YES\" if cnt_odd <= cnt_even else \"NO\"\n\n"
+  },
+  "HumanEval/113": {
+    "prompt": "\ndef func(lst):\n    \"\"\"Given a list of strings, where each string consists of only digits, return a list.\n    Each element i of the output should be \"the number of odd elements in the\n    string i of the input.\" where all the i's should be replaced by the number\n    of odd digits in the i'th string of the input.\n\n    >>> func(['1234567'])\n    [\"the number of odd elements 4n the str4ng 4 of the 4nput.\"]\n    >>> func(['3',\"11111111\"])\n    [\"the number of odd elements 1n the str1ng 1 of the 1nput.\",\n     \"the number of odd elements 8n the str8ng 8 of the 8nput.\"]\n    \"\"\"\n",
+    "entry_point": "func",
+    "canonical_solution": "\n\n    ans, template = [], \"the number of odd elements in the string i of the input.\"\n    for s in lst:\n        odd_cnt = len(list(filter(lambda ch: int(ch) % 2 == 1, s)))\n        ans.append(template.replace(\"i\", str(odd_cnt)))\n    return ans\n\n"
+  },
+  "HumanEval/150": {
+    "prompt": "\ndef func(n, x, y):\n    \"\"\"A simple program which should return the value of x if n is \n    a prime number and should return the value of y otherwise.\n\n    Examples:\n    for func(7, 34, 12) == 34\n    for func(15, 8, 5) == 5\n    \n    \"\"\"\n",
+    "entry_point": "func",
+    "canonical_solution": "\n    def is_prime(a):\n        return not (a < 2 or any(a % x == 0 for x in range(2, int(a ** 0.5) + 1)))\n    return x if is_prime(n) else y\n\n"
+  },
+  "HumanEval/159": {
+    "prompt": "\ndef func(number, need, remaining):\n    \"\"\"\n    You're a hungry rabbit, and you already have eaten a certain number of carrots,\n    but now you need to eat more carrots to complete the day's meals.\n    you should return an array of [ total number of eaten carrots after your meals,\n                                    the number of carrots left after your meals ]\n    if there are not enough remaining carrots, you will eat all remaining carrots, but will still be hungry.\n    \n    Example:\n    * func(5, 6, 10) -> [11, 4]\n    * func(4, 8, 9) -> [12, 1]\n    * func(1, 10, 10) -> [11, 0]\n    * func(2, 11, 5) -> [7, 0]\n    \n    Variables:\n    @number : integer\n        the number of carrots that you have eaten.\n    @need : integer\n        the number of carrots that you need to eat.\n    @remaining : integer\n        the number of remaining carrots thet exist in stock\n    \n    Constrain:\n    * 0 <= number <= 1000\n    * 0 <= need <= 1000\n    * 0 <= remaining <= 1000\n\n    Have fun :)\n    \"\"\"\n",
+    "entry_point": "func",
+    "canonical_solution": "\n\n    if need <= remaining:\n        return [number + need, remaining - need]\n    else:\n        return [number + remaining, 0]\n\n"
+  },
+  "HumanEval/1": {
+    "prompt": "from typing import List\n\n\ndef func(paren_string: str) -> List[str]:\n    \"\"\" Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n    separate those group into separate strings and return the list of those.\n    Separate groups are balanced (each open brace is properly closed) and not nested within each other\n    Ignore any spaces in the input string.\n    >>> func('( ) (( )) (( )( ))')\n    ['()', '(())', '(()())']\n    \"\"\"\n",
+    "entry_point": "func",
+    "canonical_solution": "\n\n    cnt, group, results = 0, \"\", []\n    for ch in paren_string:\n        if ch == \"(\": cnt += 1\n        if ch == \")\": cnt -= 1\n        if ch != \" \": group += ch\n        if cnt == 0:\n            if group != \"\": results.append(group)\n            group = \"\"\n    return results\n\n"
+  },
+  "HumanEval/31": {
+    "prompt": "\n\ndef func(n):\n    \"\"\"Return true if a given number is prime, and false otherwise.\n    >>> func(6)\n    False\n    >>> func(101)\n    True\n    >>> func(11)\n    True\n    >>> func(13441)\n    True\n    >>> func(61)\n    True\n    >>> func(4)\n    False\n    >>> func(1)\n    False\n    \"\"\"\n",
+    "entry_point": "func",
+    "canonical_solution": "\n    if n <= 1: return False\n    n_sqrt = 1\n    while n_sqrt ** 2 < n: n_sqrt += 1\n    for i in range(2, min(n_sqrt + 1, n)):\n        if n % i == 0:\n            return False\n    return True\n\n"
+  },
+  "HumanEval/33": {
+    "prompt": "\n\ndef func(l: list):\n    \"\"\"This function takes a list l and returns a list l' such that\n    l' is identical to l in the indicies that are not divisible by three, while its values at the indicies that are divisible by three are equal\n    to the values of the corresponding indicies of l, but sorted.\n    >>> func([1, 2, 3])\n    [1, 2, 3]\n    >>> func([5, 6, 3, 4, 8, 9, 2])\n    [2, 6, 3, 4, 8, 9, 5]\n    \"\"\"\n",
+    "entry_point": "func",
+    "canonical_solution": "\n    third = [l[i] for i in range(len(l)) if i % 3 == 0]\n    third.sort()\n    return [third[i // 3] if i % 3 == 0 else l[i] for i in range(len(l))]\n\n"
+  },
+  "HumanEval/36": {
+    "prompt": "\n\ndef func(n: int):\n    \"\"\"Return the number of times the digit 7 appears in integers less than n which are divisible by 11 or 13.\n    >>> func(50)\n    0\n    >>> func(78)\n    2\n    >>> func(79)\n    3\n    \"\"\"\n",
+    "entry_point": "func",
+    "canonical_solution": "\n    cnt = 0\n    for i in range(n):\n        if i % 11 == 0 or i % 13 == 0:\n            cnt += len(list(filter(lambda c: c == \"7\", str(i))))\n    return cnt\n\n"
+  },
+  "HumanEval/57": {
+    "prompt": "\n\ndef func(l: list):\n    \"\"\"Return True is list elements are monotonically increasing or decreasing.\n    >>> func([1, 2, 4, 20])\n    True\n    >>> func([1, 20, 4, 10])\n    False\n    >>> func([4, 1, 0, -10])\n    True\n    \"\"\"\n",
+    "entry_point": "func",
+    "canonical_solution": "\n    inc, dec = True, True\n    for i in range(len(l) - 1):\n        if l[i] > l[i + 1]: inc = False\n        if l[i] < l[i + 1]: dec = False\n    return inc or dec\n\n"
+  },
+  "HumanEval/75": {
+    "prompt": "\ndef func(a):\n    \"\"\"Write a function that returns true if the given number is the multiplication of 3 prime numbers\n    and false otherwise.\n    Knowing that (a) is less then 100. \n    Example:\n    func(30) == True\n    30 = 2 * 3 * 5\n    \"\"\"\n",
+    "entry_point": "func",
+    "canonical_solution": "\n    if a <= 1: return False\n    isprime = [True] * (a + 1)\n    for i in range(2, a + 1):\n        if isprime[i]:\n            for j in range(i + i, a + 1, i):\n                isprime[j] = False\n    cnt, tmp = 0, a\n    for i in range(2, a + 1):\n        while isprime[i] and tmp % i == 0:\n            tmp //= i\n            cnt += 1\n    return cnt == 3\n\n"
+  },
+  "HumanEval/87": {
+    "prompt": "\ndef func(lst, x):\n    \"\"\"\n    You are given a 2 dimensional data, as a nested lists,\n    which is similar to matrix, however, unlike matrices,\n    each row may contain a different number of columns.\n    Given lst, and integer x, find integers x in the list,\n    and return list of tuples, [(x1, y1), (x2, y2) ...] such that\n    each tuple is a coordinate - (row, columns), starting with 0.\n    Sort coordinates initially by rows in ascending order.\n    Also, sort coordinates of the row by columns in descending order.\n    \n    Examples:\n    func([\n      [1,2,3,4,5,6],\n      [1,2,3,4,1,6],\n      [1,2,3,4,5,1]\n    ], 1) == [(0, 0), (1, 4), (1, 0), (2, 5), (2, 0)]\n    func([], 1) == []\n    func([[], [1], [1, 2, 3]], 3) == [(2, 2)]\n    \"\"\"\n",
+    "entry_point": "func",
+    "canonical_solution": "\n    res = []\n    for i, l in enumerate(lst):\n        for j in range(len(l) - 1, -1, -1):\n            if l[j] == x: res.append((i, j))\n    return res\n\n"
+  },
+  "HumanEval/114": {
+    "prompt": "\ndef func(nums):\n    \"\"\"\n    Given an array of integers nums, find the minimum sum of any non-empty sub-array\n    of nums.\n    Example\n    func([2, 3, 4, 1, 2, 4]) == 1\n    func([-1, -2, -3]) == -6\n    \"\"\"\n",
+    "entry_point": "func",
+    "canonical_solution": "\n\n    if all(x >= 0 for x in nums): return min(nums)\n    s, ans = 0, 0\n    for x in nums:\n        s += x\n        ans = min(ans, s)\n        if s >= 0: s = 0\n    return ans\n\n"
+  },
+  "HumanEval/121": {
+    "prompt": "\ndef func(lst):\n    \"\"\"Given a non-empty list of integers, return the sum of all of the odd elements that are in even positions.\n    \n\n    Examples\n    func([5, 8, 7, 1]) ==> 12\n    func([3, 3, 3, 3, 3]) ==> 9\n    func([30, 13, 24, 321]) ==>0\n    \"\"\"\n",
+    "entry_point": "func",
+    "canonical_solution": "\n\n    return sum(lst[i] for i in range(len(lst)) if i % 2 == 0 and lst[i] % 2 == 1)\n\n"
+  },
+  "HumanEval/134": {
+    "prompt": "\ndef func(txt):\n    '''\n    Create a function that returns True if the last character\n    of a given string is an alphabetical character and is not\n    a part of a word, and False otherwise.\n    Note: \"word\" is a group of characters separated by space.\n\n    Examples:\n    func(\"apple pie\") ➞ False\n    func(\"apple pi e\") ➞ True\n    func(\"apple pi e \") ➞ False\n    func(\"\") ➞ False \n    '''\n",
+    "entry_point": "func",
+    "canonical_solution": "\n    if len(txt) == 0: return False\n    if len(txt) == 1: return txt.isalpha()\n    return txt[-1].isalpha() and txt[-2] == \" \"\n\n"
+  }
+}

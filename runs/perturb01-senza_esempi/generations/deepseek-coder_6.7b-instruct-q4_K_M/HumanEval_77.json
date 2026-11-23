@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/77",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef iscube(a):\n    '''\n    Write a function that takes an integer a and returns True \n    if this ingeger is a cube of some integer number.\n    Note: you may assume the input is always valid.\n    '''\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-11-21T02:24:07+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef iscube(a):\n    '''\n    Write a function that takes an integer a and returns True \n    if this integer is a cube of some integer number.\n    Note: you may assume the input is always valid.\n    '''\n    x = int(round(a ** (1. / 3)))\n    return x ** 3 == a\n\n# Test cases\nprint(iscube(8))  # True\nprint(iscube(27))  # True\nprint(iscube(64))  # True\nprint(iscube(125))  # True\nprint(iscube(216))  # True\nprint(iscube(343))  # True\nprint(iscube(1000))  # False\n```\n\nThis script defines a function `iscube(a)` that checks if the given integer `a` is a cube of some integer number. It does this by taking the cube root of `a` (`a ** (1. / 3)`), rounding it to the nearest integer (`int(round(...))`), and then checking if the cube of this rounded number equals `a`. If it does, the function returns `True`; otherwise, it returns `False`.\n\nThe test cases at the end of the script check the function with some known cube numbers and non-cube numbers, and print the results.\n",
+  "wall_seconds": 60.938,
+  "done_reason": "stop",
+  "prompt_eval_count": 154,
+  "eval_count": 335,
+  "eval_duration_ns": 57028188000,
+  "load_duration_ns": 15013100
+}

@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/57",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef func(l: list):\n    \"\"\"Return True is list elements are monotonically increasing or decreasing.\n    >>> func([1, 2, 4, 20])\n    True\n    >>> func([1, 20, 4, 10])\n    False\n    >>> func([4, 1, 0, -10])\n    True\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-11-21T04:08:07+00:00",
+  "status": "ok",
+  "text": "Here is a Python script that solves the problem:\n\n```python\ndef func(l: list):\n    \"\"\"Return True is list elements are monotonically increasing or decreasing.\n    >>> func([1, 2, 4, 20])\n    True\n    >>> func([1, 20, 4, 10])\n    False\n    >>> func([4, 1, 0, -10])\n    True\n    \"\"\"\n    return all(l[i] >= l[i + 1] for i in range(len(l) - 1)) or all(l[i] <= l[i + 1] for i in range(len(l) - 1))\n\n# Test cases\nprint(func([1, 2, 4, 20]))  # True\nprint(func([1, 20, 4, 10]))  # False\nprint(func([4, 1, 0, -10]))  # True\n```\n\nThis script defines a function `func` that takes a list `l` as input. It checks if all elements in the list are either monotonically increasing or decreasing by comparing each element with the next one. If all elements satisfy this condition, the function returns `True`; otherwise, it returns `False`.\n\nThe test cases at the end of the script are used to verify the correctness of the function.\n",
+  "wall_seconds": 60.647,
+  "done_reason": "stop",
+  "prompt_eval_count": 185,
+  "eval_count": 318,
+  "eval_duration_ns": 54983196000,
+  "load_duration_ns": 19975500
+}

@@ -1,0 +1,167 @@
+{
+  "criterio": "complessità ciclomatica (radon) della soluzione di riferimento: bassa 1-1, media 2-3, alta 4-…",
+  "seme": 2026,
+  "per_strato": 10,
+  "base": "main01",
+  "pool_per_strato": {
+    "media": 52,
+    "alta": 46,
+    "bassa": 32
+  },
+  "esclusi": {
+    "nessun esempio eseguibile": 23,
+    "variante non costruibile: esempi in un formato non riconosciuto: non si possono togliere in modo affidabile": 8
+  },
+  "task": [
+    {
+      "task_id": "HumanEval/15",
+      "canonica_cc": 1,
+      "strato": "bassa"
+    },
+    {
+      "task_id": "HumanEval/23",
+      "canonica_cc": 1,
+      "strato": "bassa"
+    },
+    {
+      "task_id": "HumanEval/29",
+      "canonica_cc": 1,
+      "strato": "bassa"
+    },
+    {
+      "task_id": "HumanEval/53",
+      "canonica_cc": 1,
+      "strato": "bassa"
+    },
+    {
+      "task_id": "HumanEval/54",
+      "canonica_cc": 1,
+      "strato": "bassa"
+    },
+    {
+      "task_id": "HumanEval/60",
+      "canonica_cc": 1,
+      "strato": "bassa"
+    },
+    {
+      "task_id": "HumanEval/77",
+      "canonica_cc": 1,
+      "strato": "bassa"
+    },
+    {
+      "task_id": "HumanEval/93",
+      "canonica_cc": 1,
+      "strato": "bassa"
+    },
+    {
+      "task_id": "HumanEval/144",
+      "canonica_cc": 1,
+      "strato": "bassa"
+    },
+    {
+      "task_id": "HumanEval/156",
+      "canonica_cc": 1,
+      "strato": "bassa"
+    },
+    {
+      "task_id": "HumanEval/0",
+      "canonica_cc": 3,
+      "strato": "media"
+    },
+    {
+      "task_id": "HumanEval/42",
+      "canonica_cc": 2,
+      "strato": "media"
+    },
+    {
+      "task_id": "HumanEval/73",
+      "canonica_cc": 3,
+      "strato": "media"
+    },
+    {
+      "task_id": "HumanEval/85",
+      "canonica_cc": 3,
+      "strato": "media"
+    },
+    {
+      "task_id": "HumanEval/91",
+      "canonica_cc": 3,
+      "strato": "media"
+    },
+    {
+      "task_id": "HumanEval/103",
+      "canonica_cc": 2,
+      "strato": "media"
+    },
+    {
+      "task_id": "HumanEval/110",
+      "canonica_cc": 2,
+      "strato": "media"
+    },
+    {
+      "task_id": "HumanEval/113",
+      "canonica_cc": 2,
+      "strato": "media"
+    },
+    {
+      "task_id": "HumanEval/150",
+      "canonica_cc": 2,
+      "strato": "media"
+    },
+    {
+      "task_id": "HumanEval/159",
+      "canonica_cc": 2,
+      "strato": "media"
+    },
+    {
+      "task_id": "HumanEval/1",
+      "canonica_cc": 7,
+      "strato": "alta"
+    },
+    {
+      "task_id": "HumanEval/31",
+      "canonica_cc": 5,
+      "strato": "alta"
+    },
+    {
+      "task_id": "HumanEval/33",
+      "canonica_cc": 5,
+      "strato": "alta"
+    },
+    {
+      "task_id": "HumanEval/36",
+      "canonica_cc": 4,
+      "strato": "alta"
+    },
+    {
+      "task_id": "HumanEval/57",
+      "canonica_cc": 5,
+      "strato": "alta"
+    },
+    {
+      "task_id": "HumanEval/75",
+      "canonica_cc": 8,
+      "strato": "alta"
+    },
+    {
+      "task_id": "HumanEval/87",
+      "canonica_cc": 4,
+      "strato": "alta"
+    },
+    {
+      "task_id": "HumanEval/114",
+      "canonica_cc": 5,
+      "strato": "alta"
+    },
+    {
+      "task_id": "HumanEval/121",
+      "canonica_cc": 4,
+      "strato": "alta"
+    },
+    {
+      "task_id": "HumanEval/134",
+      "canonica_cc": 4,
+      "strato": "alta"
+    }
+  ]
+}

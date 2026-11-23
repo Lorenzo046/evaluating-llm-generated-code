@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-coder:6.7b-instruct-q4_K_M",
+  "model_digest": "af6da0444f840521d9ea73f57c483cd6c90745d7ee24ef882a38d4688985f3f5",
+  "task_id": "HumanEval/60",
+  "prompt": "Please provide a self-contained Python script that solves the following problem in a markdown code block:\n```\ndef sum_to_n(n: int):\n    \"\"\"sum_to_n is a function that sums numbers from 1 to n.\n    \"\"\"\n```\n",
+  "options": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "num_predict": 1536,
+    "num_ctx": 4096
+  },
+  "at": "2026-11-21T02:23:35+00:00",
+  "status": "ok",
+  "text": "Sure, here is a simple Python script that sums numbers from 1 to n:\n\n```python\ndef sum_to_n(n: int):\n    \"\"\"sum_to_n is a function that sums numbers from 1 to n.\n    \"\"\"\n    return sum(range(1, n+1))\n\n# Test the function\nprint(sum_to_n(5))  # Output: 15\n```\n\nIn this script, the function `sum_to_n` takes an integer `n` as input and returns the sum of all numbers from 1 to `n`. The `range` function is used to generate a sequence of numbers from 1 to `n` (inclusive), and the `sum` function is used to add up these numbers.\n",
+  "wall_seconds": 31.399,
+  "done_reason": "stop",
+  "prompt_eval_count": 131,
+  "eval_count": 173,
+  "eval_duration_ns": 28602571000,
+  "load_duration_ns": 17303500
+}
