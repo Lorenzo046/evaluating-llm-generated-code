@@ -473,3 +473,6 @@ correzione di Holm dove ci sono confronti multipli, ed effetto. Scelte da dichia
     si toglie mai: se supera la soglia si toglie la feature più correlata con lei. È stata rimossa `prosa_frasi`
     (r = 0,84). Le correlazioni sono nella tabella RQ4.1b.
   - Analisi secondaria con il disaccordo leave-one-out.
+  - Sensibilità: `python analysis/sens_rq4.py` rifà il modello principale senza `n_funzioni_supporto`, che è
+    diversa da zero solo in HumanEval/10, con la stessa procedura. Stampa a schermo il confronto con il modello
+    che la include e non modifica `risultati.md`.
