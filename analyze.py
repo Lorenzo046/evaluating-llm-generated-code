@@ -24,6 +24,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.ticker import FuncFormatter  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 import scipy.stats as st  # noqa: E402
@@ -541,6 +542,7 @@ def rq3(rep: Report, he: pd.DataFrame, lab: pd.DataFrame):
         ax.bar(x + (j - (len(NAMES) - 1) / 2) * wbar, tab[:, j] / max(1, annotated[n]), wbar, label=n)
     ax.set_xticks(x, cats)
     ax.set_ylabel("quota dei fallimenti")
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.1f}".replace(".", ",")))
     ax.legend(fontsize=8)
     rep.figure(fig, "rq3_categorie", "distribuzione delle etichette principali per configurazione.")
 
